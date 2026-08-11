@@ -49,6 +49,12 @@ cv:
         start_date: 2012-02
         end_date: 2020-02
 
+      - institution: KITRI Best of the Best (BoB) 8기
+        area: 취약점 분석 트랙
+        location: 서울
+        start_date: 2019-07
+        end_date: 2020-02
+
       - institution: 천안상업고등학교
         area: 정보처리과
         location: 충남
@@ -61,6 +67,9 @@ cv:
 
       - label: "IoT CVE 5건 — 개인 연구"
         details: "임베디드/IoT 장비 취약점 분석. CVE-2024-33788 (CVSS 8.0 HIGH), CVE-2024-33789 (CVSS 9.8 CRITICAL), CVE-2024-33791 (CVSS 4.6 MEDIUM), CVE-2024-33792 (CVSS 9.8 CRITICAL), CVE-2024-33793 (CVSS 5.3 MEDIUM)"
+
+      - label: "버그바운티 FVE 3건 — FindTheGap"
+        details: "비공개 버그바운티 프로그램에 인증과 접근 제어 결함 신고. 대상과 기술 상세는 공개 정책에 따라 밝히지 않음."
 
     프로젝트:
       - name: AI Orchestration Framework for Security
