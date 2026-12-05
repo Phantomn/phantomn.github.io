@@ -1,0 +1,3 @@
+# 저장소별 허용 목록: docs/spec 밖에 새 .md 를 둘 수 있는 콘텐츠 자리(문서 등록부, 2026-12-05 사용자 확정).
+# 한 줄에 저장소 기준 글롭 하나. 규칙: /home/phantom/.agents/rules/documents/README.md
+content/posts/**  # 블로그 글
