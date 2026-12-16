@@ -4,6 +4,7 @@ import { getAllSlugs, getAllPostsMeta, getPostBySlug, getSeriesParts } from '@/l
 import { pageAlternates, serializeJsonLd, AUTHOR, FEED_TITLE, SITE_URL } from '@/lib/seo'
 import BlogPostClient from './BlogPostClient'
 import { routing } from '@/i18n/routing'
+import './research-figures.css'
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string; locale: string }>
@@ -15,7 +16,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params
-  const post = await getPostBySlug(slug)
+  const post = await getPostBySlug(slug, locale)
   if (!post) return {}
 
   const canonical = `/blog/${post.slug}/`
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params
-  const post = await getPostBySlug(slug)
+  const post = await getPostBySlug(slug, locale)
   if (!post) notFound()
   const allPosts = getAllPostsMeta()
   const seriesParts = post.series ? getSeriesParts(post.series.id, post.slug) : []

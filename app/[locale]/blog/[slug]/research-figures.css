@@ -1,0 +1,116 @@
+.research-figure {
+  margin: 1.75rem 0;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  border: 1px solid #62758a;
+  border-radius: 1rem;
+  background: #142337;
+  color: #e8f1fb;
+  overflow-wrap: anywhere;
+}
+.research-figure :is(p, h3, h4, figcaption) {
+  margin: 0 0 0.55rem;
+  color: inherit;
+}
+.research-figure :is(.k, .eyebrow, .note, .alt) {
+  font-size: 0.83rem;
+  color: #c4d6e8;
+}
+.research-figure .k,
+.research-figure .eyebrow {
+  font-weight: 700;
+}
+.research-figure a {
+  color: #a4e8f4;
+}
+.research-figure :is(.branches, .paired) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+.research-figure .branch {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr auto 1fr;
+}
+.research-figure .card {
+  border: 1px solid #67829d;
+  border-radius: 0.72rem;
+  padding: 0.65rem 0.85rem;
+  background: #1f3247;
+}
+.research-figure .card > :last-child {
+  margin-bottom: 0;
+}
+.research-figure :is(.root, .check) {
+  max-width: 34rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.research-figure .good {
+  border-color: #72ad98;
+  background: #173930;
+}
+.research-figure .bad {
+  border-color: #ba8389;
+  background: #402b34;
+}
+.research-figure .number {
+  font-size: clamp(1.25rem, 4vw, 1.95rem);
+  font-weight: 750;
+  line-height: 1.2;
+}
+.research-figure .wire {
+  position: relative;
+  width: 2px;
+  height: 1.15rem;
+  margin-inline: auto;
+  background: #a3bdd4;
+}
+.research-figure .wire.arrow::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -3px;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  border: solid #a3bdd4;
+  border-width: 0 2px 2px 0;
+}
+.research-figure .branches {
+  position: relative;
+  padding-top: 1rem;
+}
+.research-figure .branches::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(25% - 0.2125rem);
+  right: calc(25% - 0.2125rem);
+  height: 1rem;
+  border: 2px solid #a3bdd4;
+  border-bottom: 0;
+  border-radius: 0.4rem 0.4rem 0 0;
+}
+.research-figure .alt {
+  margin: 0.35rem 0;
+  text-align: center;
+}
+.research-figure figcaption {
+  border-left: 3px solid #8ec0d5;
+  padding-left: 0.7rem;
+  margin-top: 0.85rem;
+}
+@media (max-width: 560px) {
+  .research-figure :is(.branches, .paired) {
+    grid-template-columns: 1fr;
+  }
+  .research-figure .desktop-stem,
+  .research-figure .branches::before {
+    display: none;
+  }
+  .research-figure .branch {
+    grid-template-rows: auto;
+    border-left: 2px solid #a3bdd4;
+    padding-left: 0.6rem;
+  }
+}
