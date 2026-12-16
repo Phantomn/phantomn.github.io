@@ -15,7 +15,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
-  const { slug } = await params
+  const { slug, locale } = await params
   const post = await getPostBySlug(slug, locale)
   if (!post) return {}
 
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
-  const { slug } = await params
+  const { slug, locale } = await params
   const post = await getPostBySlug(slug, locale)
   if (!post) notFound()
   const allPosts = getAllPostsMeta()
