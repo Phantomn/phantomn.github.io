@@ -10,6 +10,7 @@ import rehypeSlug from 'rehype-slug'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import rehypePrettyCode from 'rehype-pretty-code'
 import rehypeStringify from 'rehype-stringify'
+import sycophancyFigures from './sycophancy-figures.json'
 
 const POSTS_DIR = path.join(process.cwd(), 'content/posts')
 
@@ -181,7 +182,7 @@ function extractHeadings(contentHtml: string): PostHeading[] {
 
 // cache() dedupes the markdown pipeline within a render pass - without it,
 // generateMetadata and the page component each recompile every post at build.
-export const getPostBySlug = cache(async (slug: string): Promise<BlogPost | null> => {
+export const getPostBySlug = cache(async (slug: string, locale: string = 'en'): Promise<BlogPost | null> => {
   const parsed = readPostFile(slug)
   if (!parsed) return null
   const { frontmatter, body } = parsed
@@ -199,7 +200,18 @@ export const getPostBySlug = cache(async (slug: string): Promise<BlogPost | null
     .use(rehypeStringify)
     .process(body)
 
-  const contentHtml = String(processed)
+  let contentHtml = String(processed)
+  if (slug === 'ai-agent-sycophancy') {
+    // Replace exact markers with checked-in, locale-specific figures after Markdown is sanitized.
+    // Arbitrary HTML in posts stays disabled.
+    const figures = locale === 'ko' ? sycophancyFigures.ko : sycophancyFigures.en
+    for (const [marker, figure] of Object.entries(figures)) {
+      if (contentHtml.split(marker).length !== 2) {
+        throw new Error(`Expected exactly one research figure marker: ${marker}`)
+      }
+      contentHtml = contentHtml.replace(marker, () => figure)
+    }
+  }
 
   return {
     slug,
