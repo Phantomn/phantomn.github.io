@@ -11,8 +11,15 @@ import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import rehypePrettyCode from 'rehype-pretty-code'
 import rehypeStringify from 'rehype-stringify'
 import sycophancyFigures from './sycophancy-figures.json'
+import overRefusalFigures from './over-refusal-figures.json'
+
+const articleFigures = new Map<string, Record<'en' | 'ko', Record<string, string>>>([
+  ['ai-agent-sycophancy', sycophancyFigures],
+  ['ai-agent-over-refusal', overRefusalFigures],
+])
 
 const POSTS_DIR = path.join(process.cwd(), 'content/posts')
+const KOREAN_POSTS_DIR = path.join(process.cwd(), 'content/posts-localized/ko')
 
 export interface SeriesInfo {
   /** Stable grouping key shared by every post in the series. */
@@ -52,6 +59,7 @@ export interface PostHeading {
 export interface BlogPost extends BlogPostMeta {
   contentHtml: string
   headings: PostHeading[]
+  localized?: true
 }
 
 interface PostFrontmatter {
@@ -93,8 +101,11 @@ function computeReadTime(markdown: string): string {
   return `${minutes} min read`
 }
 
-function readPostFile(slug: string): { frontmatter: PostFrontmatter; body: string } | null {
-  const fullPath = path.join(POSTS_DIR, `${slug}.md`)
+function readPostFile(
+  slug: string,
+  directory = POSTS_DIR,
+): { frontmatter: PostFrontmatter; body: string } | null {
+  const fullPath = path.join(directory, `${slug}.md`)
   if (!fs.existsSync(fullPath)) return null
   const raw = fs.readFileSync(fullPath, 'utf8')
   const match = raw.match(frontmatterPattern)
@@ -183,8 +194,10 @@ function extractHeadings(contentHtml: string): PostHeading[] {
 // cache() dedupes the markdown pipeline within a render pass - without it,
 // generateMetadata and the page component each recompile every post at build.
 export const getPostBySlug = cache(async (slug: string, locale: string = 'en'): Promise<BlogPost | null> => {
-  const parsed = readPostFile(slug)
-  if (!parsed) return null
+  const original = readPostFile(slug)
+  if (!original) return null
+  const localized = locale === 'ko' ? readPostFile(slug, KOREAN_POSTS_DIR) : null
+  const parsed = localized ?? original
   const { frontmatter, body } = parsed
 
   const processed = await unified()
@@ -201,10 +214,11 @@ export const getPostBySlug = cache(async (slug: string, locale: string = 'en'): 
     .process(body)
 
   let contentHtml = String(processed)
-  if (slug === 'ai-agent-sycophancy') {
+  const figureSet = articleFigures.get(slug)
+  if (figureSet) {
     // Replace exact markers with checked-in, locale-specific figures after Markdown is sanitized.
     // Arbitrary HTML in posts stays disabled.
-    const figures = locale === 'ko' ? sycophancyFigures.ko : sycophancyFigures.en
+    const figures = locale === 'ko' ? figureSet.ko : figureSet.en
     for (const [marker, figure] of Object.entries(figures)) {
       if (contentHtml.split(marker).length !== 2) {
         throw new Error(`Expected exactly one research figure marker: ${marker}`)
@@ -223,5 +237,6 @@ export const getPostBySlug = cache(async (slug: string, locale: string = 'en'): 
     series: parseSeries(frontmatter, slug),
     contentHtml,
     headings: extractHeadings(contentHtml),
+    ...(localized ? { localized: true as const } : {}),
   }
 })

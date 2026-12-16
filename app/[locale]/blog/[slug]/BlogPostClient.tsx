@@ -114,7 +114,10 @@ export default function BlogPostClient({
               ))}
             </div>
 
-            <h1 className="mb-4 max-w-3xl text-balance text-3xl font-bold leading-[1.1] tracking-tight text-fg sm:text-4xl md:text-5xl">
+            <h1
+              className="mb-4 max-w-3xl text-balance text-3xl font-bold leading-[1.1] tracking-tight text-fg sm:text-4xl md:text-5xl"
+              data-notranslate={post.localized}
+            >
               <PostTitle title={post.title} variant="full" />
             </h1>
 
@@ -154,6 +157,7 @@ export default function BlogPostClient({
                   <li key={heading.id}>
                     <a
                       href={`#${heading.id}`}
+                      data-notranslate={post.localized}
                       className="text-sm text-muted transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       {heading.text}
@@ -167,6 +171,7 @@ export default function BlogPostClient({
           <article>
             <div
               className="prose prose-lg max-w-none dark:prose-invert prose-a:text-accent hover:prose-a:opacity-80"
+              data-notranslate={post.localized}
               dangerouslySetInnerHTML={{ __html: post.contentHtml }}
             />
           </article>
