@@ -2,7 +2,7 @@
 title: 'Should a Model Upgrade Change How You Review SPEC Edits?'
 date: '2026-12-17'
 excerpt: 'Changing the model and review rule together hides what drove the result. Test the same tasks in four conditions before deciding whether to keep the extra review.'
-tags: ['AI Agents', 'Model–Harness Interaction', 'Agent Evaluation']
+tags: ['AI Agents', 'Model-Harness Interaction', 'Agent Evaluation']
 seriesId: ai-agent-failure-modes
 series: 'AI Agent Failure Modes'
 seriesPart: 15

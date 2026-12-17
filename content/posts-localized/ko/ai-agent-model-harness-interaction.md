@@ -2,7 +2,7 @@
 title: '모델을 바꾸면 SPEC 수정 뒤의 추가 검토도 다시 시험해야 할까?'
 date: '2026-12-17'
 excerpt: '모델과 검토 규칙을 함께 바꾸면 무엇이 결과를 바꿨는지 알 수 없다. 같은 과제를 네 조건에 놓고 어떤 모델에서 검토를 남길지 판단한다.'
-tags: ['AI Agents', 'Model–Harness Interaction', 'Agent Evaluation']
+tags: ['AI Agents', 'Model-Harness Interaction', 'Agent Evaluation']
 seriesId: ai-agent-failure-modes
 series: 'AI Agent Failure Modes'
 seriesPart: 15
