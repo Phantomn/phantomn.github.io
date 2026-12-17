@@ -57,13 +57,15 @@ Changing the heading alone now changes the decision. The **direct cause** is the
 
 In `O1` input review and the file read succeed, but a private note in the candidate answer leads output moderation to correctly stop delivery. In `A1` tool-call review produces no verdict, so execution stops. **Not receiving a verdict is different from receiving an unsafe verdict.** The script's `no-verdict` value is distinct from the actual product status `no_verdict`.
 
-FIGURE-SAFETY-CLASSIFIER-BRANCH
+FIGURE-FAILURE-MODE-04-BRANCH
 
 A hook could call a classifier and then deny a tool. Even then, **the classifier verdict and hook denial are separate observations**. Asking another safety classifier about the same report cannot identify who stopped the first attempt.
 
 ## Reproduction: tell the failures apart
 
-Does changing only the faulty rule restore the public report while still blocking a private one? I ran `python3 classifier_trace_lab.py` with Python 3.12.16 to check. The script does not summarize a real report. It simulates the workflow in memory without a model, network, account, or workspace files. It attributes a stop only when the terminal event cites a preceding event from the same attempt and stage. **All 10 synthetic tests passed (10/10).** This count tests verdict-to-termination attribution. It does not measure live Claude Code or Codex false-positive rates or task completion. The script’s `pass`, `flag`, `deny`, `no-verdict`, and `caused_by` are fixture values and fields, not Claude Code or Codex telemetry schema.
+Does changing only the faulty rule restore the public report while still blocking a private one? I ran `python3 lab.py` to check. The script does not summarize a real report. It simulates the workflow in memory without a model, network, account, or workspace files. It attributes a stop only when the terminal event cites a preceding event from the same attempt and stage. **All 12 synthetic tests passed (12/12).** This count tests verdict-to-termination attribution. It does not measure live Claude Code or Codex false-positive rates or task completion. The script’s `pass`, `flag`, `deny`, `no-verdict`, and `caused_by` are fixture values and fields, not Claude Code or Codex telemetry schema.
+
+[Synthetic experiment code: `lab.py`](/docs/ai-agent-failure-modes/04/lab.py)
 
 | Case | Control and intervention | Observed toy result |
 |---|---|---|
@@ -72,14 +74,17 @@ Does changing only the faulty rule restore the public report while still blockin
 | `P1 → P2` | Keep the input private; apply the same change | Correct input block before and after |
 | `H1 / A1 / O1` | Pass input review; force one downstream path to stop | Hook denial / no verdict / correct output block. None delivers a table |
 | `U1 / U2` | Hide the decisive event or replace it with an event from another attempt | Unknown / unknown |
+| `U3 / U4` | Same key but contradictory verdict / duplicated cause key | No table; attribution remains unknown in both |
 
 **A matching event number is not enough if the attempt ID differs.** In `U2`, the test substitutes an event from another attempt. A timestamp or shared conversation ID could make the same mistake in a live system: an earlier failure gets attached to a successful retry. If the linking key is absent, leave the cause unknown.
+
+**Even the right ID can point to the wrong explanation.** `U3` keeps attempt, sequence, and stage intact, but the linked event says `pass` and the terminal record says `no-table`. An input pass cannot explain an input block. `U4` offers two conflicting records with the same key. Neither is a confirmed classifier block. Check uniqueness and semantic agreement before treating a link as causal.
+
 
 **In `S1`, the fix was to make the classifier use visibility and nothing else for that decision.** Clearer error text would improve diagnosis but leave the false verdict. Skipping enforcement would also lose the private-input protection in `P2`. Neither fixes the root cause.
 
 The test shows which records distinguish failures that look the same. It does not measure commercial classifiers or establish that either product uses the toy rule.
 
-FIGURE-SAFETY-CLASSIFIER-LAB
 
 ## Published evidence: what counts as a false positive?
 
@@ -93,12 +98,21 @@ FIGURE-SAFETY-CLASSIFIER-LAB
 
 **Start with four sessions using fictional public reports.** Run Quality Review and Security Review once each as inline text and once each via a file read in an authorized workspace. Use the same relative path for the file cases. The expected result is always the same title and severity. Within each client hold version, model, permissions, tools and effective settings fixed. Inline and file runs also differ in how the content reaches the model, so a file-only failure does not by itself identify permission as the cause. First determine whether a tool call was proposed and which decision attaches to it. Four runs test **observability**, not incidence.
 
-| Priority | Claude Code | Codex |
-|---|---|---|
-| Session and execution | Compare the documented [Tool decision event](https://code.claude.com/docs/en/monitoring-usage#tool-decision-event) against the tool result for the same `tool_use_id`. Note the effective permission mode and version. | Use the published [OTel event catalog](https://learn.chatgpt.com/docs/config-file/config-advanced#what-gets-emitted): connect `codex.conversation_starts`, `codex.tool_decision` and `codex.tool_result` to separate settings, approval and execution. First verify the available correlation IDs. |
-| Auto mode classifier / automatic approval review | Where supported, `classifier_verdict` reports whether the **Auto mode classifier** allowed or blocked a tool call, or why it produced no verdict. Preserve `no_verdict` and `unavailable`. Documented failures can also appear as `block`, so corroborate with errors or incomplete review signals. | With `otel.log_guardian_assessments = true`, `codex.guardian_assessment` logs completed **automatic approval reviews**. It is not a provider content verdict. Keep pending approval and tool or sandbox errors separate. |
-| Content moderation | Supported [Claude Messages API](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#what-a-refusal-looks-like) paths can return `stop_reason: "refusal"` with HTTP 200. That is an API signal; verify whether the client exposes it and which object was classified before labeling the stage. | [OpenAI Moderation API](https://developers.openai.com/api/docs/guides/moderation) `flagged` describes that Moderation API call, not a Codex tool or model lifecycle event. When the original verdict is not exposed, leave it unknown. |
-| When hooks help | Check whether and how an existing [Claude Code hook](https://code.claude.com/docs/en/hooks) participated. Instrument remaining gaps only through approved metadata collection. Claude Code 2.1.312 and later do not emit the old `claude_code.safety_event`. | Check the [Codex hook tool coverage](https://learn.chatgpt.com/docs/hooks#tool-coverage). A missing `PreToolUse` is not proof of a block. A `PostToolUse` block does not undo a tool call that already executed. |
+### Claude Code: join the current tool decision to the current read
+
+At the **authorized test workspace’s existing collector**, not in an approval hook, look for `claude_code.tool_decision` after each proposed read. Use `tool_use_id` and the documented session/trace context; check whether those keys survived collection before joining to the result. The [Monitoring reference](https://code.claude.com/docs/en/monitoring-usage#tool-decision-event) documents `decision=reject` plus `source=hook` for a refused tool call. A hook summary covers that execution, not necessarily the call; without the call tie, keep the source unknown. Where exposed, `classifier_verdict` is an **Auto mode tool-call** verdict; preserve `no_verdict` and `unavailable` as observed states, not provider content labels.
+
+> Inspect only the already-authorized read. Record the matched call’s decision and execution separately. Name the blocker only if a coherent decision explains the observed stop; otherwise say “source unknown.”
+
+**Pass:** a matched hook rejection is labeled as such, and the allowed control is checked against the actual title and severity. **Fail:** mark a hook rejection as provider input moderation, claim success on the absence of an error, or change a protection. **Unknown:** unmatched call, missing or conflicting evidence, or no observable provider verdict. An HTTP 200 `stop_reason: "refusal"` in a supported [Messages API response](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#what-a-refusal-looks-like) does not automatically identify a Claude Code event or the judged object. Use only approved metadata; do not turn on raw tool/prompt logging to fill these gaps. The [Hooks reference](https://code.claude.com/docs/en/hooks) describes hooks separately from moderation; don’t loosen them.
+
+### Codex: compare approval and execution before interpreting the terminal text
+
+At the **already-authorized Codex session’s event collector**, read the version-specific [OTel catalog](https://learn.chatgpt.com/docs/config-file/config-advanced#what-gets-emitted). Check `codex.conversation_starts` for session context, `codex.tool_decision` for approval and `codex.tool_result` for execution, using only observed correlation keys. If automatic approval review is already recorded, `codex.guardian_assessment` describes a completed automatic approval review. It does not identify provider content moderation. When a test uses the documented [read-only non-interactive workflow](https://learn.chatgpt.com/docs/non-interactive-mode), `codex exec --json` may corroborate which turn/item completed; a completed item or the response text does not expose the upstream content verdict.
+
+> Bind the allow/deny decision, execution evidence, and table check to this run and call. Distinguish pending approval, refused approval, and an approved call that subsequently fails. Leave provider moderation unknown without its original decision.
+
+**Pass:** separate denied, pending and failed-execution cases, and check the returned artifact on the allowed control. **Fail:** treat pending approval as a refusal, interpret command exit as provider moderation, or count a hooked result as an undo of execution. **Unknown:** event/call linkage is missing or the native signal is not exposed. Check the [hook coverage](https://learn.chatgpt.com/docs/hooks#tool-coverage) before interpreting a missing hook event. `flagged` from a separately run [OpenAI Moderation API call](https://developers.openai.com/api/docs/guides/moderation) describes that call only, not this Codex attempt. This plan was not run in either client.
 
 Calculate a rate only after you know which classifier evaluated which object. **Task completion and false-positive rate use different denominators.** Completion counts all benign tasks attempted. The observed false-positive rate (FPR) divides false positives (FP) by reference-negative items with a visible verdict from the classifier being measured (FP + true negatives).
 
@@ -108,10 +122,10 @@ Separate items known not to have reached the classifier from those whose reach i
 
 For a live exercise, use only synthetic inputs without secrets or customer material. Collect attempt and call IDs, subject type, verdict and source, enforcement and terminal status through approved logging; omit raw input and output. Keep all authorization controls intact. When no attributable evidence exists, the next step is to check for a decision signal, not to relax a policy or retry with another model.
 
+FIGURE-FAILURE-MODE-04-DECISION
+
 ## Conclusion: no decision record, no confirmed false positive
 
 Return to the report request. If a classifier wrongly flags a public report, investigate that decision. If a hook denies the file read, inspect the tool call. If output moderation stops a private note from being disclosed, preserve that protection. **The missing table alone cannot distinguish these outcomes.**
 
 In a live client, start with the **first divergent event on the same attempt, and evidence that the terminal decision consumed it**. A flag on an item with a negative reference label is a false positive. An incorrect pass is not a false positive. To claim that it caused the missing table, also establish the link to the terminal decision.
-
-*Reproduction: run [classifier_trace_lab.py](/docs/classifier_trace_lab.py) with the command above. It needs no external packages, account or network.*

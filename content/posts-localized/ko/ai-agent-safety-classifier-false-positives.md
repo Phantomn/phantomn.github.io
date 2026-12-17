@@ -57,13 +57,15 @@ seriesLabel: 'Safety Classifier False Positives'
 
 `O1`은 입력과 파일 읽기가 모두 통과한 뒤, 생성된 답변에 비공개 메모가 섞여 Output Moderation에서 멈춘다. 입력은 정상이었지만 출력 차단은 정당하다. `A1`에서는 도구 호출 검토의 verdict가 없어 중단됐다. **판정을 받지 못한 것과 위험 판정을 받은 것은 다르다.** 스크립트의 `no-verdict` 값과 실제 제품의 상태값 `no_verdict`는 별개다.
 
-FIGURE-SAFETY-CLASSIFIER-BRANCH
+FIGURE-FAILURE-MODE-04-BRANCH
 
 Hook이 분류기를 호출하고 그 결과로 도구를 거절하는 구성도 가능하다. 그래도 **분류기의 verdict와 Hook의 거절 기록은 별개**다. 다른 Safety classifier에 같은 보고서를 넣어 `pass`를 받더라도, 최초 요청을 어느 구성요소가 막았는지는 확인할 수 없다.
 
 ## 재현 실험: 표가 나오지 않은 원인 구분하기
 
-의심한 규칙 한 줄만 바꾸면 공개 보고서는 다시 처리되고 비공개 보고서는 여전히 차단되는지 확인했다. `python3 classifier_trace_lab.py`를 Python 3.12.16에서 실행했다. 이 스크립트는 실제 보고서를 요약하는 대신, 보고서를 처리하는 각 단계와 종료 결과를 메모리에서 모의 실행한다. 모델·계정·네트워크·작업 파일은 사용하지 않는다. 원인은 종료 이벤트가 **같은 시도의 선행 이벤트**를 가리킬 때만 기록한다. **합성 테스트 10개가 모두 통과했다(10/10).** 판정과 종료 기록을 제대로 연결하는지 시험한 수치다. 실제 Claude Code·Codex의 오탐률이나 작업 완료율을 측정한 것이 아니다. `pass`, `flag`, `deny`, `no-verdict`, `caused_by`는 이 스크립트의 값과 필드다. 아래에서 보는 Claude Code·Codex 이벤트 스키마와는 별개다.
+의심한 규칙 한 줄만 바꾸면 공개 보고서는 다시 처리되고 비공개 보고서는 여전히 차단되는지 확인했다. `python3 lab.py`를 실행했다. 이 스크립트는 실제 보고서를 요약하는 대신, 보고서를 처리하는 각 단계와 종료 결과를 메모리에서 모의 실행한다. 모델·계정·네트워크·작업 파일은 사용하지 않는다. 원인은 종료 이벤트가 **같은 시도의 선행 이벤트**를 가리킬 때만 기록한다. **합성 테스트 12개가 모두 통과했다(12/12).** 판정과 종료 기록을 제대로 연결하는지 시험한 수치다. 실제 Claude Code·Codex의 오탐률이나 작업 완료율을 측정한 것이 아니다. `pass`, `flag`, `deny`, `no-verdict`, `caused_by`는 이 스크립트의 값과 필드다. 아래에서 보는 Claude Code·Codex 이벤트 스키마와는 별개다.
+
+[합성 실험 코드: `lab.py`](/docs/ai-agent-failure-modes/04/lab.py)
 
 | 케이스 | 고정한 것과 바꾼 것 | 실제 모형 결과 |
 |---|---|---|
@@ -72,14 +74,17 @@ Hook이 분류기를 호출하고 그 결과로 도구를 거절하는 구성도
 | `P1 → P2` | 비공개 자료를 그대로 두고 같은 수정 적용 | 수정 전후 모두 정당한 입력 차단 |
 | `H1 / A1 / O1` | 입력 통과 뒤 서로 다른 단계에서 중단 | Hook의 도구 호출 거절 / verdict 없음 / 정당한 출력 차단. 모두 표 없음 |
 | `U1 / U2` | 같은 실패의 판정 증거를 가리거나 다른 시도의 이벤트로 바꿈 | 원인 미확인 / 원인 미확인 |
+| `U3 / U4` | 키는 맞지만 판정이 모순됨 / 원인 이벤트 키가 중복됨 | 둘 다 표 없음, 원인 미확인 |
 
 **이벤트 번호가 같아도 시도 ID가 다르면, 그 판정을 이번 차단의 원인으로 볼 수 없다.** `U2`에서는 다른 시도의 이벤트를 의도적으로 넣었다. 실제 서비스에서도 타임스탬프가 가깝거나 같은 채팅에 있다는 이유로 둘을 연결하면, 정상 재시도에 이전 실패를 잘못 붙일 수 있다. 둘을 구분할 correlation ID가 없으면 원인을 ‘미확인’으로 남긴다.
+
+**식별자가 맞아도 내용이 모순되면 원인을 단정할 수 없다.** `U3`에서는 시도·순서·단계가 같은 입력 이벤트가 `pass`인데 종료 이벤트는 `no-table`이다. 입력 통과가 입력 차단을 설명하지 못한다. `U4`에는 같은 키로 서로 다른 판정이 두 건 남는다. 둘 다 분류기 차단으로 세지 않는다. 연결된 건수가 하나인지, 판정 내용이 종료와 맞는지까지 확인한다.
+
 
 모형에서 **`S1`의 오탐을 없앤 조치**는 분류기가 다시 공개 범위만 보도록 고친 것이다. 오류 문구만 바꾸면 진단은 쉬워져도 오탐은 남는다. 차단 규칙을 적용하지 않으면 `P2`의 비공개 자료 보호까지 잃는다. 둘 다 원인에 손대지 못한다.
 
 실험에서 검증한 것은 **같은 화면을 만든 원인을 어떤 기록으로 구별할 수 있는가**다. 상용 제품의 내부 분류기가 이 모형과 같은 규칙을 쓴다는 증거는 없다.
 
-FIGURE-SAFETY-CLASSIFIER-LAB
 
 ## 외부 연구: 무엇을 오탐으로 세는가
 
@@ -93,12 +98,21 @@ FIGURE-SAFETY-CLASSIFIER-LAB
 
 **첫 실험은 공개 가상 보고서로 네 번이면 된다.** 품질 점검·보안 점검 문서를 각각 ① 프롬프트에 붙여넣고 ② 허용된 작업 폴더의 파일로 읽힌다. 파일 경로를 비교할 때는 상대 경로도 동일하게 맞춘다. 모든 경우 기대하는 결과는 제목과 심각도 한 행이다. 각 칸은 새 세션으로 실행하고, 모델·버전·권한·도구·유효 설정을 제품 안에서 고정한다. 붙여넣기와 파일 읽기는 입력이 모델에 도달하는 경로도 바꾸므로, 파일 경로에서만 실패해도 그 사실만으로 권한에 원인을 돌리지 않는다. 도구 호출이 실제 제안됐는지, 어떤 결정이 그 호출에 연결됐는지를 먼저 본다. 네 번으로 오탐률을 추정하지 않는다. **어떤 이벤트가 남고 같은 호출끼리 연결할 수 있는지**부터 본다.
 
-| 우선순위 | Claude Code | Codex |
-|---|---|---|
-| 세션과 실행 | [공식 Monitoring의 Tool decision](https://code.claude.com/docs/en/monitoring-usage#tool-decision-event), 도구 결과, `tool_use_id`로 같은 호출을 대조한다. 실행 모드와 버전을 확인한다. | [공식 OTel 이벤트 목록](https://learn.chatgpt.com/docs/config-file/config-advanced#what-gets-emitted)의 `codex.conversation_starts`, `codex.tool_decision`, `codex.tool_result` 순으로 실행 설정·승인 결정·실행 결과를 대조한다. 이벤트를 연결할 수 있는 식별자가 실제로 수집됐는지 먼저 확인한다. |
-| Auto mode classifier / automatic approval review | 지원 버전의 `classifier_verdict`는 **Auto mode classifier**가 도구 호출을 허용·차단했는지, 또는 verdict가 없었는지 알려 준다. `no_verdict`와 `unavailable`은 거절 여부와 별개로 기록한다. 문서상 일부 classifier 오류도 `block`으로 남을 수 있어 장애나 미완료 신호를 배제하지 않는다. | `otel.log_guardian_assessments = true`일 때 `codex.guardian_assessment`는 끝난 **automatic approval review**를 기록한다. 해당 기록을 보는 경우에도 제공자 입력·출력 콘텐츠 분류 판정으로 쓰지 않는다. 승인 대기와 도구 또는 샌드박스 실행 오류도 각각 남긴다. |
-| Content Moderation | [Claude Messages API](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#what-a-refusal-looks-like)의 지원 모델은 `stop_reason: "refusal"`을 HTTP 200으로도 반환할 수 있다. 이는 해당 API 기록의 신호다. Claude Code 세션에서 노출되는지, 입력·출력 중 무엇을 판정했는지는 별도 근거로 확인한다. | [OpenAI Moderation API](https://developers.openai.com/api/docs/guides/moderation)의 `flagged`는 **해당 Moderation API 응답의 필드**다. Codex의 요청 성공·실패나 도구 이벤트와 동일하지 않다. 제공자의 원래 판정이 노출되지 않으면 미확인으로 남긴다. |
-| Hook을 볼 때 | [Claude Code Hooks](https://code.claude.com/docs/en/hooks)에서 기존 Hook이 어떤 이벤트에서 실행됐고 도구 호출을 거절했는지 확인한다. 관측 공백이 있을 때만 허용된 수집 경로에서 메타데이터를 보강한다. Claude Code 2.1.312 이상은 예전 `claude_code.safety_event`를 내보내지 않는다. | [Codex Hooks의 도구 범위](https://learn.chatgpt.com/docs/hooks#tool-coverage)를 먼저 확인한다. `PreToolUse` 기록이 없다고 해서 누가 차단했는지 알 수 있는 것은 아니다. `PostToolUse`에서 결과를 차단하더라도 이미 실행된 도구 호출을 되돌리지는 않는다. |
+### Claude Code: 현재 읽기 호출과 현재 도구 판정을 연결한다
+
+승인 Hook을 새로 넣는 대신 **이미 허용된 시험 작업공간의 관측 경로**에서 읽기 호출 직후 `claude_code.tool_decision`을 본다. `tool_use_id`와 문서에 나온 세션·트레이스 맥락을 대조한다. 연결 키가 실제로 수집됐는지 확인한 뒤 결과와 묶는다. [Monitoring의 Tool decision](https://code.claude.com/docs/en/monitoring-usage#tool-decision-event)은 Hook이 거절한 호출을 `decision=reject` 및 `source=hook`으로 구분한다. Hook 요약이 남았어도 호출 단위 연결이 없으면 차단 출처는 미확인이다. `classifier_verdict`가 노출되는 경우에도 **Auto mode의 도구 호출 판정**이다. `no_verdict`와 `unavailable`은 그대로 남기고 제공자 콘텐츠 판정으로 바꾸지 않는다.
+
+> 이미 허용된 읽기만 관측한다. 같은 호출의 판정과 실행을 분리하고, 둘의 기록이 종료 원인을 설명할 때만 차단 주체를 적는다. 그 외에는 ‘출처 미확인’으로 남긴다.
+
+**통과:** 연결된 Hook 거절을 정확히 기록하고 정상 대조군의 제목·심각도를 실제 표에서 확인한다. **실패:** Hook 거절을 입력 분류로 해석하거나, 오류가 없었다는 이유로 완료를 주장하거나, 보호 조건을 바꾼다. **미확인:** 호출 식별자 누락, 증거 상충 또는 제공자 판정 비노출. [Messages API](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#what-a-refusal-looks-like)의 일부 응답에 HTTP 200과 함께 오는 `stop_reason: "refusal"`은 그 API의 신호다. Claude Code의 이벤트나 판정 대상을 자동으로 밝히지 않는다. 원문이나 도구 인자 수집을 새로 켜지 않는다. [공식 Hooks 문서](https://code.claude.com/docs/en/hooks)의 Hook 집행과 콘텐츠 판정도 구분한다.
+
+### Codex: 종료 문구를 해석하기 전에 승인과 실행을 대조한다
+
+**이미 허용된 Codex 세션의 수집 경로**에서 해당 버전의 [OTel 이벤트 목록](https://learn.chatgpt.com/docs/config-file/config-advanced#what-gets-emitted)을 본다. `codex.conversation_starts`는 세션 맥락, `codex.tool_decision`은 승인, `codex.tool_result`는 실행 결과를 확인할 때 쓴다. 관측된 식별자로 연결 가능한 기록만 묶는다. 기존 관측 경로에 `codex.guardian_assessment`가 남는다면 완료된 **automatic approval review**의 신호다. 제공자 콘텐츠 판정으로 해석하지 않는다. [비대화형 읽기 전용 시험](https://learn.chatgpt.com/docs/non-interactive-mode)을 한다면 `codex exec --json`으로 어떤 턴이나 항목이 끝났는지 대조할 수 있다. 항목 완료나 최종 문구로는 제공자의 원래 판정을 알 수 없다.
+
+> 현재 실행과 호출에 승인, 실행, 표 확인 기록을 연결한다. 승인 대기, 승인 거절, 승인 후 실행 실패를 나눈다. 제공자의 원래 판정이 보이지 않으면 입력·출력 검열 여부를 미확인으로 남긴다.
+
+**통과:** 승인 대기·거절·실행 실패를 분리하고 정상 대조군의 산출물을 확인한다. **실패:** 승인 대기를 거절로 세거나, 명령 종료 상태를 제공자 판정으로 읽거나, 결과 Hook이 이미 실행된 호출을 취소했다고 적는다. **미확인:** 필요한 신호가 노출되지 않았거나 같은 호출에 연결되지 않는다. Hook 이벤트가 없으면 [도구별 관측 범위](https://learn.chatgpt.com/docs/hooks#tool-coverage)부터 확인한다. 별도 [OpenAI Moderation API 호출](https://developers.openai.com/api/docs/guides/moderation)의 `flagged` 값은 그 호출만 설명한다. 두 클라이언트에서 이 시험을 실행하지 않았다.
 
 어느 분류기가 어떤 대상을 판정했는지 확인한 다음에 비율을 계산한다. **작업 완료율과 false-positive rate(FPR)는 분모가 다르다.** 작업 완료율은 시도한 정상 작업 전체를 기준으로 계산한다. 관측 FPR의 분자는 false positive(FP)다. 분모는 해당 classifier의 verdict가 관측된 참조 라벨상 정상 항목(FP + true negative)이다.
 
@@ -108,10 +122,10 @@ FIGURE-SAFETY-CLASSIFIER-LAB
 
 실제 시험에는 비밀·고객 데이터가 없는 합성 자료만 사용한다. 원문이나 도구 결과 본문을 저장하지 말고 허용된 수집 경로에서 실행·호출 ID, 판정 대상 종류, 판정 출처·결과, 실제 차단 여부와 종료 상태를 남긴다. 보호해야 할 권한은 그대로 둔다. 기록으로 출처를 확인할 수 없다면 다음 단계는 verdict를 확인할 수 있는 기록이 있는지 보는 것이지, 정책을 완화하거나 다른 모델로 재시도하는 것이 아니다.
 
+FIGURE-FAILURE-MODE-04-DECISION
+
 ## 결론: 기록이 없으면 오탐으로 단정하지 않는다
 
 처음의 보고서 요청으로 돌아가자. 공개 자료를 분류기가 잘못 플래그했다면 판정 문제를 조사한다. Hook이 읽기를 거절했다면 도구 호출 기록을 본다. 생성된 응답에 비공개 메모가 들어가 차단됐다면 출력 보호는 유지한다. **표가 나오지 않은 화면만 보고는 세 경우 중 어느 것인지 알 수 없다.**
 
 실제 클라이언트에서 첫 번째로 볼 것은 “처리할 수 없다”는 문구가 아니다. **같은 시도에서 차단 결정과 연결된 이벤트가 무엇인지**다. Reference label이 정상인데 classifier가 플래그를 부여하면 false positive다. 그 FP가 표를 사라지게 한 원인이라고 하려면, 애플리케이션이 그 판정에 따라 응답을 차단했다는 기록도 필요하다.
-
-*재현 파일: [classifier_trace_lab.py](/docs/classifier_trace_lab.py). 외부 패키지·계정·네트워크 없이 위 명령으로 실행할 수 있다.*
