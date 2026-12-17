@@ -184,3 +184,17 @@
     border-left: 2px solid #a3bdd4;
   }
 }
+
+.research-figure.failure-mode-trace :is(.lanes, .labsteps) ol {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+@media (min-width: 721px) {
+  .research-figure.failure-mode-trace .two-lanes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .research-figure.failure-mode-trace .lanes.two-lanes::before {
+    left: calc((100% - 0.75rem) / 4);
+    right: calc((100% - 0.75rem) / 4);
+  }
+}
