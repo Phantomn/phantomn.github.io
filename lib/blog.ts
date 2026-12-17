@@ -14,12 +14,14 @@ import sycophancyFigures from './sycophancy-figures.json'
 import overRefusalFigures from './over-refusal-figures.json'
 import refusalCalibrationFigures from './refusal-calibration-figures.json'
 import safetyClassifierFigures from './safety-classifier-figures.json'
+import agentFailureModeFigures from './agent-failure-mode-figures.json'
 
 const articleFigures = new Map<string, Record<'en' | 'ko', Record<string, string>>>([
   ['ai-agent-sycophancy', sycophancyFigures],
   ['ai-agent-over-refusal', overRefusalFigures],
   ['ai-agent-refusal-calibration', refusalCalibrationFigures],
   ['ai-agent-safety-classifier-false-positives', safetyClassifierFigures],
+  ...Object.entries(agentFailureModeFigures),
 ])
 
 const POSTS_DIR = path.join(process.cwd(), 'content/posts')
