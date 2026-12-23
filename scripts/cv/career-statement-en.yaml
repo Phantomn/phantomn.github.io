@@ -15,7 +15,7 @@ cv:
 
   sections:
     Summary:
-      - "Offensive Security Researcher with 24+ delivered projects spanning financial-sector Web/App penetration testing, OT/ICS (IEC 62443), IoT and medical-device (FDA) security, and cyber-defence exercise development. Achilles Communication Certificate Level 2 for an LS ELECTRIC automation device; NATO CCDCOE Locked Shields 2025 overall 6th of 17 and DFIR track 1st; 16 Linux kernel CVEs, 5 IoT CVEs, 3 LLM inference-engine CVEs, and 4 FVEs."
+      - "Offensive Security Researcher with 24+ delivered projects spanning financial-sector Web/App penetration testing, OT/ICS (IEC 62443), IoT and medical-device (FDA) security, and cyber-defence exercise development. Achilles Communication Certificate Level 2 for an LS ELECTRIC automation device; NATO CCDCOE Locked Shields 2025 overall 6th of 17 and DFIR track 1st; 16 Linux kernel CVEs, 6 IoT CVEs, 3 LLM inference-engine CVEs, and 4 FVEs."
 
     Core Competencies:
       - bullet: "Financial and public electronic-finance Web/App penetration testing - 12 sites across savings banks, capital, securities, insurance, and manufacturing (A3 Security)"
@@ -214,8 +214,8 @@ cv:
     Vulnerability Research:
       - label: "16 OS kernel CVEs - Best of the Best 8th"
         details: "Designed and built a custom filesystem fuzzer that surfaced 16 Linux kernel CVEs (including 0-days). Presented at CodeBlue 2019 (Tokyo) and Hack In The Box 2019 (Amsterdam)."
-      - label: "5 IoT CVEs - independent research"
-        details: "Embedded/IoT device vulnerability analysis. CVE-2024-33788/33789/33791/33792/33793 (up to CVSS 9.8 CRITICAL)."
+      - label: "6 IoT CVEs - CoreSecurity team"
+        details: "Embedded/IoT device vulnerability analysis. CVE-2024-33788/33789/33791/33792/33793, CVE-2025-55423 (up to CVSS 9.8 CRITICAL)."
       - label: "3 LLM CVEs - independent research"
         details: "llama.cpp inference-engine vulnerability analysis. CVE-2026-52130/52131/52132 (two remote unauthenticated DoS at CVSS 7.5; one abort on loading a malicious GGUF model)."
       - label: "4 FVEs - Findthegap bug bounty"

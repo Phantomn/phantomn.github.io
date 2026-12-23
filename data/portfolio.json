@@ -379,6 +379,14 @@
       "url": "/blog/fve-2026-8617-74513/"
     },
     {
+      "title": "CVE-2025-55423",
+      "description": "ipTIME upnp_relay() command injection (163 router models)",
+      "project": "IoT",
+      "type": "CVE",
+      "date": "2026-01-20",
+      "url": "https://github.com/Phantomn/CVE/tree/HEAD/CVE-2025-55423"
+    },
+    {
       "title": "CVE-2024-33788",
       "description": "Linksys E5600 command injection",
       "project": "IoT",

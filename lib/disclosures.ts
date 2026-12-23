@@ -127,9 +127,18 @@ export const disclosureGroups: DisclosureGroup[] = [
   },
   {
     "project": "IoT",
-    "period": "2024",
-    "description": "5 disclosures in the IoT group.",
+    "period": "2024-2025",
+    "description": "6 disclosures in the IoT group.",
+    "attribution": "CoreSecurity OT Research Team",
     "cves": [
+      {
+        "id": "CVE-2025-55423",
+        "summary": "ipTIME upnp_relay() command injection (163 router models)",
+        "category": "Injection / command execution",
+        "cwe": "CWE-94",
+        "url": "https://github.com/Phantomn/CVE/tree/HEAD/CVE-2025-55423",
+        "impact": "CVSS 9.8 (critical)"
+      },
       {
         "id": "CVE-2024-33788",
         "summary": "Linksys E5600 command injection",
@@ -171,7 +180,12 @@ export const disclosureGroups: DisclosureGroup[] = [
         "impact": "CVSS 5.3 (medium)"
       }
     ],
-    "evidence": []
+    "evidence": [
+      {
+        "label": "Proof of concept",
+        "url": "https://github.com/Phantomn/CVE/tree/HEAD/CVE-2025-55423"
+      }
+    ]
   },
   {
     "project": "Kernel",
@@ -330,7 +344,7 @@ const countBy = (category: DisclosureCategory) =>
   allCveDisclosures.filter((item) => item.category === category).length
 
 export const disclosureSummary = {
-  cves: 25,
+  cves: 26,
   fves: 4,
   pending: 0,
   projects: 5,
