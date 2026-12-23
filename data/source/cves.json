@@ -421,7 +421,8 @@
       "router",
       "command-injection",
       "linksys"
-    ]
+    ],
+    "attribution": "CoreSecurity OT Research Team"
   },
   {
     "id": "CVE-2024-33789",
@@ -445,7 +446,8 @@
       "router",
       "command-injection",
       "linksys"
-    ]
+    ],
+    "attribution": "CoreSecurity OT Research Team"
   },
   {
     "id": "CVE-2024-33791",
@@ -469,7 +471,8 @@
       "router",
       "cross-site-scripting",
       "netis"
-    ]
+    ],
+    "attribution": "CoreSecurity OT Research Team"
   },
   {
     "id": "CVE-2024-33792",
@@ -493,7 +496,8 @@
       "router",
       "os-command-injection",
       "netis"
-    ]
+    ],
+    "attribution": "CoreSecurity OT Research Team"
   },
   {
     "id": "CVE-2024-33793",
@@ -517,7 +521,33 @@
       "router",
       "os-command-injection",
       "netis"
-    ]
+    ],
+    "attribution": "CoreSecurity OT Research Team"
+  },
+  {
+    "id": "CVE-2025-55423",
+    "title": "ipTIME upnp_relay() command injection (163 router models)",
+    "year": 2025,
+    "groupKey": "iot",
+    "groupLabel": "IoT",
+    "severity": "critical",
+    "status": "published",
+    "href": "https://github.com/Phantomn/CVE/tree/HEAD/CVE-2025-55423",
+    "nvdHref": "https://nvd.nist.gov/vuln/detail/CVE-2025-55423",
+    "summary": "A command injection vulnerability exists in the upnp_relay() function in multiple ipTIME router models because the controlURL value used to pass port-forwarding information to an upper router is passed to system() without proper validation or sanitization, allowing OS command injection.",
+    "cvssBaseScore": 9.8,
+    "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "cwe": "CWE-94",
+    "published": "2026-01-20",
+    "lastModified": "2026-06-17",
+    "nvdStatus": "Analyzed",
+    "topics": [
+      "iot",
+      "router",
+      "command-injection",
+      "iptime"
+    ],
+    "attribution": "CoreSecurity OT Research Team"
   },
   {
     "id": "CVE-2026-52130",

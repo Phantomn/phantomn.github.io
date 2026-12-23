@@ -80,7 +80,9 @@ const assigned = cves.filter((c) => c.id.startsWith('CVE') && !c.id.includes('UN
 const fves = cves.filter((c) => c.id.startsWith('FVE'))
 const pending = cves.filter((c) => c.id.includes('UNASSIGNED'))
 // 팀 성과(attribution 있음)인 assigned CVE 수. claims 가 "혼자 다 한 것" 처럼 보이지 않게 명시한다.
-const kernelTeamCves = assigned.filter((c) => c.attribution).length
+const teamCves = (group) => assigned.filter((c) => c.attribution && c.groupKey === group).length
+const kernelTeamCves = teamCves('Kernel')
+const routerTeamCves = teamCves('iot')
 // href/nvdHref 가 '#'(FVE 상세 비공개) 이면 링크가 없는 것으로 본다.
 const realHref = (c) => [c.href, c.nvdHref].find((h) => h && h !== '#')
 const groupNames = [...new Set(cves.map((c) => c.groupLabel ?? c.groupKey))]
@@ -226,7 +228,7 @@ const byGroup = cves.reduce((acc, c) => ((acc[c.groupLabel ?? c.groupKey] ??= []
 const CWE_CATEGORY = [
   [['416', '787'], 'Memory corruption'],
   [['125'], 'Out-of-bounds read'],
-  [['77', '78', '79'], 'Injection / command execution'],
+  [['77', '78', '79', '94'], 'Injection / command execution'],
   [['306', '620', '639', '284', '200', '532'], 'Authentication / access control'],
   [['476', '674', '617', '190', '1285'], 'Logic / denial of service'],
 ]
@@ -394,18 +396,19 @@ const claimsDoc = {
     {
       id: `${base}#published-cves`,
       type: 'TrackRecordClaim',
-      statement: `The findings ledger lists ${assigned.length} CVE records with assigned identifiers, grouped as ${groupNames.join(', ')}. Of these, ${kernelTeamCves} Linux kernel filesystem CVEs were found as part of a Best of the Best (BoB) team project, not as sole author.`,
+      statement: `The findings ledger lists ${assigned.length} CVE records with assigned identifiers, grouped as ${groupNames.join(', ')}. Of these, ${kernelTeamCves} Linux kernel filesystem CVEs were found as part of a Best of the Best (BoB) team project and ${routerTeamCves} router CVEs with the CoreSecurity OT Research Team, not as sole author.`,
       predicate: 'https://schema.org/numberOfItems',
       object: {
         type: 'Number',
         value: assigned.length,
         unit: 'CVE records with assigned identifiers',
-        qualifier: `Counted from this site's own ledger. ${kernelTeamCves} of these are Linux kernel filesystem CVEs from a five-person BoB team project (a ported JANUS fuzzer), where the subject was one contributor. ${fves.length} further findings are masked platform disclosures (FVE) and ${pending.length} awaits an identifier. Verify each identifier through the linked registry.`,
+        qualifier: `Counted from this site's own ledger. ${kernelTeamCves} of these are Linux kernel filesystem CVEs from a five-person BoB team project (a ported JANUS fuzzer), where the subject was one contributor, and ${routerTeamCves} are router CVEs credited to the CoreSecurity OT Research Team. ${fves.length} further findings are masked platform disclosures (FVE) and ${pending.length} awaits an identifier. Verify each identifier through the linked registry.`,
       },
       status: 'active',
       evidence: [
         { url: `${SITE}/en/findings`, title: 'Findings ledger', sourceType: 'issuer' },
         { url: `https://github.com/bobfuzzer/CVE`, title: 'Team proof-of-concept repository (BoB, kernel CVEs)', sourceType: 'primary' },
+        { url: `https://github.com/${GITHUB}/CVE`, title: 'Write-ups and proofs of concept (CoreSecurity team, router CVEs)', sourceType: 'primary' },
         { url: 'https://nvd.nist.gov/vuln/search', title: 'National Vulnerability Database search', sourceType: 'registry' },
       ],
       assurance: linked(['derived-from-public-ledger', 'primary-source', 'independent-source']),
@@ -502,7 +505,7 @@ writeFileSync(
 
 This is Seungpyo Hong's personal portfolio and research archive. Views published here are his own and do not represent his employer or any client.
 
-Public evidence includes ${assigned.length} CVE records with assigned identifiers (groups: ${groupNames.join(', ')}), of which ${kernelTeamCves} Linux kernel filesystem CVEs come from a five-person Best of the Best (BoB) team project rather than sole authorship; plus ${fves.length} masked platform disclosures without public identifiers, ${projects.length} delivered projects, and ${competitions.length} cyber-defence exercise records. The strongest exercise result is ${ls2025.name} ${ls2025.year}: ${resultOf(ls2025)}.
+Public evidence includes ${assigned.length} CVE records with assigned identifiers (groups: ${groupNames.join(', ')}), of which ${kernelTeamCves} Linux kernel filesystem CVEs come from a five-person Best of the Best (BoB) team project and ${routerTeamCves} router CVEs from the CoreSecurity OT Research Team rather than sole authorship; plus ${fves.length} masked platform disclosures without public identifiers, ${projects.length} delivered projects, and ${competitions.length} cyber-defence exercise records. The strongest exercise result is ${ls2025.name} ${ls2025.year}: ${resultOf(ls2025)}.
 
 Counts on this page are generated from the site's own data files at build time. Exercise scoreboards and client engagements are not public, so those entries are first-party assertions.
 
