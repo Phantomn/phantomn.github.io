@@ -25,11 +25,19 @@ cv:
       - bullet: "Cyber-defence exercise development and operation - KEPCO ELECCON, NATO CCDCOE Locked Shields 2025 (overall 6th of 17, DFIR 1st), APEX 2025/2026 Green Team, DFIR challenge development"
 
     Experience:
+      - company: Doverunner
+        position: Vulnerability Researcher
+        start_date: 2026-10
+        end_date: present
+        highlights:
+          - "Vulnerability research"
+          - "Building a Vulnerability Assessment and Penetration Testing (VAPT) framework"
+
       - company: CoreSecurity
         position: Associate Researcher, ICS Security Research Team
         location: Seoul
         start_date: 2021-06
-        end_date: present
+        end_date: 2026-10
         highlights:
           - "[Company] Specialist security firm in OT/ICS and physical-AI security, cyber training, and digital financial-crime response"
           - "OT/ICS security - IEC 62443-4-2 threat modeling and penetration testing, Achilles Level 2 certification, and automated assessment tooling"

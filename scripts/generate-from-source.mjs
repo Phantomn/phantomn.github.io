@@ -126,9 +126,15 @@ const portfolio = {
   },
   experience: [
     {
+      title: t.experience.doverunner.role,
+      company: t.experience.doverunner.company,
+      period: `2026.10 - ${t.present}`,
+      description: ['research', 'framework'].map((k) => t.experience.doverunner.bullets[k]).join(' '),
+    },
+    {
       title: t.experience.coresec.role,
       company: t.experience.coresec.company,
-      period: `2021.06 - ${t.present}`,
+      period: '2021.06 - 2026.10',
       description: ['ot', 'achilles', 'iot'].map((k) => t.experience.coresec.bullets[k]).join(' '),
     },
     {
@@ -368,7 +374,7 @@ const claimsDoc = {
       id: `${base}#professional-role`,
       type: 'ProfessionalClaim',
       statement:
-        'Seungpyo Hong is an Associate Researcher on the ICS Security Research Team at CoreSecurity, working on Web/App and OT/ICS penetration testing, vulnerability research, and security consulting. The research published here is his own.',
+        'Seungpyo Hong is a vulnerability researcher at Doverunner, working on vulnerability research and a Vulnerability Assessment and Penetration Testing (VAPT) framework. The research published here is his own.',
       predicate: 'https://schema.org/jobTitle',
       object: { type: 'Text', value: 'Offensive Security Researcher' },
       status: 'active',
