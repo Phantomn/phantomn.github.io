@@ -41,6 +41,7 @@ export const disclosureGroups: DisclosureGroup[] = [
     "project": "Database",
     "period": "2026",
     "description": "1 disclosures in the Database group.",
+    "attribution": "Found by Daesik Bae (pinebudweiser), jointly credited",
     "cves": [
       {
         "id": "CVE-2026-107821",
@@ -72,7 +73,7 @@ export const disclosureGroups: DisclosureGroup[] = [
         "category": "Logic / denial of service",
         "cwe": "CWE-617",
         "url": "/blog/cve-2026-52131/",
-        "impact": "CVSS 5.5 (medium)"
+        "impact": "CVSS 7.5 (high)"
       },
       {
         "id": "CVE-2026-52132",
@@ -153,7 +154,7 @@ export const disclosureGroups: DisclosureGroup[] = [
         "category": "Injection / command execution",
         "cwe": "CWE-77",
         "url": "/blog/e5600-wps-command-injection/",
-        "impact": "CVSS 8.2 (medium)"
+        "impact": "CVSS 9.8 (critical)"
       },
       {
         "id": "CVE-2024-33791",
@@ -161,7 +162,7 @@ export const disclosureGroups: DisclosureGroup[] = [
         "category": "Injection / command execution",
         "cwe": "CWE-79",
         "url": "/blog/netis-mex605-vulnerability-research/",
-        "impact": "CVSS 4.6 (high)"
+        "impact": "CVSS 4.6 (medium)"
       },
       {
         "id": "CVE-2024-33792",
@@ -319,7 +320,7 @@ export const disclosureGroups: DisclosureGroup[] = [
         "category": "Logic / denial of service",
         "cwe": "CWE-476",
         "url": "/blog/cve-2019-18885/",
-        "impact": "CVSS 5.5 (high)"
+        "impact": "CVSS 5.5 (medium)"
       }
     ],
     "evidence": []
