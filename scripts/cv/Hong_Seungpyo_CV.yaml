@@ -13,7 +13,7 @@ cv:
 
   sections:
     summary:
-      - "NATO CCDCOE Locked Shields 2025 overall 6th of 17 (DFIR #1) · 25 CVEs (OS Kernel 16 + IoT 5 + LLM 3 + Database 1). Offensive Security Researcher with 6 years across financial Web/App pentesting and OT/ICS security. Built an AI Orchestration Framework (IDA · Burp Suite · Frida · CodeQL via MCP + A2A) that auto-identifies Low–Medium vulnerabilities on live targets."
+      - "NATO CCDCOE Locked Shields 2025 overall 6th of 17 (DFIR #1) · 26 CVEs (OS Kernel 16 + IoT 6 + LLM 3 + Database 1). Offensive Security Researcher with 6 years across financial Web/App pentesting and OT/ICS security. Built an AI Orchestration Framework (IDA · Burp Suite · Frida · CodeQL via MCP + A2A) that auto-identifies Low–Medium vulnerabilities on live targets."
 
     experience:
       - company: Doverunner
@@ -67,8 +67,8 @@ cv:
       - label: "OS Kernel CVEs (16) - Best of the Best 8th Cohort"
         details: "Designed & implemented a custom File System Fuzzer; derived 16 CVEs (0-day + 1-day) from Linux kernel. Presented at **CodeBlue 2019** (Tokyo) & **Hack In The Box 2019** (Amsterdam). CVE-2019-18885, 19036, 19037, 19039, 19318, 19319, 19377, 19378, 19447, 19448, 19449, 19813, 19814, 19815, 19816, 19927"
 
-      - label: "IoT CVEs (5) - Independent Research"
-        details: "Embedded/IoT device vulnerability analysis. CVE-2024-33788 (CVSS 8.0 HIGH), CVE-2024-33789 (CVSS 9.8 CRITICAL), CVE-2024-33791 (CVSS 4.6 MEDIUM), CVE-2024-33792 (CVSS 9.8 CRITICAL), CVE-2024-33793 (CVSS 5.3 MEDIUM)"
+      - label: "IoT CVEs (6) - CoreSecurity Team"
+        details: "Embedded/IoT device vulnerability analysis. CVE-2024-33788 (CVSS 8.0 HIGH), CVE-2024-33789 (CVSS 9.8 CRITICAL), CVE-2024-33791 (CVSS 4.6 MEDIUM), CVE-2024-33792 (CVSS 9.8 CRITICAL), CVE-2024-33793 (CVSS 5.3 MEDIUM), CVE-2025-55423 (CVSS 9.8 CRITICAL, 163 ipTIME router models)"
 
       - label: "LLM CVEs (3) - Independent Research"
         details: "LLM inference engine (llama.cpp) vulnerability analysis. CVE-2026-52130 (CVSS 7.5 HIGH, CWE-674 uncontrolled recursion DoS in json-schema-to-grammar), CVE-2026-52132 (CVSS 7.5 HIGH, CWE-190 integer overflow DoS via /rerank negative top_n), CVE-2026-52131 (CVSS 5.5 MEDIUM, CWE-617 reachable assertion in gguf_reader::read on malicious model load)"

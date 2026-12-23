@@ -123,7 +123,6 @@
     "groups": "research groups",
     "noteHeading": "CVE record, advisory, and public finding are different labels",
     "noteBody": "A CVE is the public vulnerability record. A vendor may separately publish an advisory, and some findings are documented only in a patch or issue without a CVE. This ledger counts {cves} assigned records as CVE disclosures and keeps {fves} platform-masked disclosures (FVE) separate. Severity is never inferred from an identifier.",
-    "teamProject": "BoB team project",
     "cveCount": "{count} CVEs",
     "impact": "Impact",
     "additionalEyebrow": "Public, without a CVE",
@@ -162,7 +161,7 @@
     "eyebrow": "Evidence archive",
     "title": "Security Findings & Disclosures",
     "intro": "The complete public record behind the portfolio: assigned CVEs, platform-masked disclosures (FVE), and per-project ledgers in a form that is searchable and linkable.",
-    "provenance": "Restored from the pre-migration snapshot and cross-checked against the official CVE record corpus. The Linux kernel filesystem CVEs are from a Best of the Best (BoB) team project; the proof-of-concept code lives in the team repository.",
+    "provenance": "Restored from the pre-migration snapshot and cross-checked against the official CVE record corpus. The Linux kernel filesystem CVEs are from a Best of the Best (BoB) team project; the proof-of-concept code lives in the team repository. The router CVEs are from the CoreSecurity OT Research Team.",
     "cveCorpus": "Official CVE record corpus"
   },
   "footer": {

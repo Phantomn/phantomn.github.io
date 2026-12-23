@@ -92,11 +92,11 @@ export default async function DisclosureLedger() {
               <div>
                 <p className="eyebrow mb-2">{group.period}</p>
                 <h2 className="text-2xl font-semibold text-fg">{group.project}</h2>
-                {/* 팀 성과인 그룹(커널 = BoB)은 개인 단독으로 읽히지 않게 배지를 단다. */}
+                {/* 팀 성과인 그룹(커널 = BoB, IoT = CoreSecurity)은 개인 단독으로 읽히지 않게 배지를 단다. */}
                 {group.attribution && (
                   <span className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-line bg-surface/60 px-2.5 py-1 text-xs text-muted">
                     <Users size={12} className="flex-shrink-0 text-accent" aria-hidden="true" />
-                    {t('teamProject')}
+                    {group.attribution}
                   </span>
                 )}
               </div>
