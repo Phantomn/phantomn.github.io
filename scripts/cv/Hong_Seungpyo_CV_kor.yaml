@@ -77,7 +77,7 @@ cv:
         details: "임베디드/IoT 장비 취약점 분석. CVE-2024-33788 (CVSS 8.0 HIGH), CVE-2024-33789 (CVSS 9.8 CRITICAL), CVE-2024-33791 (CVSS 4.6 MEDIUM), CVE-2024-33792 (CVSS 9.8 CRITICAL), CVE-2024-33793 (CVSS 5.3 MEDIUM), CVE-2025-55423 (CVSS 9.8 CRITICAL, ipTIME 공유기 163개 모델)"
 
       - label: "LLM CVE 3건 - 개인 연구"
-        details: "LLM 추론 엔진(llama.cpp) 취약점 분석. CVE-2026-52130 (CVSS 7.5 HIGH, CWE-674 json-schema-to-grammar 무제어 재귀 DoS), CVE-2026-52132 (CVSS 7.5 HIGH, CWE-190 /rerank 음수 top_n 정수 오버플로 DoS), CVE-2026-52131 (CVSS 5.5 MEDIUM, CWE-617 악성 GGUF 모델 로드 시 gguf_reader::read 도달 가능 어서션)"
+        details: "LLM 추론 엔진(llama.cpp) 취약점 분석. CVE-2026-52130 (CVSS 7.5 HIGH, CWE-674 json-schema-to-grammar 무제어 재귀 DoS), CVE-2026-52132 (CVSS 7.5 HIGH, CWE-190 /rerank 음수 top_n 정수 오버플로 DoS), CVE-2026-52131 (CVSS 7.5 HIGH, CWE-617 악성 GGUF 모델 로드 시 gguf_reader::read 도달 가능 어서션)"
 
       - label: "버그바운티 FVE 4건 - FindTheGap"
         details: "비공개 버그바운티 프로그램에 인증과 접근 제어 결함 4건 신고 - 인증 누락에 따른 계정 탈취, 본인인증 정보 무단 노출, 인증 없는 API를 통한 개인정보 노출 (CVSS 최대 9.8 CRITICAL, CWE-284, CWE-306, CWE-200). 대상과 기술 상세는 공개 정책에 따라 밝히지 않음."

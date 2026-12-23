@@ -180,7 +180,7 @@
   "contact": {
     "eyebrow": "Work with me",
     "title": "Choose the shortest path",
-    "intro": "Now I'm a vulnerability researcher at Doverunner, where I also build a Vulnerability Assessment and Penetration Testing (VAPT) framework. I'm glad to hear from hiring teams working on hard security problems.",
+    "intro": "Now I'm a vulnerability researcher at Doverunner, where I also build a Vulnerability Assessment and Penetration Testing (VAPT) framework. I'm always happy to talk about hard security problems.",
     "hiring": {
       "eyebrow": "for Recruiter",
       "title": "Evaluate role fit quickly",
@@ -195,7 +195,7 @@
     "ogDescription": "A concise hiring-team view of role fit, current focus, public evidence, experience, and contact.",
     "eyebrow": "for Recruiter",
     "title": "I find vulnerabilities in systems that ship, and prove them with exploits",
-    "lead": "Now I'm a vulnerability researcher at Doverunner, where I also build a Vulnerability Assessment and Penetration Testing (VAPT) framework. I'm glad to hear from teams working on hard security problems. This page is the shortest route through the evidence; timing and fit are discussed directly.",
+    "lead": "Now I'm a vulnerability researcher at Doverunner, where I also build a Vulnerability Assessment and Penetration Testing (VAPT) framework. I'm always happy to talk about hard security problems. This page is the shortest route through the evidence.",
     "downloadCv": "Download resume (PDF)",
     "startConversation": "Start a conversation",
     "statFindings": "Findings",

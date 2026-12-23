@@ -327,7 +327,7 @@
       "description": "llama.cpp json-schema-to-grammar uncontrolled recursion",
       "project": "LLM",
       "type": "CVE",
-      "date": "2026-08-12",
+      "date": "2026-09-01",
       "url": "/blog/cve-2026-52130/"
     },
     {
@@ -335,7 +335,7 @@
       "description": "llama.cpp gguf_reader::read reachable assertion",
       "project": "LLM",
       "type": "CVE",
-      "date": "2026-08-12",
+      "date": "2026-09-01",
       "url": "/blog/cve-2026-52131/"
     },
     {
@@ -343,7 +343,7 @@
       "description": "llama.cpp /rerank negative top_n denial of service",
       "project": "LLM",
       "type": "CVE",
-      "date": "2026-08-12",
+      "date": "2026-09-01",
       "url": "/blog/cve-2026-52132/"
     },
     {
