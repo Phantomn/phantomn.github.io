@@ -25,11 +25,19 @@ cv:
       - bullet: "사이버 공방 훈련 개발·운영 - 한국전력 ELECCON, NATO CCDCOE Locked Shields 2025 종합 6위(17팀 중) · DFIR 1위, APEX 2025·2026 Green Team, DFIR 문제 개발"
 
     경력:
+      - company: Doverunner
+        position: 취약점 연구원
+        start_date: 2026-10
+        end_date: present
+        highlights:
+          - "취약점 연구(Vulnerability Research)"
+          - "취약점 점검 및 모의해킹(VAPT) 프레임워크 개발"
+
       - company: 코어시큐리티 (CoreSecurity)
         position: ICS 보안연구팀 주임 연구원
         location: 서울
         start_date: 2021-06
-        end_date: present
+        end_date: 2026-10
         highlights:
           - "[기업] OT/ICS·피지컬 AI 보안, 사이버 교육훈련, 디지털금융범죄 대응 전문 보안기업"
           - "OT/ICS 보안 - IEC 62443-4-2 Threat Modeling·모의해킹, LS ELECTRIC Achilles Level 2 인증 취득, 자동화 점검 도구 개발"

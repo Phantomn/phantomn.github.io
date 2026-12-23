@@ -2,8 +2,8 @@
   "$schema": "https://blog.ph4nt0m.xyz/.well-known/claims.schema.json",
   "id": "https://blog.ph4nt0m.xyz/.well-known/claims.json",
   "version": "1.0.0",
-  "issuedAt": "2026-10-14T00:00:00Z",
-  "validUntil": "2027-10-14T00:00:00Z",
+  "issuedAt": "2026-12-23T00:00:00Z",
+  "validUntil": "2027-12-23T00:00:00Z",
   "purpose": [
     "candidate-screening",
     "agent-discovery",
@@ -58,13 +58,13 @@
           "first-party-assertion",
           "primary-source"
         ],
-        "reviewedAt": "2026-10-14"
+        "reviewedAt": "2026-12-23"
       }
     },
     {
       "id": "https://blog.ph4nt0m.xyz/.well-known/claims.json#professional-role",
       "type": "ProfessionalClaim",
-      "statement": "Seungpyo Hong is an Associate Researcher on the ICS Security Research Team at CoreSecurity, working on Web/App and OT/ICS penetration testing, vulnerability research, and security consulting. The research published here is his own.",
+      "statement": "Seungpyo Hong is a vulnerability researcher at Doverunner, working on vulnerability research and a Vulnerability Assessment and Penetration Testing (VAPT) framework. The research published here is his own.",
       "predicate": "https://schema.org/jobTitle",
       "object": {
         "type": "Text",
@@ -83,7 +83,7 @@
         "basis": [
           "first-party-assertion"
         ],
-        "reviewedAt": "2026-10-14"
+        "reviewedAt": "2026-12-23"
       }
     },
     {
@@ -116,7 +116,7 @@
         "basis": [
           "first-party-assertion"
         ],
-        "reviewedAt": "2026-10-14"
+        "reviewedAt": "2026-12-23"
       }
     },
     {
@@ -155,7 +155,7 @@
           "primary-source",
           "independent-source"
         ],
-        "reviewedAt": "2026-10-14"
+        "reviewedAt": "2026-12-23"
       }
     },
     {
@@ -181,7 +181,7 @@
         "basis": [
           "first-party-assertion"
         ],
-        "reviewedAt": "2026-10-14"
+        "reviewedAt": "2026-12-23"
       }
     },
     {
@@ -219,7 +219,7 @@
           "first-party-assertion",
           "primary-source"
         ],
-        "reviewedAt": "2026-10-14"
+        "reviewedAt": "2026-12-23"
       }
     }
   ],
