@@ -33,9 +33,15 @@
   },
   "experience": [
     {
+      "title": "Vulnerability Researcher",
+      "company": "Doverunner",
+      "period": "2026.10 - Present",
+      "description": "Conducts vulnerability research. Builds a Vulnerability Assessment and Penetration Testing (VAPT) framework."
+    },
+    {
       "title": "ICS Security Researcher (Associate Researcher)",
       "company": "CoreSecurity",
-      "period": "2021.06 - Present",
+      "period": "2021.06 - 2026.10",
       "description": "OT/ICS security - performed IEC 62443-4-2 based threat modeling and penetration testing. Earned the Achilles Communication Certificate Level 2 for LS ELECTRIC automation devices and developed an automated assessment tool. IoT security - developed and validated smart-building IoT vulnerability-detection technology and built IoT/CCTV incident-investigation tools."
     },
     {

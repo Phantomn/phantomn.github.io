@@ -16,11 +16,19 @@ cv:
       - "NATO CCDCOE Locked Shields 2025 overall 6th of 17 (DFIR #1) · 25 CVEs (OS Kernel 16 + IoT 5 + LLM 3 + Database 1). Offensive Security Researcher with 6 years across financial Web/App pentesting and OT/ICS security. Built an AI Orchestration Framework (IDA · Burp Suite · Frida · CodeQL via MCP + A2A) that auto-identifies Low–Medium vulnerabilities on live targets."
 
     experience:
+      - company: Doverunner
+        position: Vulnerability Researcher
+        start_date: 2026-10
+        end_date: present
+        highlights:
+          - "Vulnerability research"
+          - "Building a Vulnerability Assessment and Penetration Testing (VAPT) framework"
+
       - company: CoreSecurity
         position: ICS Security Researcher (Senior)
         location: Seoul, South Korea
         start_date: 2021-06
-        end_date: present
+        end_date: 2026-10
         highlights:
           - "IEC 62443-4-2 Threat Modeling & pentesting - contributed to LS ELECTRIC Achilles Level 2 certification"
           - "FDA eSTAR security consulting & medical device penetration testing"

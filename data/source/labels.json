@@ -58,6 +58,14 @@
       "cyberRange": "Cyber exercises - KEPCO ELECCON challenge development and operation, NATO CCDCOE Locked Shields 2025 and 2026 blue team, and APEX CTF 2025 DFIR challenge development"
     },
     "experience": {
+      "doverunner": {
+        "role": "Vulnerability Researcher",
+        "company": "Doverunner",
+        "bullets": {
+          "research": "Conducts vulnerability research.",
+          "framework": "Builds a Vulnerability Assessment and Penetration Testing (VAPT) framework."
+        }
+      },
       "coresec": {
         "role": "ICS Security Researcher (Associate Researcher)",
         "company": "CoreSecurity",

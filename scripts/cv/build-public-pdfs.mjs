@@ -18,7 +18,6 @@ const dry = process.argv.includes("--dry");
 const TARGETS = [
   ["Hong_Seungpyo_CV_kor.yaml", ["resume-ko"]],
   ["Hong_Seungpyo_CV.yaml", ["resume-en", "resume-enus", "resume-ptbr"]],
-  ["Hong_Seungpyo_CV_custom.yaml", ["resume-custom"]],
   ["career-statement-ko.yaml", ["career-statement-ko"]],
   ["career-statement-en.yaml", ["career-statement-en"]],
 ];
