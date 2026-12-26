@@ -117,8 +117,10 @@ I also failed in the opposite direction. I stacked so many checks and rules that
 
 I cut next year down to three things.
 
-1. **One day a week with no input at all.** I pick the day in advance and keep it.
-2. **One root, many stems.** The one root I have is the ability to find a vulnerability and carry it through verification. Bounty programs, disclosure rewards, and public writing are stems from that root. I will not start anything next year that needs a different root.
+1. **One day a week with no work and no research.** I pick the day in advance and keep it. The one exception is the game app I build as a hobby.
+2. **Two roots, stems on each.** One is the ability to find a vulnerability and carry it through verification. The other is investing what that earns. Research earns and investing compounds. Bounty programs and public writing are stems from the first root. I will not add a root beyond these two next year.
 3. **One stem at a time.** I spend the first quarter not adding stems but confirming that my assessment framework actually finds high-impact types. The next stem opens only after the previous one produces a result.
 
 I hope next year's review lists many more days off than this one.
+
+_I revised this section once on the day I published it. I first wrote one root, and later the same day, while drawing up a 20-year plan, I decided to make investing a second root._
