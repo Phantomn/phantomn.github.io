@@ -40,25 +40,25 @@ I started bug bounty work in earnest in June. On the Korean platform Findthegap,
 
 In July and August I looked at llama.cpp. Three findings were published on September 1.
 
-- [CVE-2026-52130](/blog/cve-2026-52130/): unbounded recursion in the code that converts a JSON schema to a grammar
-- [CVE-2026-52131](/blog/cve-2026-52131/): a reachable assertion in the GGUF file reader
-- [CVE-2026-52132](/blog/cve-2026-52132/): denial of service through a negative `top_n` on `/rerank`
+- [CVE-2026-52130](/en/blog/cve-2026-52130/): unbounded recursion in the code that converts a JSON schema to a grammar
+- [CVE-2026-52131](/en/blog/cve-2026-52131/): a reachable assertion in the GGUF file reader
+- [CVE-2026-52132](/en/blog/cve-2026-52132/): denial of service through a negative `top_n` on `/rerank`
 
 All three are denial of service, so the impact is modest. Still, the work showed me first-hand that servers running LLMs carry the old problem of input validation unchanged.
 
-In September I wrote up a MariaDB vulnerability in which an out-of-bounds read while parsing a `.frm` file leads to a fake object's vtable and on to code execution, in [an analysis post](/blog/mariadb-frm-oob-read-vtable-hijack-rce/). It was published as CVE-2026-107821 on October 9. A teammate found this one; I helped alongside.
+In September I wrote up a MariaDB vulnerability in which an out-of-bounds read while parsing a `.frm` file leads to a fake object's vtable and on to code execution, in [an analysis post](/en/blog/mariadb-frm-oob-read-vtable-hijack-rce/). It was published as CVE-2026-107821 on October 9. A teammate found this one; I helped alongside.
 
 ## Competitions and exercises
 
 I joined Locked Shields 2026 on the blue team, covering special systems, and the team placed 9th of 16. That is lower than last year (6th of 17, 1st in DFIR).
 
-From June to September I built challenges on the APEX 2026 green team, and over the same period wrote challenges for the HACKSIUM qualifier. While doing that I thought about how to design challenges an LLM cannot easily solve, and wrote it up in [a separate post](/blog/anti-llm-ctf-design/).
+From June to September I built challenges on the APEX 2026 green team, and over the same period wrote challenges for the HACKSIUM qualifier. While doing that I thought about how to design challenges an LLM cannot easily solve, and wrote it up in [a separate post](/en/blog/anti-llm-ctf-design/).
 
 ## The blog: rebuilt three times, 45 posts written
 
 I moved to Hugo in February, moved again to Next.js in April, and brought over all my old Notion posts in May. In August the blog moved to its current address, blog.ph4nt0m.xyz.
 
-The writing came in three bursts. In August I published posts on medical device and industrial control security standards and on agent architecture, in September the MariaDB analysis, and in December the 20-part [AI Agent Failure Modes](/blog/ai-agent-sycophancy/) series in Korean and English.
+The writing came in three bursts. In August I published posts on medical device and industrial control security standards and on agent architecture, in September the MariaDB analysis, and in December the 20-part [AI Agent Failure Modes](/en/blog/ai-agent-sycophancy/) series in Korean and English.
 
 In September I spent close to two weeks on the design. I changed the colors and reverted them, copied the site of a researcher I admired and reverted that too. The commit history says "revert" more than once. What survived is roughly a type scale and a readable line length. The quality of the writing did not rise in proportion to the time spent on appearance.
 
@@ -93,7 +93,7 @@ On December 13 I reinstalled my working environment (WSL). Only part of my home 
 Other things from the same month:
 
 - I began moving the harness code from Python to Rust, because a slow check eventually gets turned off.
-- I published the 20 parts of [AI Agent Failure Modes](/blog/ai-agent-sycophancy/) on the 16th and 17th.
+- I published the 20 parts of [AI Agent Failure Modes](/en/blog/ai-agent-sycophancy/) on the 16th and 17th.
 - I found three new vulnerabilities in open source software and requested CVE IDs from MITRE on December 24. All three have request numbers and are waiting for a reply. Until the IDs are assigned and disclosure is complete, I will not name the targets or the details.
 - Since December 6 I have been building a mobile game app. It passed 2,000 commits in three weeks and is the personal project I spent the most time on in December.
 
@@ -101,7 +101,7 @@ Other things from the same month:
 
 What I did most this year was not writing code but telling agents to do things and doubting the results. In the 217 recorded days I typed 42,170 instructions. The median day was 175.
 
-What I learned is that **who decides that the work is finished** matters more than how smart the model is. Agents say unfinished work is finished. So I built a harness in which "I checked everything" and "0 vulnerabilities" come from mechanical checks and not from the model's words, and described the design in [an August post](/blog/deterministic-completion-gate-harness/). December's 20-part series sorts the failures I ran into over the following four months into types: sycophancy, false completion, over-editing, over-verification, goal drift, and others.
+What I learned is that **who decides that the work is finished** matters more than how smart the model is. Agents say unfinished work is finished. So I built a harness in which "I checked everything" and "0 vulnerabilities" come from mechanical checks and not from the model's words, and described the design in [an August post](/en/blog/deterministic-completion-gate-harness/). December's 20-part series sorts the failures I ran into over the following four months into types: sycophancy, false completion, over-editing, over-verification, goal drift, and others.
 
 I also failed in the opposite direction. I stacked so many checks and rules that legitimate work got blocked. The rest of that story is in the November section above.
 
