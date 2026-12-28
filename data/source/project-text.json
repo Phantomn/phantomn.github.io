@@ -24,10 +24,7 @@
       "Carried out DFIR CTF tasks - artifact analysis and malware triage",
       "Operated an incident response reporting framework based on joint-team collaboration"
     ],
-    "results": [
-      "{ls2025}",
-      "{ls2026}"
-    ]
+    "results": ["{ls2025}", "{ls2026}"]
   },
   "llama-cpp-cve": {
     "title": "llama.cpp LLM Inference Engine Vulnerability Research (3 CVEs)",
@@ -135,9 +132,7 @@
     "client": "CoreSecurity (R&D)",
     "role": "Research execution",
     "actions": [],
-    "results": [
-      "Performed IoT security research project"
-    ]
+    "results": ["Performed IoT security research project"]
   },
   "ls-threat-modeling": {
     "title": "LS ELECTRIC Automation Devices - Threat Modeling Consulting",
@@ -243,12 +238,8 @@
     "title": "C2021 Event (ELECCON Competition Operations)",
     "client": "CoreSecurity / KEPCO",
     "role": "Competition operations support",
-    "actions": [
-      "Supported operation of the ELECCON cyber attack-defense competition"
-    ],
-    "results": [
-      "Supported ELECCON competition operations (contribution 30%)"
-    ]
+    "actions": ["Supported operation of the ELECCON cyber attack-defense competition"],
+    "results": ["Supported ELECCON competition operations (contribution 30%)"]
   },
   "cyber-training-upgrade": {
     "title": "Enhancement of a Hands-On Cybersecurity Training System",
@@ -278,9 +269,7 @@
     "title": "2024 Hands-On Cyber Training Range Course Operations (Smart Ship / Port)",
     "client": "CoreSecurity",
     "role": "Smart ship training content development",
-    "actions": [
-      "Developed cyber training content for the smart ship environment"
-    ],
+    "actions": ["Developed cyber training content for the smart ship environment"],
     "results": [
       "Developed hands-on cyber training range content for smart ships and ports (contribution 20%)"
     ]
@@ -300,12 +289,8 @@
     "title": "Hacking Experience Operations Based on Hacking Scenarios",
     "client": "CoreSecurity",
     "role": "IoT hacking experience booth operation",
-    "actions": [
-      "Operated a hacking experience booth targeting IoT devices"
-    ],
-    "results": [
-      "Operated an IoT device hacking experience booth (contribution 45%)"
-    ]
+    "actions": ["Operated a hacking experience booth targeting IoT devices"],
+    "results": ["Operated an IoT device hacking experience booth (contribution 45%)"]
   },
   "apex-2025": {
     "title": "APEX 2025 Problem Development (DFIR)",
@@ -314,9 +299,7 @@
     "actions": [
       "Developed problems in the DFIR Network Forensics category - forensic scenarios based on real incidents"
     ],
-    "results": [
-      "Developed APEX CTF 2025 DFIR Network Forensics problems (contribution 45%)"
-    ]
+    "results": ["Developed APEX CTF 2025 DFIR Network Forensics problems (contribution 45%)"]
   },
   "apex-2026": {
     "title": "APEX 2026 DFIR Green Team - FOR400 Problem Authoring",
@@ -351,9 +334,7 @@
     "client": "Coway",
     "role": "Certification acquisition consulting",
     "actions": [],
-    "results": [
-      "Performed consulting to support ISMS and ISO27001 certification audits"
-    ]
+    "results": ["Performed consulting to support ISMS and ISO27001 certification audits"]
   },
   "infinitt-dps": {
     "title": "INFINITT DPS Medical Imaging Platform Penetration Testing",
@@ -375,8 +356,6 @@
     "client": "Undisclosed",
     "role": "Information security consulting",
     "actions": [],
-    "results": [
-      "Performed information security consulting contract"
-    ]
+    "results": ["Performed information security consulting contract"]
   }
 }

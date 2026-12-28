@@ -8,3 +8,14 @@ docs/superpowers
 public/media
 private
 tools
+
+# 생성기와 도구가 쓰는 파일. 손으로 고치지 않으니 서식도 맞추지 않는다.
+data/portfolio*.json
+lib/disclosures.ts
+public/.well-known
+pnpm-lock.yaml
+
+# 글과 문서. prettier 가 표와 문장을 다시 짜 원문과 달라진다.
+content/posts-localized
+CLAUDE.md
+scripts/cv/*.yaml

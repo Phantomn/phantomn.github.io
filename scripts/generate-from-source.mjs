@@ -37,7 +37,9 @@ const nextYear = `${Number(today.slice(0, 4)) + 1}${today.slice(4)}`
 // 최신순으로 한 번 정렬해 모든 산출물(findings, disclosures, Hero 최근항목)이
 // 일관되게 최신 CVE 부터 나오게 한다. published(YYYY-MM-DD) 우선, 없으면 연도.
 const cveDateKey = (c) => c.published ?? `${c.year}-00-00`
-const cves = src('cves.json').sort((a, b) => (cveDateKey(a) < cveDateKey(b) ? 1 : cveDateKey(a) > cveDateKey(b) ? -1 : 0))
+const cves = src('cves.json').sort((a, b) =>
+  cveDateKey(a) < cveDateKey(b) ? 1 : cveDateKey(a) > cveDateKey(b) ? -1 : 0,
+)
 const projects = src('projects.json')
 const competitions = src('competitions.json')
 const text = src('project-text.json')
@@ -52,7 +54,9 @@ function readPgp() {
     }).split('\n')
     const pub = colons.find((l) => l.startsWith('pub:')).split(':')
     const uid = colons.find((l) => l.startsWith('uid:')).split(':')[9]
-    const armor = execFileSync('gpg', ['--armor', '--export', PGP_FINGERPRINT], { encoding: 'utf8' })
+    const armor = execFileSync('gpg', ['--armor', '--export', PGP_FINGERPRINT], {
+      encoding: 'utf8',
+    })
     const bytes = execFileSync('gpg', ['--export', PGP_FINGERPRINT], { maxBuffer: 1 << 22 })
     const algorithms = { 1: 'RSA', 18: 'ECDH', 22: 'EdDSA' }
     const pgp = {
@@ -85,7 +89,8 @@ const kernelTeamCves = teamCves('Kernel')
 const routerTeamCves = teamCves('iot')
 const jointCves = teamCves('database')
 // 등급은 점수에서 구한다(CVSS 3.x 구간). 따로 적으면 점수만 바뀔 때 어긋난다.
-const severityOf = (score) => (score >= 9 ? 'critical' : score >= 7 ? 'high' : score >= 4 ? 'medium' : 'low')
+const severityOf = (score) =>
+  score >= 9 ? 'critical' : score >= 7 ? 'high' : score >= 4 ? 'medium' : 'low'
 // href/nvdHref 가 '#'(FVE 상세 비공개) 이면 링크가 없는 것으로 본다.
 const realHref = (c) => [c.href, c.nvdHref].find((h) => h && h !== '#')
 const groupNames = [...new Set(cves.map((c) => c.groupLabel ?? c.groupKey))]
@@ -95,7 +100,9 @@ const ls = (id) => competitions.find((c) => c.id === id)
 const resultOf = (c) =>
   [
     c.overall ? rec.overall.replace('{rank}', c.overall.rank).replace('{of}', c.overall.of) : '',
-    ...(c.tracks ?? []).map((tr) => rec.track.replace('{name}', tr.name).replace('{rank}', tr.rank)),
+    ...(c.tracks ?? []).map((tr) =>
+      rec.track.replace('{name}', tr.name).replace('{rank}', tr.rank),
+    ),
   ]
     .filter(Boolean)
     .join(' · ')
@@ -134,7 +141,9 @@ const portfolio = {
       title: t.experience.doverunner.role,
       company: t.experience.doverunner.company,
       period: `2026.10 - ${t.present}`,
-      description: ['research', 'framework'].map((k) => t.experience.doverunner.bullets[k]).join(' '),
+      description: ['research', 'framework']
+        .map((k) => t.experience.doverunner.bullets[k])
+        .join(' '),
     },
     {
       title: t.experience.coresec.role,
@@ -150,8 +159,18 @@ const portfolio = {
     },
   ],
   education: [
-    { degree: t.education.kongju, institution: 'Kongju National University', year: '2012.02 - 2020.02', focus: 'Computer Engineering' },
-    { degree: t.education.cheonan, institution: 'Cheonan Commercial High School', year: '2009.03 - 2012.02', focus: 'Information Processing' },
+    {
+      degree: t.education.kongju,
+      institution: 'Kongju National University',
+      year: '2012.02 - 2020.02',
+      focus: 'Computer Engineering',
+    },
+    {
+      degree: t.education.cheonan,
+      institution: 'Cheonan Commercial High School',
+      year: '2009.03 - 2012.02',
+      focus: 'Information Processing',
+    },
   ],
   skills: {
     languages: ['C/C++', 'Python', 'TypeScript', 'Shell'],
@@ -234,7 +253,9 @@ const categoryOf = (cwe) => {
 // 갈래를 못 정한 항목은 조용히 넘기지 않는다. 화면 합계가 원장과 어긋나는 원인이 된다.
 const unclassified = cves.filter((c) => categoryOf(c.cwe) === 'Unclassified')
 if (unclassified.length) {
-  console.log(`  갈래 미분류 ${unclassified.length}건: ${unclassified.map((c) => `${c.id}(${c.cwe})`).join(', ')}`)
+  console.log(
+    `  갈래 미분류 ${unclassified.length}건: ${unclassified.map((c) => `${c.id}(${c.cwe})`).join(', ')}`,
+  )
 }
 
 const disclosures = `// 자동 생성 - 고치지 마라. scripts/generate-from-source.mjs 가 data/source/cves.json 에서 만든다.
@@ -280,7 +301,8 @@ export const disclosureGroups: DisclosureGroup[] = ${JSON.stringify(
     // 그룹 전체가 같은 팀 프로젝트면 그룹 레벨로 올린다(커널 = BoB 팀). 개별 CVE 마다
     // 반복하지 않고, 섞여 있으면(일부만 attribution) 올리지 않아 사실이 어긋나지 않게 한다.
     const attributions = [...new Set(list.map((c) => c.attribution).filter(Boolean))]
-    const attribution = attributions.length === 1 && list.every((c) => c.attribution) ? attributions[0] : undefined
+    const attribution =
+      attributions.length === 1 && list.every((c) => c.attribution) ? attributions[0] : undefined
     return {
       project: group,
       period: years.length > 1 ? `${years[0]}-${years.at(-1)}` : String(years[0]),
@@ -293,11 +315,15 @@ export const disclosureGroups: DisclosureGroup[] = ${JSON.stringify(
         cwe: c.cwe ?? 'Unclassified',
         date: c.published ?? String(c.year),
         ...(realHref(c) ? { url: realHref(c) } : {}),
-        ...(c.cvssBaseScore ? { impact: `CVSS ${c.cvssBaseScore} (${severityOf(c.cvssBaseScore)})` } : {}),
+        ...(c.cvssBaseScore
+          ? { impact: `CVSS ${c.cvssBaseScore} (${severityOf(c.cvssBaseScore)})` }
+          : {}),
         ...(c.attribution ? { attribution: c.attribution } : {}),
       })),
       // 외부 PoC 만 evidence 로. '#'(비공개)나 내부 분석 글(/blog/...)은 항목 링크로 이미 나간다.
-      evidence: /^https?:/.test(list[0].href ?? '') ? [{ label: 'Proof of concept', url: list[0].href }] : [],
+      evidence: /^https?:/.test(list[0].href ?? '')
+        ? [{ label: 'Proof of concept', url: list[0].href }]
+        : [],
     }
   }),
   null,
@@ -383,7 +409,9 @@ const claimsDoc = {
       predicate: 'https://schema.org/jobTitle',
       object: { type: 'Text', value: 'Offensive Security Researcher' },
       status: 'active',
-      evidence: [{ url: `${SITE}/en/recruiter-brief`, title: 'Recruiter brief', sourceType: 'issuer' }],
+      evidence: [
+        { url: `${SITE}/en/recruiter-brief`, title: 'Recruiter brief', sourceType: 'issuer' },
+      ],
       assurance: selfAsserted,
     },
     {
@@ -410,9 +438,21 @@ const claimsDoc = {
       status: 'active',
       evidence: [
         { url: `${SITE}/en/findings`, title: 'Findings ledger', sourceType: 'issuer' },
-        { url: `https://github.com/bobfuzzer/CVE`, title: 'Team proof-of-concept repository (BoB, kernel CVEs)', sourceType: 'primary' },
-        { url: `https://github.com/${GITHUB}/CVE`, title: 'Write-ups and proofs of concept (CoreSecurity team, router CVEs)', sourceType: 'primary' },
-        { url: 'https://nvd.nist.gov/vuln/search', title: 'National Vulnerability Database search', sourceType: 'registry' },
+        {
+          url: `https://github.com/bobfuzzer/CVE`,
+          title: 'Team proof-of-concept repository (BoB, kernel CVEs)',
+          sourceType: 'primary',
+        },
+        {
+          url: `https://github.com/${GITHUB}/CVE`,
+          title: 'Write-ups and proofs of concept (CoreSecurity team, router CVEs)',
+          sourceType: 'primary',
+        },
+        {
+          url: 'https://nvd.nist.gov/vuln/search',
+          title: 'National Vulnerability Database search',
+          sourceType: 'registry',
+        },
       ],
       assurance: linked(['derived-from-public-ledger', 'primary-source', 'independent-source']),
     },
@@ -452,7 +492,11 @@ const claimsDoc = {
       status: 'active',
       evidence: [
         { url: `${SITE}${pgp.publicKeyPath}`, title: 'OpenPGP public key', sourceType: 'issuer' },
-        { url: `${SITE}/.well-known/security.txt`, title: 'security.txt (RFC 9116)', sourceType: 'issuer' },
+        {
+          url: `${SITE}/.well-known/security.txt`,
+          title: 'security.txt (RFC 9116)',
+          sourceType: 'issuer',
+        },
       ],
       assurance: linked(['first-party-assertion', 'primary-source']),
     },
@@ -528,6 +572,8 @@ Do not send vulnerability details, credentials, secrets, or source code by ordin
 )
 
 console.log(`generate-from-source: 산출물 5개`)
-console.log(`  CVE ${assigned.length} · FVE ${fves.length} · 번호대기 ${pending.length} · 그룹 ${Object.keys(byGroup).length}`)
+console.log(
+  `  CVE ${assigned.length} · FVE ${fves.length} · 번호대기 ${pending.length} · 그룹 ${Object.keys(byGroup).length}`,
+)
 console.log(`  프로젝트 ${projects.length}(대표 ${featured.length}) · 대회 ${competitions.length}`)
 console.log(`  PGP ${pgp.algorithm}-${pgp.length} (${pgpFrom}) 지문 ${pgp.fingerprint}`)

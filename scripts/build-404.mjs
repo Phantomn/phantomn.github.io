@@ -10,5 +10,8 @@ const redirect = `<script>(function(){var p=location.pathname;if(/^\\/(en|ko)(\\
 
 const page = readFileSync(path.join(out, 'en', '404', 'index.html'), 'utf8')
 if (!page.includes('<head>')) throw new Error('build-404: <head> not found in the 404 page')
-writeFileSync(path.join(out, '404.html'), page.replace('<head>', () => `<head>${redirect}`))
+writeFileSync(
+  path.join(out, '404.html'),
+  page.replace('<head>', () => `<head>${redirect}`),
+)
 console.log('build-404: out/404.html')

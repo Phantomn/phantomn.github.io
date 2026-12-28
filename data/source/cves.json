@@ -15,12 +15,7 @@
     "published": "2019-11-14",
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
-    "topics": [
-      "kernel",
-      "btrfs",
-      "null-pointer-dereference",
-      "filesystem"
-    ],
+    "topics": ["kernel", "btrfs", "null-pointer-dereference", "filesystem"],
     "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
   },
   {
@@ -39,12 +34,7 @@
     "published": "2019-11-21",
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
-    "topics": [
-      "kernel",
-      "btrfs",
-      "null-pointer-dereference",
-      "filesystem"
-    ],
+    "topics": ["kernel", "btrfs", "null-pointer-dereference", "filesystem"],
     "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
   },
   {
@@ -63,12 +53,7 @@
     "published": "2019-11-21",
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
-    "topics": [
-      "kernel",
-      "ext4",
-      "null-pointer-dereference",
-      "filesystem"
-    ],
+    "topics": ["kernel", "ext4", "null-pointer-dereference", "filesystem"],
     "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
   },
   {
@@ -87,12 +72,7 @@
     "published": "2019-11-21",
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
-    "topics": [
-      "kernel",
-      "btrfs",
-      "information-disclosure",
-      "sensitive-data-in-logs"
-    ],
+    "topics": ["kernel", "btrfs", "information-disclosure", "sensitive-data-in-logs"],
     "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
   },
   {
@@ -111,12 +91,7 @@
     "published": "2019-11-28",
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
-    "topics": [
-      "kernel",
-      "btrfs",
-      "use-after-free",
-      "filesystem"
-    ],
+    "topics": ["kernel", "btrfs", "use-after-free", "filesystem"],
     "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
   },
   {
@@ -135,12 +110,7 @@
     "published": "2019-11-27",
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
-    "topics": [
-      "kernel",
-      "ext4",
-      "use-after-free",
-      "out-of-bounds-write"
-    ],
+    "topics": ["kernel", "ext4", "use-after-free", "out-of-bounds-write"],
     "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
   },
   {
@@ -159,12 +129,7 @@
     "published": "2019-11-29",
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
-    "topics": [
-      "kernel",
-      "btrfs",
-      "use-after-free",
-      "filesystem"
-    ],
+    "topics": ["kernel", "btrfs", "use-after-free", "filesystem"],
     "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
   },
   {
@@ -183,12 +148,7 @@
     "published": "2019-11-29",
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
-    "topics": [
-      "kernel",
-      "btrfs",
-      "out-of-bounds-write",
-      "raid"
-    ],
+    "topics": ["kernel", "btrfs", "out-of-bounds-write", "raid"],
     "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
   },
   {
@@ -207,12 +167,7 @@
     "published": "2019-12-08",
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
-    "topics": [
-      "kernel",
-      "ext4",
-      "use-after-free",
-      "filesystem"
-    ],
+    "topics": ["kernel", "ext4", "use-after-free", "filesystem"],
     "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
   },
   {
@@ -231,12 +186,7 @@
     "published": "2019-12-08",
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
-    "topics": [
-      "kernel",
-      "btrfs",
-      "use-after-free",
-      "filesystem"
-    ],
+    "topics": ["kernel", "btrfs", "use-after-free", "filesystem"],
     "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
   },
   {
@@ -255,12 +205,7 @@
     "published": "2019-12-08",
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
-    "topics": [
-      "kernel",
-      "f2fs",
-      "out-of-bounds-read",
-      "filesystem"
-    ],
+    "topics": ["kernel", "f2fs", "out-of-bounds-read", "filesystem"],
     "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
   },
   {
@@ -279,12 +224,7 @@
     "published": "2019-12-17",
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
-    "topics": [
-      "kernel",
-      "btrfs",
-      "use-after-free",
-      "filesystem"
-    ],
+    "topics": ["kernel", "btrfs", "use-after-free", "filesystem"],
     "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
   },
   {
@@ -303,12 +243,7 @@
     "published": "2019-12-17",
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
-    "topics": [
-      "kernel",
-      "f2fs",
-      "out-of-bounds-write",
-      "filesystem"
-    ],
+    "topics": ["kernel", "f2fs", "out-of-bounds-write", "filesystem"],
     "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
   },
   {
@@ -327,12 +262,7 @@
     "published": "2019-12-17",
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
-    "topics": [
-      "kernel",
-      "f2fs",
-      "null-pointer-dereference",
-      "filesystem"
-    ],
+    "topics": ["kernel", "f2fs", "null-pointer-dereference", "filesystem"],
     "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
   },
   {
@@ -351,12 +281,7 @@
     "published": "2019-12-17",
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
-    "topics": [
-      "kernel",
-      "btrfs",
-      "out-of-bounds-write",
-      "filesystem"
-    ],
+    "topics": ["kernel", "btrfs", "out-of-bounds-write", "filesystem"],
     "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
   },
   {
@@ -375,12 +300,7 @@
     "published": "2019-12-31",
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
-    "topics": [
-      "kernel",
-      "gpu",
-      "ttm",
-      "out-of-bounds-read"
-    ],
+    "topics": ["kernel", "gpu", "ttm", "out-of-bounds-read"],
     "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
   },
   {
@@ -399,12 +319,7 @@
     "published": "2024-05-06",
     "lastModified": "2026-06-17",
     "nvdStatus": "Analyzed",
-    "topics": [
-      "iot",
-      "router",
-      "command-injection",
-      "linksys"
-    ],
+    "topics": ["iot", "router", "command-injection", "linksys"],
     "attribution": "CoreSecurity OT Research Team"
   },
   {
@@ -423,12 +338,7 @@
     "published": "2024-05-03",
     "lastModified": "2026-06-17",
     "nvdStatus": "Analyzed",
-    "topics": [
-      "iot",
-      "router",
-      "command-injection",
-      "linksys"
-    ],
+    "topics": ["iot", "router", "command-injection", "linksys"],
     "attribution": "CoreSecurity OT Research Team"
   },
   {
@@ -447,12 +357,7 @@
     "published": "2024-05-03",
     "lastModified": "2026-06-17",
     "nvdStatus": "Analyzed",
-    "topics": [
-      "iot",
-      "router",
-      "cross-site-scripting",
-      "netis"
-    ],
+    "topics": ["iot", "router", "cross-site-scripting", "netis"],
     "attribution": "CoreSecurity OT Research Team"
   },
   {
@@ -471,12 +376,7 @@
     "published": "2024-05-03",
     "lastModified": "2026-06-17",
     "nvdStatus": "Analyzed",
-    "topics": [
-      "iot",
-      "router",
-      "os-command-injection",
-      "netis"
-    ],
+    "topics": ["iot", "router", "os-command-injection", "netis"],
     "attribution": "CoreSecurity OT Research Team"
   },
   {
@@ -495,12 +395,7 @@
     "published": "2024-05-03",
     "lastModified": "2026-06-17",
     "nvdStatus": "Analyzed",
-    "topics": [
-      "iot",
-      "router",
-      "os-command-injection",
-      "netis"
-    ],
+    "topics": ["iot", "router", "os-command-injection", "netis"],
     "attribution": "CoreSecurity OT Research Team"
   },
   {
@@ -519,12 +414,7 @@
     "published": "2026-01-20",
     "lastModified": "2026-06-17",
     "nvdStatus": "Analyzed",
-    "topics": [
-      "iot",
-      "router",
-      "command-injection",
-      "iptime"
-    ],
+    "topics": ["iot", "router", "command-injection", "iptime"],
     "attribution": "CoreSecurity OT Research Team"
   },
   {
@@ -543,12 +433,7 @@
     "published": "2026-09-01",
     "lastModified": "2026-09-04",
     "nvdStatus": "Analyzed",
-    "topics": [
-      "llm",
-      "llama.cpp",
-      "denial-of-service",
-      "uncontrolled-recursion"
-    ]
+    "topics": ["llm", "llama.cpp", "denial-of-service", "uncontrolled-recursion"]
   },
   {
     "id": "CVE-2026-52131",
@@ -566,12 +451,7 @@
     "published": "2026-09-01",
     "lastModified": "2026-09-04",
     "nvdStatus": "Analyzed",
-    "topics": [
-      "llm",
-      "llama.cpp",
-      "reachable-assertion",
-      "denial-of-service"
-    ]
+    "topics": ["llm", "llama.cpp", "reachable-assertion", "denial-of-service"]
   },
   {
     "id": "CVE-2026-52132",
@@ -589,12 +469,7 @@
     "published": "2026-09-01",
     "lastModified": "2026-09-04",
     "nvdStatus": "Analyzed",
-    "topics": [
-      "llm",
-      "llama.cpp",
-      "denial-of-service",
-      "integer-overflow"
-    ]
+    "topics": ["llm", "llama.cpp", "denial-of-service", "integer-overflow"]
   },
   {
     "id": "FVE-2026-8617-75112",
@@ -612,12 +487,7 @@
     "published": "2026-08-10",
     "lastModified": "2026-08-10",
     "nvdStatus": "Redacted",
-    "topics": [
-      "web",
-      "authentication",
-      "sensitive-data-exposure",
-      "access-control"
-    ]
+    "topics": ["web", "authentication", "sensitive-data-exposure", "access-control"]
   },
   {
     "id": "FVE-2026-8617-74507",
@@ -635,11 +505,7 @@
     "published": "2026-06-07",
     "lastModified": "2026-06-07",
     "nvdStatus": "Redacted",
-    "topics": [
-      "web",
-      "authentication",
-      "password-change"
-    ]
+    "topics": ["web", "authentication", "password-change"]
   },
   {
     "id": "FVE-2026-8617-74513",
@@ -657,10 +523,7 @@
     "published": "2026-06-07",
     "lastModified": "2026-06-07",
     "nvdStatus": "Redacted",
-    "topics": [
-      "web",
-      "redacted-disclosure"
-    ]
+    "topics": ["web", "redacted-disclosure"]
   },
   {
     "id": "FVE-2026-8617-74526",
@@ -678,11 +541,7 @@
     "published": "2026-06-11",
     "lastModified": "2026-06-11",
     "nvdStatus": "Redacted",
-    "topics": [
-      "web",
-      "authorization-bypass",
-      "authentication"
-    ]
+    "topics": ["web", "authorization-bypass", "authentication"]
   },
   {
     "id": "CVE-2026-107821",
