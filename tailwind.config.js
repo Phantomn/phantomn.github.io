@@ -38,6 +38,13 @@ module.exports = {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-jetbrains-mono)', 'monospace'],
       },
+      // The plugin draws literal backticks around inline code; app/globals.css
+      // sets it apart with a background instead.
+      typography: {
+        DEFAULT: {
+          css: { 'code::before': { content: 'none' }, 'code::after': { content: 'none' } },
+        },
+      },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',
         'slide-up': 'slideUp 0.5s ease-out',

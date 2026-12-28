@@ -89,7 +89,7 @@ export default async function OGImage({ params }: { params: Promise<{ slug: stri
         }}
       >
         <span style={{ color: '#b8b8b8', fontSize: 26 }}>Seungpyo Hong</span>
-        <span>{post ? formatDate(post.date) : 'blog.ph4nt0m.xyz/blog'}</span>
+        <span>{post ? formatDate(post.date, 'en') : 'blog.ph4nt0m.xyz/blog'}</span>
       </div>
     </div>,
     { ...size },

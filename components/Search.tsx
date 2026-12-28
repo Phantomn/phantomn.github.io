@@ -17,12 +17,6 @@ import { Loader2, Search as SearchIcon, X } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { MAX_RESULTS, searchEntries, type SearchEntry } from '@/lib/search'
 
-const TYPE_LABEL: Record<SearchEntry['type'], string> = {
-  blog: 'Blog',
-  cve: 'CVE',
-  writeup: 'Writeup',
-}
-
 const OpenSearch = createContext<() => void>(() => {})
 
 /** Icon button for the header. Any number may exist; they all open the one dialog. */
@@ -51,7 +45,6 @@ export function SearchField() {
       type="button"
       onClick={open}
       aria-haspopup="dialog"
-      data-notranslate
       className="focus-ring flex min-h-11 w-full max-w-xl items-center gap-3 rounded-md border border-line bg-surface/50 px-4 text-left text-base text-muted transition-colors hover:border-line-strong hover:text-fg"
     >
       <SearchIcon size={18} aria-hidden="true" className="flex-shrink-0 text-faint" />
@@ -169,7 +162,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
           </button>
         </div>
 
-        <div role="status" data-notranslate className="px-4 text-sm text-muted">
+        <div role="status" className="px-4 text-sm text-muted">
           {status === 'loading' && (
             <p className="flex items-center gap-2 py-4">
               <Loader2 size={14} aria-hidden="true" className="animate-spin" />
@@ -216,12 +209,9 @@ export function SearchProvider({ children }: { children: ReactNode }) {
                 }`}
               >
                 <span className="w-16 flex-shrink-0 font-mono text-xs uppercase text-muted">
-                  {TYPE_LABEL[entry.type]}
+                  {t(`searchType.${entry.type}`)}
                 </span>
-                <span
-                  data-notranslate={localized ? true : undefined}
-                  className="text-sm font-medium"
-                >
+                <span data-translate={localized ? undefined : true} className="text-sm font-medium">
                   {localized?.title ?? entry.title}
                 </span>
               </Link>
@@ -230,10 +220,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
         </div>
 
         {results.length > 0 && (
-          <p
-            data-notranslate
-            className="hidden gap-4 border-t border-line px-4 py-2 font-mono text-xs text-faint sm:flex"
-          >
+          <p className="hidden gap-4 border-t border-line px-4 py-2 font-mono text-xs text-faint sm:flex">
             <span>↑↓ {t('searchKeyMove')}</span>
             <span>Enter {t('searchKeyOpen')}</span>
             <span>Esc {t('searchKeyClose')}</span>

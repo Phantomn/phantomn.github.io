@@ -68,7 +68,8 @@ export default async function OGImage() {
       <div
         style={{ fontSize: 38, lineHeight: 1.25, color: '#b8b8b8', maxWidth: 930, marginTop: 34 }}
       >
-        Taking apart kernels, industrial devices, and firmware, and proving the flaws with working exploits.
+        Taking apart kernels, industrial devices, and firmware, and proving the flaws with working
+        exploits.
       </div>
       <div style={{ display: 'flex', gap: 14, marginTop: 42 }}>
         {['OT/ICS', 'IoT & firmware', 'Linux kernel'].map((label) => (

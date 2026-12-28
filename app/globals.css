@@ -44,6 +44,12 @@
     scroll-margin-top: 5rem;
   }
 
+  /* Korean breaks between words, not inside them; long tokens may still wrap. */
+  :lang(ko) body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
   ::selection {
     @apply bg-accent/30;
   }
@@ -67,6 +73,10 @@
   /* Minimal editorial primitives */
   .eyebrow {
     @apply font-mono text-xs uppercase tracking-[0.2em] text-faint;
+  }
+  /* Wide tracking suits Latin capitals; Hangul falls apart with it. */
+  :lang(ko) .eyebrow {
+    letter-spacing: 0.05em;
   }
 
   .section-title {
@@ -157,6 +167,17 @@
 .prose table {
   display: block;
   overflow-x: auto;
+}
+
+/* Inline code: a quiet chip. Code blocks (pre) keep their own theme. */
+.prose :not(pre) > code {
+  border: 1px solid rgb(var(--line-strong));
+  border-radius: 0.25rem;
+  background: rgb(var(--surface));
+  padding: 0.1em 0.35em;
+  font-weight: 500;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* rehype-pretty-code support */

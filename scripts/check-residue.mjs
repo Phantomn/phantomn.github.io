@@ -70,7 +70,10 @@ const stripClasses = (src) =>
   src
     .replace(/className=\{`[\s\S]*?`\}/g, 'className=""')
     .replace(/className=(["'])[\s\S]*?\1/g, 'className=""')
-    .replace(/(?:^|\n)\s*(?:const|let)\s+\w*[Cc]lass\w*\s*=\s*[\s\S]*?(?=\n\n|\nconst |\nexport |\nfunction )/g, '\n')
+    .replace(
+      /(?:^|\n)\s*(?:const|let)\s+\w*[Cc]lass\w*\s*=\s*[\s\S]*?(?=\n\n|\nconst |\nexport |\nfunction )/g,
+      '\n',
+    )
 
 /** 한 파일에서 문자열 리터럴과 JSX 텍스트 노드를 뽑는다(파서 없이, 실용 수준으로). */
 function extract(raw) {
@@ -106,7 +109,9 @@ const baseStrings = new Set()
 for (const src of baseText.values()) for (const s of extract(src)) baseStrings.add(s)
 
 /* 현재 트리에서 같은 문장을 찾는다. */
-const headFiles = git('ls-files').split('\n').filter((f) => TARGET.test(f) && existsSync(f))
+const headFiles = git('ls-files')
+  .split('\n')
+  .filter((f) => TARGET.test(f) && existsSync(f))
 const findings = []
 for (const f of headFiles) {
   const src = readFileSync(f, 'utf8')
@@ -143,7 +148,9 @@ if (asJson) {
   const files = Object.entries(byFile).sort((a, b) => b[1].length - a[1].length)
   for (const [file, list] of files) {
     const code = list.filter((x) => !x.inComment).length
-    console.log(`\n${file}  (${list.length}건${code < list.length ? `, 주석 ${list.length - code}` : ''})`)
+    console.log(
+      `\n${file}  (${list.length}건${code < list.length ? `, 주석 ${list.length - code}` : ''})`,
+    )
     for (const { line, text, inComment } of list.sort((a, b) => a.line - b.line)) {
       console.log(`  ${inComment ? '·' : ' '}${String(line).padStart(4)}  ${text.slice(0, 92)}`)
     }

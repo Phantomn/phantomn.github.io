@@ -141,7 +141,7 @@ export default function Header() {
   const renderLink = (item: NavItem, onClick?: () => void, block = false) => {
     const isCurrentPage = Boolean(item.routes?.some((route) => pathname.startsWith(route)))
     const isActive = isHome ? activeSection === item.id : isCurrentPage
-    const className = `${block ? 'flex w-full' : 'inline-flex'} focus-ring min-h-11 items-center border-b-2 px-1 py-2 text-sm font-medium transition-colors duration-200 ${
+    const className = `${block ? 'flex w-full' : 'inline-flex'} focus-ring min-h-11 items-center whitespace-nowrap border-b-2 px-1 py-2 text-sm font-medium transition-colors duration-200 ${
       isActive ? 'border-accent text-fg' : 'border-transparent text-muted hover:text-fg'
     }`
     // 홈 섹션 앵커도 i18n Link 로 보내야 로케일 접두어(/ko)를 잃지 않는다.

@@ -32,13 +32,18 @@ const LOCALE_DISPLAY: Record<string, string> = {
   en: 'EN',
 }
 
+/**
+ * Only text inside [data-translate] is machine-translated: posts that exist in
+ * English alone. Everything else is authored in both languages, and names such
+ * as CoreSecurity or Locked Shields must never reach the translator.
+ */
 function collectTextNodes(root: Element): Text[] {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
       const parent = node.parentElement
       if (!parent) return NodeFilter.FILTER_REJECT
       if (SKIP_TAGS.has(parent.tagName)) return NodeFilter.FILTER_REJECT
-      if (parent.closest('[data-notranslate]')) return NodeFilter.FILTER_REJECT
+      if (!parent.closest('[data-translate]')) return NodeFilter.FILTER_REJECT
       if (parent.closest('pre, code, kbd, samp')) return NodeFilter.FILTER_REJECT
       const text = node.nodeValue?.trim() ?? ''
       if (text.length < 2) return NodeFilter.FILTER_REJECT
@@ -176,12 +181,13 @@ export function DynamicTranslator({ children, enabled, targetLocale, contentKey 
       )
     }
 
-    setStatus('running')
+    const initial = collectTextNodes(root)
+    setStatus(initial.length > 0 ? 'running' : 'idle')
     setProgress({ done: 0, total: 0 })
 
     ;(async () => {
       try {
-        await translateNodes(collectTextNodes(root))
+        await translateNodes(initial)
         if (!cancelled) setStatus('done')
       } catch {
         if (!cancelled) setStatus('error')
@@ -216,7 +222,6 @@ export function DynamicTranslator({ children, enabled, targetLocale, contentKey 
       {enabled && status === 'running' && (
         <div
           className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-md border border-line bg-surface px-3 py-2 text-xs text-muted shadow-lg shadow-black/20"
-          data-notranslate
           role="status"
           aria-live="polite"
         >
@@ -238,7 +243,6 @@ export function DynamicTranslator({ children, enabled, targetLocale, contentKey 
         <div
           className="fixed bottom-4 right-4 z-40 rounded-md border border-line bg-surface px-3 py-2 text-xs text-muted shadow-lg shadow-black/20"
           role="status"
-          data-notranslate
         >
           {t('translationFailed')}
         </div>

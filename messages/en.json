@@ -6,7 +6,8 @@
     "switchToDark": "Switch to dark theme",
     "switchToKorean": "Switch to Korean",
     "switchToEnglish": "Switch to English",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "siteTitle": "{name} - Vulnerability Research & OT/ICS Security"
   },
   "nav": {
     "caseStudies": "Case Study",
@@ -27,7 +28,7 @@
   "findings": {
     "eyebrow": "Findings",
     "title": "Findings",
-    "intro": "The index the Case Study. Every entry links to a public artifact (a CVE record, advisory, or merged fix) or, for masked platform disclosures, to my own writeup.",
+    "intro": "The index behind the Case Study. Every entry links to a public artifact (a CVE record, advisory, or merged fix) or, for masked platform disclosures, to my own writeup.",
     "archiveEyebrow": "Disclosure archive",
     "archiveHeading": "{cves} CVEs + {fves} masked platform disclosures (FVE)",
     "archiveDetail": "{memory} memory-corruption, {oob} out-of-bounds read, {injection} injection/command-execution, {auth} authentication/access-control, and {logic} logic/denial-of-service findings.",
@@ -117,8 +118,16 @@
     "groups": "research groups",
     "noteHeading": "CVE record, advisory, and public finding are different labels",
     "noteBody": "A CVE is the public vulnerability record. A vendor may separately publish an advisory, and some findings are documented only in a patch or issue without a CVE. This ledger counts {cves} assigned records as CVE disclosures and keeps {fves} platform-masked disclosures (FVE) separate. Severity is never inferred from an identifier.",
-    "cveCount": "{count} CVEs",
+    "itemCount": "{count, plural, one {# disclosure} other {# disclosures}}",
     "impact": "Impact",
+    "cvss": "CVSS {score} ({severity})",
+    "severity": {
+      "low": "low",
+      "medium": "medium",
+      "high": "high",
+      "critical": "critical"
+    },
+    "proofOfConcept": "Proof of concept",
     "additionalEyebrow": "Public, without a CVE",
     "additionalTitle": "Additional findings",
     "categories": {
@@ -283,7 +292,14 @@
     "pageLabel": "Page {page}",
     "newerPosts": "Newer",
     "olderPosts": "Older",
-    "browseTags": "Browse by tag"
+    "browseTags": "Browse by tag",
+    "readTime": "{minutes} min read",
+    "metaDescription": "Writing on vulnerability research, OT/ICS and IoT security, firmware analysis, fuzzing, and exploitation by Seungpyo Hong.",
+    "searchType": {
+      "blog": "Blog",
+      "cve": "CVE",
+      "writeup": "Writeup"
+    }
   },
   "hero": {
     "eyebrow": "Offensive Security Researcher",
@@ -330,5 +346,15 @@
     "metaTitle": "Tags",
     "metaDescription": "Browse blog posts by topic tag.",
     "tagMetaTitle": "Posts tagged \"{tag}\""
+  },
+  "collections": {
+    "ot-ics-regulated-systems": "OT/ICS & regulated systems",
+    "iot-firmware": "IoT & firmware",
+    "kernel-binary-exploitation": "Kernel & binary exploitation",
+    "web-security": "Web security",
+    "fuzzing-program-analysis": "Fuzzing & program analysis",
+    "malware-analysis": "Malware analysis",
+    "ai-llm-security": "AI & LLM security",
+    "archive": "Archive"
   }
 }

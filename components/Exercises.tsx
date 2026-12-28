@@ -1,11 +1,12 @@
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { Trophy } from 'lucide-react'
-import portfolioData from '@/data/portfolio.json'
+import { getPortfolio } from '@/lib/portfolio'
 
 export default async function Exercises() {
   const t = await getTranslations('exercises')
+  const portfolio = getPortfolio(await getLocale())
   // 최근 것이 먼저. 같은 해가 여러 건이면 원본 순서를 유지한다.
-  const exercises = [...portfolioData.exercises].sort((a, b) => Number(b.year) - Number(a.year))
+  const exercises = [...portfolio.exercises].sort((a, b) => Number(b.year) - Number(a.year))
 
   return (
     <section id="exercises" className="py-24 md:py-28">

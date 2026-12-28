@@ -1,4 +1,4 @@
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { BlogPostMeta } from '@/lib/blog'
@@ -15,6 +15,8 @@ export default function PostList({
   heading?: 'h2' | 'h3'
 }) {
   const t = useTranslations('blog')
+  const tc = useTranslations('collections')
+  const locale = useLocale()
   return (
     <ul className="divide-y divide-line border-y border-line">
       {posts.map((post) => {
@@ -25,9 +27,13 @@ export default function PostList({
             <article className="group relative grid gap-2 py-6 transition-colors hover:bg-surface/60 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-8">
               <div className="flex gap-4 font-mono text-xs text-faint md:flex-col md:gap-1.5 md:pt-1.5">
                 <time dateTime={post.date}>
-                  {formatDate(post.date, { year: 'numeric', month: 'short', day: 'numeric' })}
+                  {formatDate(post.date, locale, {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                  })}
                 </time>
-                <span>{post.readTime}</span>
+                <span>{t('readTime', { minutes: post.readTime })}</span>
               </div>
               <div className="min-w-0">
                 <Heading className="text-pretty text-lg font-semibold leading-snug text-fg transition-colors group-hover:text-accent md:text-xl">
@@ -35,13 +41,13 @@ export default function PostList({
                     href={`/blog/${post.slug}`}
                     className="rounded-sm after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-accent"
                   >
-                    <span data-notranslate={post.localized}>
+                    <span data-translate={post.localized ? undefined : true}>
                       <PostTitle title={post.title} variant="inline" />
                     </span>
                   </Link>
                 </Heading>
                 <p
-                  data-notranslate={post.localized}
+                  data-translate={post.localized ? undefined : true}
                   className="mt-2 line-clamp-2 max-w-3xl text-sm leading-relaxed text-muted md:text-base"
                 >
                   {post.excerpt}
@@ -54,7 +60,7 @@ export default function PostList({
                     href={`/blog/category/${collectionSlug(collection)}`}
                     className="chip focus-ring relative z-10 hover:text-fg"
                   >
-                    {collection}
+                    {tc(collectionSlug(collection))}
                   </Link>
                 </div>
               </div>

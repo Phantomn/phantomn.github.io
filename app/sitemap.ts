@@ -8,7 +8,11 @@ const BASE = 'https://blog.ph4nt0m.xyz'
 
 // localePrefix: 'always' 라 모든 경로가 /ko, /en 으로 존재한다. 로케일마다 URL 을 낸다.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths: { path: string; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']; priority: number }[] = [
+  const paths: {
+    path: string
+    changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']
+    priority: number
+  }[] = [
     { path: '', changeFrequency: 'monthly', priority: 1 },
     { path: 'blog/', changeFrequency: 'weekly', priority: 0.9 },
     { path: 'research/', changeFrequency: 'monthly', priority: 0.8 },

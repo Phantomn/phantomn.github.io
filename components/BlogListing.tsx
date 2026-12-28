@@ -5,7 +5,7 @@ import { Link } from '@/i18n/navigation'
 import { getAllPostsMeta } from '@/lib/blog'
 import { COLLECTIONS, collectionFor, collectionSlug, type Collection } from '@/lib/collections'
 import { pageCount, pageSlice } from '@/lib/paginate'
-import { AUTHOR, FEED_DESCRIPTION, FEED_TITLE, localeUrl, pageAlternates } from '@/lib/seo'
+import { AUTHOR, FEED_TITLE, localeUrl, pageAlternates } from '@/lib/seo'
 import PageHeader from '@/components/PageHeader'
 import PostList, { Pagination } from '@/components/PostList'
 import { SearchField } from '@/components/Search'
@@ -33,20 +33,28 @@ export const extraPages = (collection?: Collection) =>
 
 export const usedCollections = () => COLLECTIONS.filter((c) => listingPosts('en', c).length > 0)
 
-export function listingMetadata(locale: string, collection?: Collection, page = 1): Metadata {
-  const name = collection ?? 'Blog'
-  const title = page > 1 ? `${name} - Page ${page}` : name
+export async function listingMetadata(
+  locale: string,
+  collection?: Collection,
+  page = 1,
+): Promise<Metadata> {
+  setRequestLocale(locale)
+  const t = await getTranslations('blog')
+  const tc = await getTranslations('collections')
+  const name = collection ? tc(collectionSlug(collection)) : t('eyebrow')
+  const title = page > 1 ? `${name} - ${t('pageLabel', { page })}` : name
+  const description = t('metaDescription')
   const path = listingPath(collection, page)
   return {
     title,
-    description: `${FEED_DESCRIPTION.slice(0, -1)} by ${AUTHOR}.`,
+    description,
     alternates: pageAlternates(path, locale),
     openGraph: {
       type: 'website',
       url: localeUrl(path, locale),
       siteName: AUTHOR,
       title: collection ? title : FEED_TITLE,
-      description: FEED_DESCRIPTION,
+      description,
     },
   }
 }
@@ -62,6 +70,8 @@ export default async function BlogListing({
 }) {
   setRequestLocale(locale)
   const t = await getTranslations('blog')
+  const tc = await getTranslations('collections')
+  const name = collection && tc(collectionSlug(collection))
   const posts = listingPosts(locale, collection)
   const filters = [undefined, ...usedCollections()]
 
@@ -69,11 +79,11 @@ export default async function BlogListing({
     <main id="main-content" className="min-h-screen bg-bg">
       <PageHeader
         crumbs={
-          collection
-            ? [{ label: t('eyebrow'), href: '/blog' }, { label: collection }]
+          name
+            ? [{ label: t('eyebrow'), href: '/blog' }, { label: name }]
             : [{ label: t('eyebrow') }]
         }
-        title={collection ?? t('heading')}
+        title={name ?? t('heading')}
         intro={collection ? undefined : t('intro')}
       >
         <div className="mt-8">
@@ -92,7 +102,7 @@ export default async function BlogListing({
                       current ? 'border-accent text-accent' : ''
                     }`}
                   >
-                    <span>{filter ?? t('allPosts')}</span>
+                    <span>{filter ? tc(collectionSlug(filter)) : t('allPosts')}</span>
                     <span className="ml-2 text-faint">{listingPosts('en', filter).length}</span>
                   </Link>
                 </li>

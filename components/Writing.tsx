@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { ArrowRight, Calendar, Clock, Rss } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { BlogPostMeta } from '@/lib/blog'
@@ -6,6 +6,8 @@ import { formatDate } from '@/lib/format'
 
 export default async function Writing({ posts }: { posts: BlogPostMeta[] }) {
   const t = await getTranslations('writing')
+  const tb = await getTranslations('blog')
+  const locale = await getLocale()
   return (
     <section id="writing" className="bg-bg py-24 md:py-28">
       <div className="container-max section-padding">
@@ -34,22 +36,26 @@ export default async function Writing({ posts }: { posts: BlogPostMeta[] }) {
               <div className="flex flex-shrink-0 items-center gap-4 font-mono text-xs text-faint md:w-44 md:flex-col md:items-start md:gap-1.5">
                 <span className="flex items-center gap-1.5">
                   <Calendar size={12} className="flex-shrink-0" />
-                  {formatDate(post.date, { year: 'numeric', month: 'short', day: 'numeric' })}
+                  {formatDate(post.date, locale, {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                  })}
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Clock size={12} className="flex-shrink-0" />
-                  {post.readTime}
+                  {tb('readTime', { minutes: post.readTime })}
                 </span>
               </div>
               <div className="min-w-0">
                 <h3
-                  data-notranslate={post.localized}
+                  data-translate={post.localized ? undefined : true}
                   className="text-lg font-semibold text-fg transition-colors group-hover:text-accent"
                 >
                   {post.title}
                 </h3>
                 <p
-                  data-notranslate={post.localized}
+                  data-translate={post.localized ? undefined : true}
                   className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted"
                 >
                   {post.excerpt}

@@ -1,0 +1,89 @@
+{
+  "records": {
+    "hosts": {
+      "kepco": "한국전력"
+    },
+    "teams": {
+      "korCan": "한국-캐나다 연합팀",
+      "korHun": "한국-헝가리 연합팀"
+    },
+    "roles": {
+      "blueTeam": "블루팀",
+      "dfir": "DFIR",
+      "specialSystem": "Special System",
+      "greenTeam": "그린팀",
+      "operations": "운영",
+      "challenges": "문제 개발"
+    },
+    "overall": "종합 {rank}위 ({of}팀 중)",
+    "track": "{name} {rank}위",
+    "groups": {
+      "Kernel": "커널",
+      "iot": "IoT",
+      "llm": "LLM",
+      "web": "웹",
+      "database": "데이터베이스"
+    }
+  },
+  "portfolio": {
+    "name": "홍승표",
+    "location": "대한민국 서울",
+    "projectCount": {
+      "one": "프로젝트 {count}건",
+      "other": "프로젝트 {count}건"
+    },
+    "headline": "Offensive Security Researcher · Web/App · OT/ICS 모의해킹 · 보안 컨설팅",
+    "summary": "금융권 Web/App 모의해킹부터 OT/ICS(IEC 62443), IoT, 의료기기(FDA) 보안, 사이버 공방 훈련 개발까지 {projects}건 이상의 프로젝트를 수행했습니다. LS ELECTRIC 자동화기기의 Achilles Communication Certificate Level 2 인증을 취득했습니다.",
+    "present": "현재",
+    "categories": {
+      "fintech": "금융·공공 Web/App 모의해킹",
+      "ics-ot": "OT/ICS 보안 (IEC 62443)",
+      "iot": "IoT 취약점 연구·도구 개발",
+      "medical": "의료기기 보안 (FDA/eSTAR)",
+      "cyber-range": "사이버훈련장·CTF 개발",
+      "consulting": "보안 컨설팅·인증",
+      "vuln-research": "취약점 연구 (CVE/FVE)"
+    },
+    "experience": {
+      "doverunner": {
+        "role": "취약점 연구원",
+        "company": "Doverunner",
+        "bullets": {
+          "research": "취약점을 연구합니다.",
+          "framework": "취약점 점검 및 모의해킹(VAPT) 프레임워크를 개발합니다."
+        }
+      },
+      "coresec": {
+        "role": "ICS 보안 연구원 (주임 연구원)",
+        "company": "코어시큐리티 (CoreSecurity)",
+        "bullets": {
+          "ot": "OT/ICS 보안 - IEC 62443-4-2 기반 Threat Modeling과 모의해킹을 수행했습니다.",
+          "achilles": "LS ELECTRIC 자동화기기의 Achilles Communication Certificate Level 2 인증을 취득하고, 자동화 점검 도구를 개발했습니다.",
+          "iot": "IoT 보안 - 스마트빌딩 IoT 취약점 탐지 기술을 개발·실증하고, IoT/CCTV 침해사고 조사 도구를 만들었습니다."
+        }
+      },
+      "a3": {
+        "role": "Web/App 모의해킹 담당 (사원)",
+        "company": "A3 Security",
+        "bullets": {
+          "financial": "금융권·공공기관 전자금융기반시설 모의해킹을 수행했습니다. 참저축은행, 애큐온캐피탈, 금융투자협회, SBI저축은행, 현대자동차 HKMC, 농협중앙회 RPA 등이 대상이었습니다.",
+          "review": "비정형 시스템 보안성 검토를 수행했습니다. KT 기가지니 AI 스피커, IoT 열감지 장비, DB손해보험 클레임콜 등이 대상이었습니다."
+        }
+      }
+    },
+    "education": {
+      "kongju": "공주대학교 컴퓨터공학부 (2012.02 - 2020.02)",
+      "cheonan": "천안상업고등학교 정보처리과 (2009.03 - 2012.02)"
+    },
+    "schools": {
+      "kongju": {
+        "institution": "공주대학교",
+        "focus": "컴퓨터공학"
+      },
+      "cheonan": {
+        "institution": "천안상업고등학교",
+        "focus": "정보처리"
+      }
+    }
+  }
+}

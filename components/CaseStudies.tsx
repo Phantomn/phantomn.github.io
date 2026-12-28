@@ -1,12 +1,12 @@
-import { getTranslations } from 'next-intl/server'
-import portfolioData from '@/data/portfolio.json'
+import { getLocale, getTranslations } from 'next-intl/server'
+import { getPortfolio } from '@/lib/portfolio'
 import { ThemeLink } from '@/components/ResearchGrid'
 import { Link } from '@/i18n/navigation'
 import { ArrowRight } from 'lucide-react'
 
 export default async function CaseStudies() {
   const t = await getTranslations('caseStudies')
-  const { caseStudies } = portfolioData
+  const { caseStudies } = getPortfolio(await getLocale())
 
   // No border-t on this section: the hero above already closes with border-b,
   // and doubling them produced a 2px seam once this moved directly below it.

@@ -60,8 +60,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const post = await getPostBySlug(slug, locale)
   if (!post) notFound()
   const t = await getTranslations('blog')
+  const tc = await getTranslations('collections')
   const url = localeUrl(`/blog/${post.slug}/`, locale)
-  const collection = collectionFor(post.tags)
+  const collection = collectionSlug(collectionFor(post.tags))
   const seriesParts = post.series ? getSeriesParts(post.series.id, post.slug, locale) : []
   const tags = new Set(post.tags.map(normalizeTag))
   const related = getAllPostsMeta(locale)
@@ -101,12 +102,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <Breadcrumbs
             crumbs={[
               { label: t('eyebrow'), href: '/blog' },
-              { label: collection, href: `/blog/category/${collectionSlug(collection)}` },
+              { label: tc(collection), href: `/blog/category/${collection}` },
             ]}
           />
           <h1
             className="mt-6 text-balance text-3xl font-bold leading-[1.15] tracking-tight text-fg sm:text-4xl"
-            data-notranslate={post.localized}
+            data-translate={post.localized ? undefined : true}
           >
             <PostTitle title={post.title} variant="full" />
           </h1>
@@ -126,9 +127,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
             <div className="flex items-center text-sm text-faint">
               <Calendar size={16} className="mr-2" aria-hidden="true" />
-              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
               <Clock size={16} className="ml-4 mr-2" aria-hidden="true" />
-              {post.readTime}
+              {t('readTime', { minutes: post.readTime })}
             </div>
             <ShareButton url={url} title={post.title} />
           </div>
@@ -145,7 +146,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
           <article
             className="prose prose-lg max-w-none dark:prose-invert prose-a:text-accent hover:prose-a:opacity-80"
-            data-notranslate={post.localized}
+            data-translate={post.localized ? undefined : true}
             dangerouslySetInnerHTML={{ __html: post.contentHtml }}
           />
 

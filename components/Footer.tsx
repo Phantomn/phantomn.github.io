@@ -24,7 +24,9 @@ export default function Footer() {
       <div className="container-max section-padding">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           <div className="md:col-span-2">
-            <h2 className="mb-4 text-2xl font-semibold tracking-tight text-fg">{personal.name}</h2>
+            <h2 className="mb-4 text-2xl font-semibold tracking-tight text-fg">
+              {t('common.name')}
+            </h2>
             <p className="mb-6 max-w-md text-muted">{t('footer.tagline')}</p>
             <div className="flex space-x-5">
               <a
@@ -111,7 +113,7 @@ export default function Footer() {
         <div className="mt-8 border-t border-line pt-8">
           <div className="flex flex-col items-center justify-between md:flex-row">
             <p className="font-mono text-xs text-faint">
-              © {currentYear} {personal.name}. {t('footer.rights')}
+              © {currentYear} {t('common.name')}. {t('footer.rights')}
             </p>
             <div className="mt-4 flex items-center space-x-6 md:mt-0">
               <Link

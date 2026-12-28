@@ -1,15 +1,15 @@
 import { getLocale, getTranslations } from 'next-intl/server'
 import { FileDown } from 'lucide-react'
-import portfolioData from '@/data/portfolio.json'
+import { getPortfolio } from '@/lib/portfolio'
 
 const EXPERTISE_KEYS = ['otIcs', 'iotFirmware', 'kernel', 'webApp', 'llm', 'medical'] as const
 
 export default async function About() {
   const t = await getTranslations('about')
   const locale = await getLocale()
-  const { experience, education, skills } = portfolioData
+  const { personal, experience, education, skills } = getPortfolio(locale)
   // About 은 경력기술서(careerStatement). en 이 아직 없으면 ko 로 대체한다.
-  const cs = portfolioData.personal.cv.careerStatement as Record<string, string | null>
+  const cs = personal.cv.careerStatement as Record<string, string | null>
   const csHref = cs[locale] ?? cs.ko
   // 기술 태그는 데이터에서. 손으로 적으면 이력서와 갈라진다.
   const technologies = [...skills.languages, ...skills.tools]

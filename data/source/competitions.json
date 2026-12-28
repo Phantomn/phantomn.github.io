@@ -4,10 +4,7 @@
     "name": "Locked Shields",
     "year": 2026,
     "team": "korHun",
-    "roles": [
-      "blueTeam",
-      "specialSystem"
-    ],
+    "roles": ["blueTeam", "specialSystem"],
     "overall": {
       "rank": 9,
       "of": 16
@@ -18,10 +15,7 @@
     "name": "Locked Shields",
     "year": 2025,
     "team": "korCan",
-    "roles": [
-      "blueTeam",
-      "dfir"
-    ],
+    "roles": ["blueTeam", "dfir"],
     "overall": {
       "rank": 6,
       "of": 17
@@ -37,28 +31,19 @@
     "id": "apex2026",
     "name": "APEX",
     "year": 2026,
-    "roles": [
-      "greenTeam",
-      "challenges"
-    ]
+    "roles": ["greenTeam", "challenges"]
   },
   {
     "id": "apex2025",
     "name": "APEX",
     "year": 2025,
-    "roles": [
-      "greenTeam",
-      "challenges"
-    ]
+    "roles": ["greenTeam", "challenges"]
   },
   {
     "id": "eleccon",
     "name": "ELECCON",
     "host": "kepco",
     "year": "2021-2024",
-    "roles": [
-      "operations",
-      "challenges"
-    ]
+    "roles": ["operations", "challenges"]
   }
 ]

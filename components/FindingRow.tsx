@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { ExternalLink, Users } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { cveRecordUrl, type CveDisclosure } from '@/lib/disclosures'
@@ -48,6 +48,7 @@ export default async function FindingRow({
   attributionShownAbove?: boolean
 }) {
   const t = await getTranslations('ledger')
+  const { summary, attribution } = (await getLocale()) === 'ko' ? finding.ko : finding
   return (
     <li
       id={finding.id.toLowerCase()}
@@ -60,18 +61,20 @@ export default async function FindingRow({
         </time>
       </div>
       <div>
-        <p className="text-sm leading-relaxed text-fg">{finding.summary}</p>
+        <p className="text-sm leading-relaxed text-fg">{summary}</p>
         <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
-          <span className="chip">{finding.category}</span>
-          {finding.impact && (
+          <span className="chip">{t(`categories.${finding.category}.label`)}</span>
+          {finding.cvss && finding.severity && (
             <span>
-              <strong className="font-medium text-fg">{t('impact')}:</strong> {finding.impact}
+              <strong className="font-medium text-fg">{t('impact')}:</strong>{' '}
+              {t('cvss', {
+                score: String(finding.cvss),
+                severity: t(`severity.${finding.severity}`),
+              })}
             </span>
           )}
         </p>
-        {finding.attribution && !attributionShownAbove && (
-          <Attribution>{finding.attribution}</Attribution>
-        )}
+        {attribution && !attributionShownAbove && <Attribution>{attribution}</Attribution>}
       </div>
     </li>
   )

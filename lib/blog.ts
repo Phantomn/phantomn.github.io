@@ -53,7 +53,8 @@ export interface BlogPostMeta {
   date: string
   excerpt: string
   tags: string[]
-  readTime: string
+  /** Minutes. */
+  readTime: number
   /** Pins the post to the top of the blog index with a "Start here" badge. */
   pinned?: boolean
   series?: SeriesInfo
@@ -104,10 +105,9 @@ function normalizeDate(date: string | Date): string {
   return String(date)
 }
 
-function computeReadTime(markdown: string): string {
+function computeReadTime(markdown: string): number {
   const words = markdown.trim().split(/\s+/).length
-  const minutes = Math.max(1, Math.ceil(words / 200))
-  return `${minutes} min read`
+  return Math.max(1, Math.ceil(words / 200))
 }
 
 function readPostFile(
