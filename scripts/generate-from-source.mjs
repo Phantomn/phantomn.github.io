@@ -1,5 +1,5 @@
 /*
- * data/source/ 의 단일 원본에서 공개 산출물 5개를 만든다.
+ * data/source/ 의 단일 원본에서 공개 산출물 6개를 만든다.
  *
  *   data/portfolio.json              사이트가 읽는 프로필/경력/케이스 스터디/대회
  *   lib/disclosures.ts               발견(CVE/FVE) 원장. 홈, findings, recruiter-brief 가 모두 이것만 읽는다
@@ -42,7 +42,6 @@ const cves = src('cves.json').sort((a, b) =>
 )
 const projects = src('projects.json')
 const competitions = src('competitions.json')
-const text = src('project-text.json')
 const { records: rec, portfolio: t } = src('labels.json')
 
 /* ---------- PGP ---------- */
@@ -97,7 +96,7 @@ const groupNames = [...new Set(cves.map((c) => c.groupLabel ?? c.groupKey))]
 const featured = projects.filter((p) => p.featured)
 
 const ls = (id) => competitions.find((c) => c.id === id)
-const resultOf = (c) =>
+const resultOf = (c, rec) =>
   [
     c.overall ? rec.overall.replace('{rank}', c.overall.rank).replace('{of}', c.overall.of) : '',
     ...(c.tracks ?? []).map((tr) =>
@@ -109,20 +108,15 @@ const resultOf = (c) =>
 const ls2025 = ls('ls2025')
 // 문장 목록을 한 문단으로 잇는다. 원본 항목엔 마침표가 없어 그냥 이으면 문장이 붙어 버린다.
 const sentences = (xs) => xs.map((x) => (/[.!?]$/.test(x) ? x : `${x}.`)).join(' ')
-// project-text 결과의 {ls2025} 같은 자리표시를 대회 기록으로 채운다(순위는 competitions.json 한 곳에만).
-for (const x of Object.values(text)) {
-  x.results = x.results?.map((r) =>
-    r.replace(/\{(ls\d{4})\}/g, (_, id) => `${ls(id).name} ${ls(id).year}: ${resultOf(ls(id))}`),
-  )
-}
 
-/* ---------- 1. data/portfolio.json ---------- */
-const portfolio = {
+/* ---------- 1. data/portfolio.json, data/portfolio.ko.json ---------- */
+// 언어마다 문구만 다르고 구조와 숫자는 같다(check:i18n 이 두 산출물을 대조한다).
+const buildPortfolio = ({ records: rec, portfolio: t }, text) => ({
   personal: {
-    name: 'Seungpyo Hong',
+    name: t.name,
     title: t.headline,
     description: t.summary.replace('{projects}', String(projects.length)),
-    location: 'Seoul, South Korea',
+    location: t.location,
     email: EMAIL,
     /*
      * 공개 문서 두 종류를 로케일별로. Portfolio 는 사이트 자체가 그 역할이라 PDF 를
@@ -153,7 +147,7 @@ const portfolio = {
     },
     {
       title: t.experience.a3.role,
-      company: 'A3 Security',
+      company: t.experience.a3.company,
       period: '2020.06 - 2021.06',
       description: ['financial', 'review'].map((k) => t.experience.a3.bullets[k]).join(' '),
     },
@@ -161,15 +155,15 @@ const portfolio = {
   education: [
     {
       degree: t.education.kongju,
-      institution: 'Kongju National University',
+      institution: t.schools.kongju.institution,
       year: '2012.02 - 2020.02',
-      focus: 'Computer Engineering',
+      focus: t.schools.kongju.focus,
     },
     {
       degree: t.education.cheonan,
-      institution: 'Cheonan Commercial High School',
+      institution: t.schools.cheonan.institution,
       year: '2009.03 - 2012.02',
-      focus: 'Information Processing',
+      focus: t.schools.cheonan.focus,
     },
   ],
   skills: {
@@ -193,7 +187,10 @@ const portfolio = {
     return {
       id: category,
       title: t.categories[category],
-      description: `${list.length} project${list.length === 1 ? '' : 's'}`,
+      description: t.projectCount[list.length === 1 ? 'one' : 'other'].replace(
+        '{count}',
+        String(list.length),
+      ),
       tags: [...new Set(list.flatMap((p) => p.stack ?? []))].slice(0, 8),
       period: `${periods[0].slice(0, 7)} - ${periods.at(-1).slice(-7)}`,
       highlights: list.slice(0, 4).map((p) => text[p.id].title),
@@ -208,7 +205,15 @@ const portfolio = {
       title: x.title,
       stakes: x.background ?? '',
       approach: sentences(x.actions),
-      result: sentences(x.results),
+      // {ls2025} 같은 자리표시는 대회 기록으로 채운다(순위는 competitions.json 한 곳에만).
+      result: sentences(
+        x.results.map((r) =>
+          r.replace(
+            /\{(ls\d{4})\}/g,
+            (_, id) => `${ls(id).name} ${ls(id).year}: ${resultOf(ls(id), rec)}`,
+          ),
+        ),
+      ),
       demonstrates: `${x.client} · ${p.period} · ${x.role}`,
       evidence: [],
     }
@@ -222,13 +227,20 @@ const portfolio = {
     year: c.year,
     team: c.team ? rec.teams[c.team] : '',
     roles: c.roles.map((r) => rec.roles[r]),
-    result: resultOf(c),
+    result: resultOf(c, rec),
   })),
   publications: [],
+})
+for (const [out, suffix] of [
+  ['portfolio.json', ''],
+  ['portfolio.ko.json', '.ko'],
+]) {
+  const portfolio = buildPortfolio(src(`labels${suffix}.json`), src(`project-text${suffix}.json`))
+  writeFileSync(path.join(root, 'data', out), JSON.stringify(portfolio, null, 2) + '\n')
 }
-writeFileSync(path.join(root, 'data', 'portfolio.json'), JSON.stringify(portfolio, null, 2) + '\n')
 
 /* ---------- 2. lib/disclosures.ts ---------- */
+const { groups: groupsKo } = src('labels.ko.json').records
 const byGroup = cves.reduce((acc, c) => ((acc[c.groupLabel ?? c.groupKey] ??= []).push(c), acc), {})
 
 /*
@@ -239,19 +251,20 @@ const byGroup = cves.reduce((acc, c) => ((acc[c.groupLabel ?? c.groupKey] ??= []
  * CWE 가 여러 개인 항목(FVE)은 먼저 맞는 갈래로 간다.
  */
 const CWE_CATEGORY = [
-  [['416', '787'], 'Memory corruption'],
-  [['125'], 'Out-of-bounds read'],
-  [['77', '78', '79', '94'], 'Injection / command execution'],
-  [['306', '620', '639', '284', '200', '532'], 'Authentication / access control'],
-  [['476', '674', '617', '190', '1285'], 'Logic / denial of service'],
+  [['416', '787'], 'memoryCorruption'],
+  [['125'], 'outOfBoundsReads'],
+  [['77', '78', '79', '94'], 'injectionOrRce'],
+  [['306', '620', '639', '284', '200', '532'], 'authOrAccessControl'],
+  [['476', '674', '617', '190', '1285'], 'logicOrDos'],
 ]
+// 이름은 messages 의 ledger.categories 키다.
 const categoryOf = (cwe) => {
   const nums = String(cwe ?? '').match(/\d+/g) ?? []
   for (const [ids, name] of CWE_CATEGORY) if (nums.some((n) => ids.includes(n))) return name
-  return 'Unclassified'
+  return 'unclassified'
 }
 // 갈래를 못 정한 항목은 조용히 넘기지 않는다. 화면 합계가 원장과 어긋나는 원인이 된다.
-const unclassified = cves.filter((c) => categoryOf(c.cwe) === 'Unclassified')
+const unclassified = cves.filter((c) => categoryOf(c.cwe) === 'unclassified')
 if (unclassified.length) {
   console.log(
     `  갈래 미분류 ${unclassified.length}건: ${unclassified.map((c) => `${c.id}(${c.cwe})`).join(', ')}`,
@@ -262,7 +275,7 @@ const disclosures = `// 자동 생성 - 고치지 마라. scripts/generate-from-
 // 갈래는 항목의 CWE 에서 도출한다(매핑 근거는 생성기 주석). 원본 CWE 도 함께 남겨 근거를 잃지 않는다.
 
 export type DisclosureCategory =
-${[...new Set(CWE_CATEGORY.map(([, n]) => n)), 'Unclassified'].map((n) => `  | '${n}'`).join('\n')}
+${[...new Set(CWE_CATEGORY.map(([, n]) => n)), 'unclassified'].map((n) => `  | '${n}'`).join('\n')}
 
 export interface CveDisclosure {
   id: string
@@ -272,9 +285,11 @@ export interface CveDisclosure {
   /** 공개일(YYYY-MM-DD). 모르면 연도만. */
   date: string
   url?: string
-  impact?: string
+  cvss?: number
+  severity?: 'low' | 'medium' | 'high' | 'critical'
   /** 단독 성과가 아닌 항목의 귀속. 목록 어디에 나오든 함께 보여야 한다. */
   attribution?: string
+  ko: { summary: string; attribution?: string }
 }
 
 export interface PublicFinding {
@@ -291,8 +306,10 @@ export interface DisclosureGroup {
   period: string
   description: string
   attribution?: string
+  ko: { project: string; attribution?: string }
   cves: CveDisclosure[]
-  evidence?: { label: string; url: string }[]
+  /** 묶음 전체의 개념 증명(PoC) 저장소. */
+  proofOfConcept?: string
 }
 
 export const disclosureGroups: DisclosureGroup[] = ${JSON.stringify(
@@ -308,6 +325,10 @@ export const disclosureGroups: DisclosureGroup[] = ${JSON.stringify(
       period: years.length > 1 ? `${years[0]}-${years.at(-1)}` : String(years[0]),
       description: `${list.length} disclosures in the ${group} group.`,
       ...(attribution ? { attribution } : {}),
+      ko: {
+        project: groupsKo[list[0].groupKey],
+        ...(attribution ? { attribution: list[0].ko.attribution } : {}),
+      },
       cves: list.map((c) => ({
         id: c.id,
         summary: c.title,
@@ -316,14 +337,16 @@ export const disclosureGroups: DisclosureGroup[] = ${JSON.stringify(
         date: c.published ?? String(c.year),
         ...(realHref(c) ? { url: realHref(c) } : {}),
         ...(c.cvssBaseScore
-          ? { impact: `CVSS ${c.cvssBaseScore} (${severityOf(c.cvssBaseScore)})` }
+          ? { cvss: c.cvssBaseScore, severity: severityOf(c.cvssBaseScore) }
           : {}),
         ...(c.attribution ? { attribution: c.attribution } : {}),
+        ko: {
+          summary: c.ko.title,
+          ...(c.ko.attribution ? { attribution: c.ko.attribution } : {}),
+        },
       })),
-      // 외부 PoC 만 evidence 로. '#'(비공개)나 내부 분석 글(/blog/...)은 항목 링크로 이미 나간다.
-      evidence: /^https?:/.test(list[0].href ?? '')
-        ? [{ label: 'Proof of concept', url: list[0].href }]
-        : [],
+      // 외부 PoC 만. '#'(비공개)나 내부 분석 글(/blog/...)은 항목 링크로 이미 나간다.
+      ...(/^https?:/.test(list[0].href ?? '') ? { proofOfConcept: list[0].href } : {}),
     }
   }),
   null,
@@ -355,12 +378,12 @@ export const disclosureSummary = {
   fves: ${fves.length},
   pending: ${pending.length},
   projects: ${Object.keys(byGroup).length},
-  memoryCorruption: countBy('Memory corruption'),
-  outOfBoundsReads: countBy('Out-of-bounds read'),
-  injectionOrRce: countBy('Injection / command execution'),
-  authOrAccessControl: countBy('Authentication / access control'),
-  logicOrDos: countBy('Logic / denial of service'),
-  unclassified: countBy('Unclassified'),
+  memoryCorruption: countBy('memoryCorruption'),
+  outOfBoundsReads: countBy('outOfBoundsReads'),
+  injectionOrRce: countBy('injectionOrRce'),
+  authOrAccessControl: countBy('authOrAccessControl'),
+  logicOrDos: countBy('logicOrDos'),
+  unclassified: countBy('unclassified'),
   additionalPublicFindings: additionalPublicFindings.length,
 }
 
@@ -459,11 +482,11 @@ const claimsDoc = {
     {
       id: `${base}#locked-shields`,
       type: 'TrackRecordClaim',
-      statement: `At NATO CCDCOE Locked Shields ${ls2025.year} the subject's team placed ${resultOf(ls2025)}.`,
+      statement: `At NATO CCDCOE Locked Shields ${ls2025.year} the subject's team placed ${resultOf(ls2025, rec)}.`,
       predicate: 'https://schema.org/award',
       object: {
         type: 'Text',
-        value: `${ls2025.name} ${ls2025.year} - ${resultOf(ls2025)}`,
+        value: `${ls2025.name} ${ls2025.year} - ${resultOf(ls2025, rec)}`,
         qualifier:
           'Exercise scoreboards are not published by the organiser, so this is a first-party assertion.',
       },
@@ -552,7 +575,7 @@ writeFileSync(
 
 This is Seungpyo Hong's personal portfolio and research archive. Views published here are his own and do not represent his employer or any client.
 
-Public evidence includes ${assigned.length} CVE records with assigned identifiers (groups: ${groupNames.join(', ')}), of which ${kernelTeamCves} Linux kernel filesystem CVEs come from a five-person Best of the Best (BoB) team project and ${routerTeamCves} router CVEs from the CoreSecurity OT Research Team rather than sole authorship, and ${jointCves} MariaDB CVE was found by a teammate and is jointly credited; plus ${fves.length} masked platform disclosures without public identifiers, ${projects.length} delivered projects, and ${competitions.length} cyber-defence exercise records. The strongest exercise result is ${ls2025.name} ${ls2025.year}: ${resultOf(ls2025)}.
+Public evidence includes ${assigned.length} CVE records with assigned identifiers (groups: ${groupNames.join(', ')}), of which ${kernelTeamCves} Linux kernel filesystem CVEs come from a five-person Best of the Best (BoB) team project and ${routerTeamCves} router CVEs from the CoreSecurity OT Research Team rather than sole authorship, and ${jointCves} MariaDB CVE was found by a teammate and is jointly credited; plus ${fves.length} masked platform disclosures without public identifiers, ${projects.length} delivered projects, and ${competitions.length} cyber-defence exercise records. The strongest exercise result is ${ls2025.name} ${ls2025.year}: ${resultOf(ls2025, rec)}.
 
 Counts on this page are generated from the site's own data files at build time. Exercise scoreboards and client engagements are not public, so those entries are first-party assertions.
 
@@ -571,7 +594,7 @@ Do not send vulnerability details, credentials, secrets, or source code by ordin
 `,
 )
 
-console.log(`generate-from-source: 산출물 5개`)
+console.log(`generate-from-source: 산출물 6개`)
 console.log(
   `  CVE ${assigned.length} · FVE ${fves.length} · 번호대기 ${pending.length} · 그룹 ${Object.keys(byGroup).length}`,
 )

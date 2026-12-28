@@ -61,7 +61,7 @@ export default function TableOfContents({
               <a
                 href={`#${heading.id}`}
                 aria-current={active ? 'location' : undefined}
-                data-notranslate={localized}
+                data-translate={localized ? undefined : true}
                 className={`-ml-px block border-l-2 py-1.5 pl-4 text-sm leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${
                   active ? 'border-accent text-fg' : 'border-transparent text-muted hover:text-fg'
                 }`}

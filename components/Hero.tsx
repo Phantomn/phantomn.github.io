@@ -1,10 +1,10 @@
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { ArrowDown, FileText } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { BlogPostMeta } from '@/lib/blog'
 import { formatDate } from '@/lib/format'
 import { disclosureSummary, disclosureYearRange, recentDisclosures } from '@/lib/disclosures'
-import portfolioData from '@/data/portfolio.json'
+import { getPortfolio } from '@/lib/portfolio'
 
 type LatestPost = Pick<BlogPostMeta, 'slug' | 'title' | 'date' | 'localized'>
 
@@ -15,7 +15,8 @@ interface HeroProps {
 export default async function Hero({ latestPost }: HeroProps) {
   const t = await getTranslations('hero')
   const tc = await getTranslations('common')
-  const { themes, exercises } = portfolioData
+  const locale = await getLocale()
+  const { themes, exercises } = getPortfolio(locale)
 
   // 최근 공개 취약점(날짜 내림차순, 대표 1건). url 있는 것만 - FVE 는 상세 비공개라 링크 없음.
   const recentFindings = recentDisclosures.filter((f) => f.url).slice(0, 1)
@@ -60,27 +61,30 @@ export default async function Hero({ latestPost }: HeroProps) {
 
           <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
             {t('recent')}{' '}
-            {recentFindings.map((finding, index) => (
-              <span key={finding.id}>
-                {index > 0 ? '; ' : ''}
-                {/* CVE 번호·날짜 대신 무엇인지(제품+취약점)를 보여준다 - 조사한 관행. */}
-                {/* 내부 글(/...)은 i18n Link 로 로케일 접두어를 붙여 같은 탭에서, 외부는 새 탭. */}
-                {finding.url?.startsWith('/') ? (
-                  <Link href={finding.url} className="link-accent">
-                    {finding.summary}
-                  </Link>
-                ) : (
-                  <a
-                    href={finding.url ?? undefined}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-accent"
-                  >
-                    {finding.summary}
-                  </a>
-                )}
-              </span>
-            ))}
+            {recentFindings.map((finding, index) => {
+              const { summary } = locale === 'ko' ? finding.ko : finding
+              return (
+                <span key={finding.id}>
+                  {index > 0 ? '; ' : ''}
+                  {/* CVE 번호·날짜 대신 무엇인지(제품+취약점)를 보여준다 - 조사한 관행. */}
+                  {/* 내부 글(/...)은 i18n Link 로 로케일 접두어를 붙여 같은 탭에서, 외부는 새 탭. */}
+                  {finding.url?.startsWith('/') ? (
+                    <Link href={finding.url} className="link-accent">
+                      {summary}
+                    </Link>
+                  ) : (
+                    <a
+                      href={finding.url ?? undefined}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-accent"
+                    >
+                      {summary}
+                    </a>
+                  )}
+                </span>
+              )
+            })}
             .
           </p>
 
@@ -91,14 +95,14 @@ export default async function Hero({ latestPost }: HeroProps) {
             >
               <FileText size={14} className="flex-shrink-0 text-accent" />
               <span className="eyebrow flex-shrink-0">{t('latest')}</span>
-              <span className="truncate" data-notranslate={latestPost.localized}>
+              <span className="truncate" data-translate={latestPost.localized ? undefined : true}>
                 {latestPost.title}
               </span>
               <time
                 dateTime={latestPost.date}
                 className="hidden flex-shrink-0 font-mono text-xs text-faint sm:inline"
               >
-                {formatDate(latestPost.date, { year: 'numeric', month: 'short' })}
+                {formatDate(latestPost.date, locale, { year: 'numeric', month: 'short' })}
               </time>
             </Link>
           )}

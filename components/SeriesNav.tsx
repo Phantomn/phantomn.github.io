@@ -38,7 +38,12 @@ export function SeriesNav({ title, parts }: { title: string; parts: SeriesPart[]
       </div>
 
       <div className="px-3 py-3 sm:px-4">
-        <p className="px-2 pb-2 text-sm font-semibold tracking-tight text-fg">{title}</p>
+        <p
+          data-translate={current?.localized ? undefined : true}
+          className="px-2 pb-2 text-sm font-semibold tracking-tight text-fg"
+        >
+          {title}
+        </p>
         <ol className="space-y-0.5">
           {parts.map((p) =>
             p.isCurrent ? (
@@ -50,7 +55,7 @@ export function SeriesNav({ title, parts }: { title: string; parts: SeriesPart[]
                   <PartNumber part={p.part} active />
                   <span className="font-medium">
                     <span className="sr-only">{t('partLabel', { part: p.part })} </span>
-                    <span data-notranslate={p.localized}>{p.label}</span>
+                    <span data-translate={p.localized ? undefined : true}>{p.label}</span>
                   </span>
                   <span className="eyebrow ml-auto text-accent">{t('youAreHere')}</span>
                 </span>
@@ -64,7 +69,7 @@ export function SeriesNav({ title, parts }: { title: string; parts: SeriesPart[]
                   <PartNumber part={p.part} active={false} />
                   <span className="transition-colors group-hover:text-fg">
                     <span className="sr-only">{t('partLabel', { part: p.part })} </span>
-                    <span data-notranslate={p.localized}>{p.label}</span>
+                    <span data-translate={p.localized ? undefined : true}>{p.label}</span>
                   </span>
                 </Link>
               </li>
@@ -106,7 +111,7 @@ export function SeriesPager({ parts }: { parts: SeriesPart[] }) {
             {t('previousPart', { part: prev.part })}
           </span>
           <span
-            data-notranslate={prev.localized}
+            data-translate={prev.localized ? undefined : true}
             className="mt-1.5 block text-sm font-medium text-fg transition-colors group-hover:text-accent"
           >
             {prev.label}
@@ -124,7 +129,7 @@ export function SeriesPager({ parts }: { parts: SeriesPart[] }) {
             <ArrowRight size={12} />
           </span>
           <span
-            data-notranslate={next.localized}
+            data-translate={next.localized ? undefined : true}
             className="mt-1.5 block text-sm font-medium text-fg transition-colors group-hover:text-accent"
           >
             {next.label}

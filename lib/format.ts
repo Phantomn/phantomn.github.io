@@ -1,3 +1,5 @@
+import { toBcp47 } from '@/i18n/routing'
+
 /**
  * Shared date formatting for post dates (YYYY-MM-DD strings). Anchoring to
  * UTC midnight and rendering in UTC keeps the calendar day stable across
@@ -8,7 +10,11 @@
  */
 export function formatDate(
   date: string,
+  locale: string,
   opts: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' },
 ): string {
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', { ...opts, timeZone: 'UTC' })
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString(toBcp47(locale), {
+    ...opts,
+    timeZone: 'UTC',
+  })
 }

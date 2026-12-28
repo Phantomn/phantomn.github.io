@@ -16,7 +16,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
     "topics": ["kernel", "btrfs", "null-pointer-dereference", "filesystem"],
-    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
+    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)",
+    "ko": {
+      "title": "Linux 커널 btrfs NULL 포인터 역참조",
+      "attribution": "BoB 8기 bobfuzzer 팀 프로젝트 (5인 팀, JANUS 퍼저 이식)"
+    }
   },
   {
     "id": "CVE-2019-19036",
@@ -35,7 +39,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
     "topics": ["kernel", "btrfs", "null-pointer-dereference", "filesystem"],
-    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
+    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)",
+    "ko": {
+      "title": "Linux 커널 btrfs 루트 노드 NULL 포인터 역참조",
+      "attribution": "BoB 8기 bobfuzzer 팀 프로젝트 (5인 팀, JANUS 퍼저 이식)"
+    }
   },
   {
     "id": "CVE-2019-19037",
@@ -54,7 +62,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
     "topics": ["kernel", "ext4", "null-pointer-dereference", "filesystem"],
-    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
+    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)",
+    "ko": {
+      "title": "Linux 커널 ext4 NULL 포인터 역참조",
+      "attribution": "BoB 8기 bobfuzzer 팀 프로젝트 (5인 팀, JANUS 퍼저 이식)"
+    }
   },
   {
     "id": "CVE-2019-19039",
@@ -73,7 +85,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
     "topics": ["kernel", "btrfs", "information-disclosure", "sensitive-data-in-logs"],
-    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
+    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)",
+    "ko": {
+      "title": "Linux 커널 btrfs 정보 노출",
+      "attribution": "BoB 8기 bobfuzzer 팀 프로젝트 (5인 팀, JANUS 퍼저 이식)"
+    }
   },
   {
     "id": "CVE-2019-19318",
@@ -92,7 +108,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
     "topics": ["kernel", "btrfs", "use-after-free", "filesystem"],
-    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
+    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)",
+    "ko": {
+      "title": "Linux 커널 btrfs use-after-free",
+      "attribution": "BoB 8기 bobfuzzer 팀 프로젝트 (5인 팀, JANUS 퍼저 이식)"
+    }
   },
   {
     "id": "CVE-2019-19319",
@@ -111,7 +131,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
     "topics": ["kernel", "ext4", "use-after-free", "out-of-bounds-write"],
-    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
+    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)",
+    "ko": {
+      "title": "Linux 커널 ext4 slab 범위 밖 쓰기",
+      "attribution": "BoB 8기 bobfuzzer 팀 프로젝트 (5인 팀, JANUS 퍼저 이식)"
+    }
   },
   {
     "id": "CVE-2019-19377",
@@ -130,7 +154,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
     "topics": ["kernel", "btrfs", "use-after-free", "filesystem"],
-    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
+    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)",
+    "ko": {
+      "title": "Linux 커널 btrfs use-after-free",
+      "attribution": "BoB 8기 bobfuzzer 팀 프로젝트 (5인 팀, JANUS 퍼저 이식)"
+    }
   },
   {
     "id": "CVE-2019-19378",
@@ -149,7 +177,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
     "topics": ["kernel", "btrfs", "out-of-bounds-write", "raid"],
-    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
+    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)",
+    "ko": {
+      "title": "Linux 커널 btrfs slab 범위 밖 쓰기",
+      "attribution": "BoB 8기 bobfuzzer 팀 프로젝트 (5인 팀, JANUS 퍼저 이식)"
+    }
   },
   {
     "id": "CVE-2019-19447",
@@ -168,7 +200,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
     "topics": ["kernel", "ext4", "use-after-free", "filesystem"],
-    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
+    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)",
+    "ko": {
+      "title": "Linux 커널 ext4 use-after-free",
+      "attribution": "BoB 8기 bobfuzzer 팀 프로젝트 (5인 팀, JANUS 퍼저 이식)"
+    }
   },
   {
     "id": "CVE-2019-19448",
@@ -187,7 +223,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
     "topics": ["kernel", "btrfs", "use-after-free", "filesystem"],
-    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
+    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)",
+    "ko": {
+      "title": "Linux 커널 btrfs use-after-free",
+      "attribution": "BoB 8기 bobfuzzer 팀 프로젝트 (5인 팀, JANUS 퍼저 이식)"
+    }
   },
   {
     "id": "CVE-2019-19449",
@@ -206,7 +246,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
     "topics": ["kernel", "f2fs", "out-of-bounds-read", "filesystem"],
-    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
+    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)",
+    "ko": {
+      "title": "Linux 커널 f2fs slab 범위 밖 읽기",
+      "attribution": "BoB 8기 bobfuzzer 팀 프로젝트 (5인 팀, JANUS 퍼저 이식)"
+    }
   },
   {
     "id": "CVE-2019-19813",
@@ -225,7 +269,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
     "topics": ["kernel", "btrfs", "use-after-free", "filesystem"],
-    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
+    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)",
+    "ko": {
+      "title": "Linux 커널 btrfs use-after-free",
+      "attribution": "BoB 8기 bobfuzzer 팀 프로젝트 (5인 팀, JANUS 퍼저 이식)"
+    }
   },
   {
     "id": "CVE-2019-19814",
@@ -244,7 +292,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
     "topics": ["kernel", "f2fs", "out-of-bounds-write", "filesystem"],
-    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
+    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)",
+    "ko": {
+      "title": "Linux 커널 f2fs slab 범위 밖 쓰기",
+      "attribution": "BoB 8기 bobfuzzer 팀 프로젝트 (5인 팀, JANUS 퍼저 이식)"
+    }
   },
   {
     "id": "CVE-2019-19815",
@@ -263,7 +315,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
     "topics": ["kernel", "f2fs", "null-pointer-dereference", "filesystem"],
-    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
+    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)",
+    "ko": {
+      "title": "Linux 커널 f2fs NULL 포인터 역참조",
+      "attribution": "BoB 8기 bobfuzzer 팀 프로젝트 (5인 팀, JANUS 퍼저 이식)"
+    }
   },
   {
     "id": "CVE-2019-19816",
@@ -282,7 +338,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
     "topics": ["kernel", "btrfs", "out-of-bounds-write", "filesystem"],
-    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
+    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)",
+    "ko": {
+      "title": "Linux 커널 btrfs slab 범위 밖 쓰기",
+      "attribution": "BoB 8기 bobfuzzer 팀 프로젝트 (5인 팀, JANUS 퍼저 이식)"
+    }
   },
   {
     "id": "CVE-2019-19927",
@@ -301,7 +361,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Modified",
     "topics": ["kernel", "gpu", "ttm", "out-of-bounds-read"],
-    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)"
+    "attribution": "BoB 8th bobfuzzer team project (5-person team, ported JANUS fuzzer)",
+    "ko": {
+      "title": "Linux 커널 ttm slab 범위 밖 읽기",
+      "attribution": "BoB 8기 bobfuzzer 팀 프로젝트 (5인 팀, JANUS 퍼저 이식)"
+    }
   },
   {
     "id": "CVE-2024-33788",
@@ -320,7 +384,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Analyzed",
     "topics": ["iot", "router", "command-injection", "linksys"],
-    "attribution": "CoreSecurity OT Research Team"
+    "attribution": "CoreSecurity OT Research Team",
+    "ko": {
+      "title": "Linksys E5600 명령 주입",
+      "attribution": "CoreSecurity OT 연구팀"
+    }
   },
   {
     "id": "CVE-2024-33789",
@@ -339,7 +407,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Analyzed",
     "topics": ["iot", "router", "command-injection", "linksys"],
-    "attribution": "CoreSecurity OT Research Team"
+    "attribution": "CoreSecurity OT Research Team",
+    "ko": {
+      "title": "Linksys E5600 명령 주입",
+      "attribution": "CoreSecurity OT 연구팀"
+    }
   },
   {
     "id": "CVE-2024-33791",
@@ -358,7 +430,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Analyzed",
     "topics": ["iot", "router", "cross-site-scripting", "netis"],
-    "attribution": "CoreSecurity OT Research Team"
+    "attribution": "CoreSecurity OT Research Team",
+    "ko": {
+      "title": "netis-systems MEX605 크로스 사이트 스크립팅(XSS)",
+      "attribution": "CoreSecurity OT 연구팀"
+    }
   },
   {
     "id": "CVE-2024-33792",
@@ -377,7 +453,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Analyzed",
     "topics": ["iot", "router", "os-command-injection", "netis"],
-    "attribution": "CoreSecurity OT Research Team"
+    "attribution": "CoreSecurity OT Research Team",
+    "ko": {
+      "title": "netis-systems MEX605 OS 명령 실행",
+      "attribution": "CoreSecurity OT 연구팀"
+    }
   },
   {
     "id": "CVE-2024-33793",
@@ -396,7 +476,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Analyzed",
     "topics": ["iot", "router", "os-command-injection", "netis"],
-    "attribution": "CoreSecurity OT Research Team"
+    "attribution": "CoreSecurity OT Research Team",
+    "ko": {
+      "title": "netis-systems MEX605 OS 명령 실행",
+      "attribution": "CoreSecurity OT 연구팀"
+    }
   },
   {
     "id": "CVE-2025-55423",
@@ -415,7 +499,11 @@
     "lastModified": "2026-06-17",
     "nvdStatus": "Analyzed",
     "topics": ["iot", "router", "command-injection", "iptime"],
-    "attribution": "CoreSecurity OT Research Team"
+    "attribution": "CoreSecurity OT Research Team",
+    "ko": {
+      "title": "ipTIME upnp_relay() 명령 주입 (공유기 163개 모델)",
+      "attribution": "CoreSecurity OT 연구팀"
+    }
   },
   {
     "id": "CVE-2026-52130",
@@ -433,7 +521,10 @@
     "published": "2026-09-01",
     "lastModified": "2026-09-04",
     "nvdStatus": "Analyzed",
-    "topics": ["llm", "llama.cpp", "denial-of-service", "uncontrolled-recursion"]
+    "topics": ["llm", "llama.cpp", "denial-of-service", "uncontrolled-recursion"],
+    "ko": {
+      "title": "llama.cpp json-schema-to-grammar 무제어 재귀"
+    }
   },
   {
     "id": "CVE-2026-52131",
@@ -451,7 +542,10 @@
     "published": "2026-09-01",
     "lastModified": "2026-09-04",
     "nvdStatus": "Analyzed",
-    "topics": ["llm", "llama.cpp", "reachable-assertion", "denial-of-service"]
+    "topics": ["llm", "llama.cpp", "reachable-assertion", "denial-of-service"],
+    "ko": {
+      "title": "llama.cpp gguf_reader::read 도달 가능한 어서션"
+    }
   },
   {
     "id": "CVE-2026-52132",
@@ -469,7 +563,10 @@
     "published": "2026-09-01",
     "lastModified": "2026-09-04",
     "nvdStatus": "Analyzed",
-    "topics": ["llm", "llama.cpp", "denial-of-service", "integer-overflow"]
+    "topics": ["llm", "llama.cpp", "denial-of-service", "integer-overflow"],
+    "ko": {
+      "title": "llama.cpp /rerank 음수 top_n 서비스 거부"
+    }
   },
   {
     "id": "FVE-2026-8617-75112",
@@ -487,7 +584,10 @@
     "published": "2026-08-10",
     "lastModified": "2026-08-10",
     "nvdStatus": "Redacted",
-    "topics": ["web", "authentication", "sensitive-data-exposure", "access-control"]
+    "topics": ["web", "authentication", "sensitive-data-exposure", "access-control"],
+    "ko": {
+      "title": "Findthegap 버그바운티 웹 취약점 (상세 비공개)"
+    }
   },
   {
     "id": "FVE-2026-8617-74507",
@@ -505,7 +605,10 @@
     "published": "2026-06-07",
     "lastModified": "2026-06-07",
     "nvdStatus": "Redacted",
-    "topics": ["web", "authentication", "password-change"]
+    "topics": ["web", "authentication", "password-change"],
+    "ko": {
+      "title": "Findthegap 버그바운티 웹 취약점 (상세 비공개)"
+    }
   },
   {
     "id": "FVE-2026-8617-74513",
@@ -523,7 +626,10 @@
     "published": "2026-06-07",
     "lastModified": "2026-06-07",
     "nvdStatus": "Redacted",
-    "topics": ["web", "redacted-disclosure"]
+    "topics": ["web", "redacted-disclosure"],
+    "ko": {
+      "title": "Findthegap 버그바운티 웹 취약점 (상세 비공개)"
+    }
   },
   {
     "id": "FVE-2026-8617-74526",
@@ -541,7 +647,10 @@
     "published": "2026-06-11",
     "lastModified": "2026-06-11",
     "nvdStatus": "Redacted",
-    "topics": ["web", "authorization-bypass", "authentication"]
+    "topics": ["web", "authorization-bypass", "authentication"],
+    "ko": {
+      "title": "Findthegap 버그바운티 웹 취약점 (상세 비공개)"
+    }
   },
   {
     "id": "CVE-2026-107821",
@@ -566,6 +675,10 @@
       "vtable-hijacking",
       "remote-code-execution"
     ],
-    "attribution": "Found by Daesik Bae (pinebudweiser), jointly credited"
+    "attribution": "Found by Daesik Bae (pinebudweiser), jointly credited",
+    "ko": {
+      "title": "MariaDB .frm 파싱 중 OOB 읽기에서 vtable 하이재킹 RCE로 이어지는 취약점",
+      "attribution": "Daesik Bae (pinebudweiser) 발견, 공동 크레딧"
+    }
   }
 ]

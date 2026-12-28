@@ -1,0 +1,369 @@
+{
+  "personal": {
+    "name": "홍승표",
+    "title": "Offensive Security Researcher · Web/App · OT/ICS 모의해킹 · 보안 컨설팅",
+    "description": "금융권 Web/App 모의해킹부터 OT/ICS(IEC 62443), IoT, 의료기기(FDA) 보안, 사이버 공방 훈련 개발까지 29건 이상의 프로젝트를 수행했습니다. LS ELECTRIC 자동화기기의 Achilles Communication Certificate Level 2 인증을 취득했습니다.",
+    "location": "대한민국 서울",
+    "email": "newbiepwner@kakao.com",
+    "cv": {
+      "resume": {
+        "ko": "/docs/resume-ko.pdf",
+        "en": "/docs/resume-en.pdf"
+      },
+      "careerStatement": {
+        "ko": "/docs/career-statement-ko.pdf",
+        "en": "/docs/career-statement-en.pdf"
+      }
+    },
+    "social": {
+      "github": "phantomn",
+      "linkedin": "ph4nt0m",
+      "twitter": "Ph4nt0mm"
+    },
+    "pgp": {
+      "publicKeyPath": "/pgp-key.asc",
+      "fingerprint": "28DDDA5777C6E1E163AF1C8DB955911775AD63BB",
+      "keyId": "B955911775AD63BB",
+      "uid": "Seungpyo Hong (Ph4nt0m) <newbiepwner@kakao.com>",
+      "algorithm": "RSA",
+      "length": 4096,
+      "created": "2026-09-23",
+      "sha256": "a748692ebf8a8af0e7095db5835e0b57b0bb1dcc71bfead3cc81539087613c07"
+    }
+  },
+  "experience": [
+    {
+      "title": "취약점 연구원",
+      "company": "Doverunner",
+      "period": "2026.10 - 현재",
+      "description": "취약점을 연구합니다. 취약점 점검 및 모의해킹(VAPT) 프레임워크를 개발합니다."
+    },
+    {
+      "title": "ICS 보안 연구원 (주임 연구원)",
+      "company": "코어시큐리티 (CoreSecurity)",
+      "period": "2021.06 - 2026.10",
+      "description": "OT/ICS 보안 - IEC 62443-4-2 기반 Threat Modeling과 모의해킹을 수행했습니다. LS ELECTRIC 자동화기기의 Achilles Communication Certificate Level 2 인증을 취득하고, 자동화 점검 도구를 개발했습니다. IoT 보안 - 스마트빌딩 IoT 취약점 탐지 기술을 개발·실증하고, IoT/CCTV 침해사고 조사 도구를 만들었습니다."
+    },
+    {
+      "title": "Web/App 모의해킹 담당 (사원)",
+      "company": "A3 Security",
+      "period": "2020.06 - 2021.06",
+      "description": "금융권·공공기관 전자금융기반시설 모의해킹을 수행했습니다. 참저축은행, 애큐온캐피탈, 금융투자협회, SBI저축은행, 현대자동차 HKMC, 농협중앙회 RPA 등이 대상이었습니다. 비정형 시스템 보안성 검토를 수행했습니다. KT 기가지니 AI 스피커, IoT 열감지 장비, DB손해보험 클레임콜 등이 대상이었습니다."
+    }
+  ],
+  "education": [
+    {
+      "degree": "공주대학교 컴퓨터공학부 (2012.02 - 2020.02)",
+      "institution": "공주대학교",
+      "year": "2012.02 - 2020.02",
+      "focus": "컴퓨터공학"
+    },
+    {
+      "degree": "천안상업고등학교 정보처리과 (2009.03 - 2012.02)",
+      "institution": "천안상업고등학교",
+      "year": "2009.03 - 2012.02",
+      "focus": "정보처리"
+    }
+  ],
+  "skills": {
+    "languages": [
+      "C/C++",
+      "Python",
+      "TypeScript",
+      "Shell"
+    ],
+    "security": [
+      "Web/App Pentesting",
+      "OT/ICS Pentesting",
+      "Vulnerability Research",
+      "Exploit Development",
+      "Fuzzing",
+      "Reverse Engineering",
+      "Threat Modeling"
+    ],
+    "blockchain": [],
+    "tools": [
+      "IDA Pro",
+      "Ghidra",
+      "Burp Suite",
+      "Frida",
+      "Wireshark",
+      "Achilles Test Platform"
+    ]
+  },
+  "themes": [
+    {
+      "id": "ics-ot",
+      "title": "OT/ICS 보안 (IEC 62443)",
+      "description": "프로젝트 4건",
+      "tags": [
+        "Achilles Test Platform",
+        "XGT Protocol",
+        "PLC",
+        "Wireshark",
+        "Python",
+        "STRIDE",
+        "DREAD",
+        "DFD"
+      ],
+      "period": "2023.03 - 2025.11",
+      "highlights": [
+        "LS ELECTRIC 자동화기기 Achilles Communication Certificate Level 2 인증 취득",
+        "LS ELECTRIC 자동화기기 Threat Modeling 컨설팅",
+        "LS ELECTRIC IEC 62443-4-2 자동화 점검 도구 개발",
+        "스마트쉽 인프라 취약점 분석·검증 도구 및 보안 기술 개발"
+      ],
+      "links": []
+    },
+    {
+      "id": "cyber-range",
+      "title": "사이버훈련장·CTF 개발",
+      "description": "프로젝트 10건",
+      "tags": [
+        "DFIR",
+        "Volatility",
+        "Wireshark",
+        "Sysmon",
+        "YARA",
+        "OT/ICS",
+        "SCADA",
+        "CTF"
+      ],
+      "period": "2021.05 - 2026.09",
+      "highlights": [
+        "NATO CCDCOE Locked Shields 2025 - 한국-캐나다 연합 DFIR 블루팀",
+        "C2021 행사 (ELECCON 대회 운영)",
+        "실전형 사이버보안 훈련시스템 고도화",
+        "한국전력 실전형 사이버 보안 훈련 시스템 보강 (ELECCON)"
+      ],
+      "links": []
+    },
+    {
+      "id": "vuln-research",
+      "title": "취약점 연구 (CVE/FVE)",
+      "description": "프로젝트 2건",
+      "tags": [
+        "C/C++",
+        "llama.cpp",
+        "GGUF",
+        "Fuzzing",
+        "CVSS 3.1",
+        "PoC",
+        "Web",
+        "API Security"
+      ],
+      "period": "2026.07 - 2026.08",
+      "highlights": [
+        "llama.cpp LLM 추론 엔진 취약점 연구 (CVE 3건)",
+        "데이터 플랫폼 무인증 IDOR 취약점 신고 (FVE)"
+      ],
+      "links": []
+    },
+    {
+      "id": "iot",
+      "title": "IoT 취약점 연구·도구 개발",
+      "description": "프로젝트 5건",
+      "tags": [
+        "Python",
+        "C/C++",
+        "UART",
+        "binwalk",
+        "Firmware Dump",
+        "Linux",
+        "Bluetooth",
+        "APK"
+      ],
+      "period": "2020.10 - 2022.12",
+      "highlights": [
+        "IoT/CCTV 침해사고 조사 도구 개발",
+        "KT 기가지니 AI 스피커 단말 모의해킹",
+        "스마트빌딩 내 IoT 기기 취약점 탐지 기술 개발 및 실증 (1차년도)",
+        "스마트빌딩 내 IoT 기기 취약점 탐지 기술 개발 및 실증 (2차년도)"
+      ],
+      "links": []
+    },
+    {
+      "id": "fintech",
+      "title": "금융·공공 Web/App 모의해킹",
+      "description": "프로젝트 1건",
+      "tags": [
+        "Burp Suite",
+        "OWASP Top 10",
+        "Web/App Pentest",
+        "Source Code Review"
+      ],
+      "period": "2020.06 - 2021.06",
+      "highlights": [
+        "금융·공공 전자금융기반시설 모의해킹 (12개 사이트)"
+      ],
+      "links": []
+    },
+    {
+      "id": "medical",
+      "title": "의료기기 보안 (FDA/eSTAR)",
+      "description": "프로젝트 4건",
+      "tags": [
+        "FDA Premarket Cybersecurity",
+        "eSTAR",
+        "Threat Modeling",
+        "BLE",
+        "JWT/HS256",
+        "OTP",
+        "RBAC",
+        "HTTPS"
+      ],
+      "period": "2024.03 - 2026.12",
+      "highlights": [
+        "의료기기 FDA 보안 컨설팅",
+        "의료기기 보안인증을 위한 컨설팅 (Cybersecurity Controls)",
+        "연합학습 기반 신약개발 가속화 프로젝트 (K-MELLODDY)",
+        "코스모로보틱스 MFDS 인증 컨설팅"
+      ],
+      "links": []
+    },
+    {
+      "id": "consulting",
+      "title": "보안 컨설팅·인증",
+      "description": "프로젝트 3건",
+      "tags": [
+        "Burp Suite",
+        "Wireshark",
+        "APKTool",
+        "OWASP Top 10",
+        "Android/iOS"
+      ],
+      "period": "2020.11 - 2025.01",
+      "highlights": [
+        "코웨이 인증심사 취득지원 (ISMS, ISO27001) 컨설팅",
+        "INFINITT DPS 의료영상 플랫폼 모의해킹",
+        "정보보안 컨설팅 용역"
+      ],
+      "links": []
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "achilles-l2",
+      "eyebrow": "OT/ICS 보안 (IEC 62443)",
+      "title": "LS ELECTRIC 자동화기기 Achilles Communication Certificate Level 2 인증 취득",
+      "stakes": "LS ELECTRIC PLC 제품군의 국제 통신 견고성 인증(Achilles Communication Certificate Level 2) 취득을 위한 사전 점검·시험·보완이 필요했다. DoS·스톰·비정상 트래픽 환경에서도 제어 기능을 유지해야 하는 까다로운 통과 기준을 충족해야 했다.",
+      "approach": "PLC 제품군 대상 Achilles Communication Certificate Level 2 전 시험 항목 통신 견고성 점검 수행. XGT Protocol 등 통신 스택 대상 스톰/퍼징/비정상 패킷 내성 검증 및 결함 재현. 인증 시험 시나리오 설계 및 재시험 대응으로 통과 기준 충족 검증.",
+      "result": "LS ELECTRIC PLC 제품군 Achilles Communication Certificate Level 2 인증 취득 달성. 통신 견고성 결함 식별 -> 제품 펌웨어 보완 반영.",
+      "demonstrates": "LS ELECTRIC · 2024.07 - 2025.03 · 주담당 (인증 점검·시험 총괄)",
+      "evidence": []
+    },
+    {
+      "id": "locked-shields",
+      "eyebrow": "사이버훈련장·CTF 개발",
+      "title": "NATO CCDCOE Locked Shields 2025 - 한국-캐나다 연합 DFIR 블루팀",
+      "stakes": "세계 최대 규모 국제 사이버 방어 훈련 Locked Shields에 한국-캐나다 연합팀 DFIR(디지털 포렌식·침해대응) 블루팀으로 참가했다. 실시간 공격 환경에서 침해 흔적을 분석하고 대응 보고하는 고강도 훈련이다. (2026년에는 한국-헝가리 연합 Special System 블루팀 참가)",
+      "approach": "실시간 공격 시나리오 하 침해사고 포렌식 분석 및 타임라인 재구성. DFIR CTF 과제 수행 - 아티팩트 분석·악성코드 트리아지. 연합팀 협업 기반 침해대응 보고 체계 운영.",
+      "result": "Locked Shields 2025: 종합 6위 (17팀 중) · DFIR 1위. Locked Shields 2026: 종합 9위 (16팀 중).",
+      "demonstrates": "NATO CCDCOE · 2025.01 - 2025.04 · DFIR 블루팀원 (포렌식·침해대응)",
+      "evidence": []
+    },
+    {
+      "id": "llama-cpp-cve",
+      "eyebrow": "취약점 연구 (CVE/FVE)",
+      "title": "llama.cpp LLM 추론 엔진 취약점 연구 (CVE 3건)",
+      "stakes": "LLM 추론 엔진이 사내·제품 인프라에 빠르게 편입되는 반면, 서버 모드로 노출되는 공격 표면은 검증이 얕았다. llama.cpp 서버의 외부 입력 처리 경로(문법 변환·모델 파서·랭킹 API)를 대상으로 원격 비인증 공격 가능성을 검증했다.",
+      "approach": "json-schema-to-grammar의 SchemaConverter::visit·_generate_union_rule 무제어 재귀 분석 - 재귀 깊이 7000 이상에서 기본 8MB 스레드 스택 고갈로 DoS 재현 (CVE-2026-52130, CWE-674, CVSS 7.5). 영향 경로 한정 검증 - POST /completions만 해당하며 /v1/chat/completions는 jinja 엔진 경유로 비해당임을 확인해 오탐 없는 영향 범위 산정. gguf_reader::read 도달 가능한 어서션으로 악성 GGUF 모델 로드 시 프로세스 abort 유도 (CVE-2026-52131, CWE-617). /rerank 엔드포인트 음수 top_n 정수 오버플로 기반 DoS 식별 및 PoC 작성 (CVE-2026-52132, CWE-190).",
+      "result": "llama.cpp 대상 CVE 3건 채번 - CVE-2026-52130 / 52131 / 52132. 원격 비인증 DoS 2건(CVSS 7.5) 포함, 취약 경로·비취약 경로를 구분한 재현 절차 업스트림 제공.",
+      "demonstrates": "ggml-org/llama.cpp (오픈소스) · 2026.07 - 2026.08 · 취약점 분석·리포팅 주담당",
+      "evidence": []
+    },
+    {
+      "id": "iot-cctv-forensics",
+      "eyebrow": "IoT 취약점 연구·도구 개발",
+      "title": "IoT/CCTV 침해사고 조사 도구 개발",
+      "stakes": "CCTV 등 IoT 장비는 침해사고 발생 시 증거 수집 절차·도구가 표준화되어 있지 않다. 펌웨어 내부의 설정 파일·로그를 신속하게 확보할 수 있는 자동화 조사 도구가 필요했다.",
+      "approach": "국내·외 CCTV 40종 대상 침해사고 증거 수집 자동화 도구 설계·구현. UART 접근·플래시 덤프·binwalk 기반 펌웨어 추출 및 설정 파일·로그 전수 수집 모듈 개발. 공공기관 현장에서 실제 장비 40대 대상 침해사고 흔적 수집 수행.",
+      "result": "국내·외 CCTV 40종 침해사고 증거 수집 자동화 도구 개발. 공공기관 실증 - 장비 40대 침해 흔적 수집 및 분석.",
+      "demonstrates": "CoreSecurity (R&D) · 2022.08 - 2022.12 · 도구 설계·개발",
+      "evidence": []
+    },
+    {
+      "id": "ls-62443-tool",
+      "eyebrow": "OT/ICS 보안 (IEC 62443)",
+      "title": "LS ELECTRIC IEC 62443-4-2 자동화 점검 도구 개발",
+      "stakes": "LS ELECTRIC PLC 제품군의 IEC 62443-4-2 인증 준비 과정에서 컴포넌트 보안 요구사항(CR) 점검은 대부분 수작업이었다. 통신으로 자동 점검이 가능한 요구사항을 도구화해 반복 점검 비용을 줄여야 했다.",
+      "approach": "IEC 62443-4-2 SL1 요구사항 중 통신 기반 자동화가 가능한 항목을 선별해 점검 도구 설계. FR2(사용 제어)·FR3(시스템 무결성)·FR4(데이터 기밀성)·FR7(자원 가용성) 영역 점검 자동화 구현. 점검 대상·결과 관리를 위한 웹 기반 UI 및 결과 저장 파이프라인 구축.",
+      "result": "LS ELECTRIC PLC 제품군 IEC 62443-4-2 통신 기반 요구사항 자동 점검 도구 개발 (기여도 90%). 수작업 대비 점검 시간 단축.",
+      "demonstrates": "LS ELECTRIC · 2025.03 - 2025.11 · 자동화 도구 설계·개발 주담당",
+      "evidence": []
+    },
+    {
+      "id": "apex-2026",
+      "eyebrow": "사이버훈련장·CTF 개발",
+      "title": "APEX 2026 DFIR Green Team - FOR400 문제 출제",
+      "stakes": "APEX 2026 DFIR Green Team으로 참가해 FOR400(포렌식 최상위 난이도) 카테고리 문제를 단독 출제했다. 위성통신(VSAT)·AIS·펌웨어 리버싱을 엮은 해상 침해사고 멀티플래그 시나리오를 설계했다.",
+      "approach": "선박 위성통신 단말 커맨드 트래픽(capture.pcap)과 ECDIS 항법 디스플레이 조작을 엮은 멀티플래그 포렌식 시나리오 설계. CCSDS 커맨드 인터페이스 프로빙 -> AIS 스푸핑 -> 펌웨어 변조로 이어지는 침해 타임라인 구성. Ground Truth 리포트·채점 루브릭·인시던트 리포트 등 출제 산출물 작성.",
+      "result": "APEX 2026 DFIR Green Team으로 FOR400 최상위 난이도 문제 단독 출제 (기여도 100%).",
+      "demonstrates": "APEX CTF 2026 · 2026.06 - 2026.09 · DFIR Green Team / FOR400 문제 출제",
+      "evidence": []
+    },
+    {
+      "id": "hacksium",
+      "eyebrow": "사이버훈련장·CTF 개발",
+      "title": "부산정보산업진흥원 사이버공방전(HACKSIUM) 운영 용역",
+      "stakes": "HACKSIUM 예선·본선 문제 출제 및 대회 운영을 수행했다. 본선은 해상물류 그룹 대상 실시간 방어 시나리오를 설계했고, 예선은 부산시 지명을 코드네임으로 한 Forensics·Crypto·Pwn·Rev·Web·Misc 16문제 전체를 출제했다.",
+      "approach": "본선 LiveFire 블루팀 방어 시나리오 설계 - 위성·선박·항만·본사IT 4개 Zone, 6시간(3 Phase) 실시간 침해대응 채점 체계 구축. 예선 문제 16종 전체 출제 - 부산시 지명 코드네임, Forensics/Crypto/Pwn/Rev/Web/Misc 전 카테고리. 예선·본선 대회 운영 지원.",
+      "result": "HACKSIUM 본선 LiveFire 시나리오 설계 및 예선 16문제 전체 출제, 대회 운영 수행 (기여도 70%).",
+      "demonstrates": "부산정보산업진흥원 · 2026.06 - 2026.09 · 예선·본선 문제 출제 및 대회 운영",
+      "evidence": []
+    }
+  ],
+  "exercises": [
+    {
+      "title": "Locked Shields 2026",
+      "year": 2026,
+      "team": "한국-헝가리 연합팀",
+      "roles": [
+        "블루팀",
+        "Special System"
+      ],
+      "result": "종합 9위 (16팀 중)"
+    },
+    {
+      "title": "Locked Shields 2025",
+      "year": 2025,
+      "team": "한국-캐나다 연합팀",
+      "roles": [
+        "블루팀",
+        "DFIR"
+      ],
+      "result": "종합 6위 (17팀 중) · DFIR 1위"
+    },
+    {
+      "title": "APEX 2026",
+      "year": 2026,
+      "team": "",
+      "roles": [
+        "그린팀",
+        "문제 개발"
+      ],
+      "result": ""
+    },
+    {
+      "title": "APEX 2025",
+      "year": 2025,
+      "team": "",
+      "roles": [
+        "그린팀",
+        "문제 개발"
+      ],
+      "result": ""
+    },
+    {
+      "title": "한국전력 ELECCON 2021-2024",
+      "year": "2021-2024",
+      "team": "",
+      "roles": [
+        "운영",
+        "문제 개발"
+      ],
+      "result": ""
+    }
+  ],
+  "publications": []
+}

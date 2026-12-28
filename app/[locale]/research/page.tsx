@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import portfolioData from '@/data/portfolio.json'
+import { getPortfolio } from '@/lib/portfolio'
 import { pageAlternates } from '@/lib/seo'
 import ResearchGrid from '@/components/ResearchGrid'
 import PageHeader from '@/components/PageHeader'
@@ -24,7 +24,7 @@ export default async function ResearchPage({ params }: { params: Promise<{ local
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations('research')
-  const { themes } = portfolioData
+  const { themes } = getPortfolio(locale)
 
   return (
     <main id="main-content" className="min-h-screen bg-bg">

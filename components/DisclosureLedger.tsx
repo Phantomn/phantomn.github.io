@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { ExternalLink, ShieldAlert } from 'lucide-react'
 import { additionalPublicFindings, disclosureGroups, disclosureSummary } from '@/lib/disclosures'
 import FindingRow, { Attribution } from '@/components/FindingRow'
@@ -11,6 +11,7 @@ const projectId = (project: string) =>
 
 export default async function DisclosureLedger() {
   const t = await getTranslations('ledger')
+  const locale = await getLocale()
   const s = disclosureSummary
 
   // 갈래는 CWE 에서 도출한 여섯 종. 값이 0 인 갈래는 숨긴다. label/detail 은 메시지.
@@ -85,48 +86,46 @@ export default async function DisclosureLedger() {
       </section>
 
       <div id="cve-disclosures" className="mt-16 scroll-mt-24 space-y-16">
-        {disclosureGroups.map((group) => (
-          <section key={group.project} id={projectId(group.project)} className="scroll-mt-24">
-            <div className="mb-6 flex flex-col justify-between gap-3 border-b border-line pb-5 sm:flex-row sm:items-end">
-              <div>
-                <p className="eyebrow mb-2">{group.period}</p>
-                <h2 className="text-2xl font-semibold text-fg">{group.project}</h2>
-                {/* 팀 성과인 그룹(커널 = BoB, IoT = CoreSecurity)은 개인 단독으로 읽히지 않게 배지를 단다. */}
-                {group.attribution && <Attribution>{group.attribution}</Attribution>}
+        {disclosureGroups.map((group) => {
+          const { project, attribution } = locale === 'ko' ? group.ko : group
+          return (
+            <section key={group.project} id={projectId(group.project)} className="scroll-mt-24">
+              <div className="mb-6 flex flex-col justify-between gap-3 border-b border-line pb-5 sm:flex-row sm:items-end">
+                <div>
+                  <p className="eyebrow mb-2">{group.period}</p>
+                  <h2 className="text-2xl font-semibold text-fg">{project}</h2>
+                  {/* 팀 성과인 그룹(커널 = BoB, IoT = CoreSecurity)은 개인 단독으로 읽히지 않게 배지를 단다. */}
+                  {attribution && <Attribution>{attribution}</Attribution>}
+                </div>
+                <p className="font-mono text-sm text-faint">
+                  {t('itemCount', { count: group.cves.length })}
+                </p>
               </div>
-              <p className="font-mono text-sm text-faint">
-                {t('cveCount', { count: group.cves.length })}
-              </p>
-            </div>
 
-            <ul className="divide-y divide-line border-y border-line">
-              {group.cves.map((cve) => (
-                <FindingRow
-                  key={cve.id}
-                  finding={cve}
-                  attributionShownAbove={Boolean(group.attribution)}
-                />
-              ))}
-            </ul>
-
-            {group.evidence && group.evidence.length > 0 && (
-              <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
-                {group.evidence.map((item) => (
-                  <a
-                    key={item.url}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-accent inline-flex items-center gap-1.5 text-sm"
-                  >
-                    {item.label}
-                    <ExternalLink size={13} aria-hidden="true" />
-                  </a>
+              <ul className="divide-y divide-line border-y border-line">
+                {group.cves.map((cve) => (
+                  <FindingRow
+                    key={cve.id}
+                    finding={cve}
+                    attributionShownAbove={Boolean(attribution)}
+                  />
                 ))}
-              </div>
-            )}
-          </section>
-        ))}
+              </ul>
+
+              {group.proofOfConcept && (
+                <a
+                  href={group.proofOfConcept}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-accent mt-5 inline-flex items-center gap-1.5 text-sm"
+                >
+                  {t('proofOfConcept')}
+                  <ExternalLink size={13} aria-hidden="true" />
+                </a>
+              )}
+            </section>
+          )
+        })}
       </div>
 
       {additionalPublicFindings.length > 0 && (

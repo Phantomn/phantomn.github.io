@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import PageHeader from '@/components/PageHeader'
 import { Scale } from 'lucide-react'
 import portfolioData from '@/data/portfolio.json'
+import { formatDate } from '@/lib/format'
 import { pageAlternates } from '@/lib/seo'
 
 export async function generateMetadata({
@@ -20,7 +21,7 @@ export async function generateMetadata({
   }
 }
 
-const LAST_UPDATED = 'September 23, 2026'
+const LAST_UPDATED = '2026-09-23'
 
 export default async function DisclaimerPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
@@ -40,7 +41,7 @@ export default async function DisclaimerPage({ params }: { params: Promise<{ loc
         }
         intro={
           <>
-            {t('lastUpdated')}: {LAST_UPDATED}
+            {t('lastUpdated')}: {formatDate(LAST_UPDATED, locale)}
           </>
         }
       />

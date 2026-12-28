@@ -1,5 +1,5 @@
-import { getTranslations } from 'next-intl/server'
-import portfolioData from '@/data/portfolio.json'
+import { getLocale, getTranslations } from 'next-intl/server'
+import { getPortfolio } from '@/lib/portfolio'
 import ResearchGrid from '@/components/ResearchGrid'
 
 // The homepage features the first FEATURED_COUNT entries of portfolio.json's
@@ -8,7 +8,7 @@ const FEATURED_COUNT = 5
 
 export default async function Projects() {
   const t = await getTranslations('research')
-  const { themes } = portfolioData
+  const { themes } = getPortfolio(await getLocale())
   const featured = themes.slice(0, FEATURED_COUNT)
   const hidden = themes.slice(FEATURED_COUNT)
 

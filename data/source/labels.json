@@ -17,7 +17,14 @@
     },
     "overall": "#{rank} overall (of {of} teams)",
     "track": "{name} #{rank}",
-    "rankValue": "#{rank}"
+    "rankValue": "#{rank}",
+    "groups": {
+      "Kernel": "Kernel",
+      "iot": "IoT",
+      "llm": "LLM",
+      "web": "Web",
+      "database": "Database"
+    }
   },
   "portfolio": {
     "title": "Portfolio",
@@ -80,6 +87,7 @@
       },
       "a3": {
         "role": "Web/App Pentester (Staff)",
+        "company": "A3 Security",
         "bullets": {
           "financial": "Performed penetration testing of financial and public electronic-finance infrastructure. Targets included Cham Savings Bank, Acuon Capital, KOFIA, SBI Savings Bank, Hyundai Motor (HKMC), and Nonghyup RPA.",
           "review": "Performed security reviews of non-standard systems. Targets included the KT GiGA Genie AI speaker, IoT thermal-detection equipment, and DB Insurance's claim-call system.",
@@ -101,7 +109,23 @@
       "cves": "CVE",
       "fves": "FVE"
     },
-    "labelBackground": "Background"
+    "labelBackground": "Background",
+    "name": "Seungpyo Hong",
+    "location": "Seoul, South Korea",
+    "projectCount": {
+      "one": "{count} project",
+      "other": "{count} projects"
+    },
+    "schools": {
+      "kongju": {
+        "institution": "Kongju National University",
+        "focus": "Computer Engineering"
+      },
+      "cheonan": {
+        "institution": "Cheonan Commercial High School",
+        "focus": "Information Processing"
+      }
+    }
   },
   "about": {
     "name": "Seungpyo Hong (ph4nt0m)",

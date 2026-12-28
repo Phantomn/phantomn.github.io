@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { ArrowRight, FileDown, Github, Linkedin, Mail, MapPin } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
-import portfolioData from '@/data/portfolio.json'
+import { getPortfolio } from '@/lib/portfolio'
 import { disclosureSummary, recentDisclosures } from '@/lib/disclosures'
 import { pageAlternates, serializeJsonLd, SITE_URL } from '@/lib/seo'
 
@@ -30,12 +30,12 @@ export default async function RecruiterBriefPage({ params }: Params) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations('recruiterBrief')
-  const { personal, experience, education, themes, exercises } = portfolioData
+  const { personal, experience, education, themes, exercises } = getPortfolio(locale)
 
   const recruiterJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
-    name: `${personal.name} - Recruiter Brief`,
+    name: `${personal.name} - ${t('metaTitle')}`,
     url: `${SITE_URL}/recruiter-brief/`,
     mainEntity: {
       '@type': 'Person',

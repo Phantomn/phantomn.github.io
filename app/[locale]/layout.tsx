@@ -5,12 +5,12 @@ import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { routing, SOURCE_LOCALE, type Locale } from '@/i18n/routing'
-import { pageAlternates } from '@/lib/seo'
+import { pageAlternates, SITE_URL } from '@/lib/seo'
 import { DynamicTranslator } from '@/components/dynamic-translator'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { SearchProvider } from '@/components/Search'
-import portfolioData from '@/data/portfolio.json'
+import { getPortfolio } from '@/lib/portfolio'
 import '@/app/globals.css'
 
 // The CSS variable keeps Tailwind's font-sans token pointing at the self-hosted
@@ -24,57 +24,44 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains-mono',
 })
 
-const siteDescription = portfolioData.personal.description
-/*
- * 사이트 부제. portfolio.json 의 personal.title 은 한글이 섞여 있어(사이트 표기용이 아니라
- * 이력 표기용) 영어 메타데이터에 쓸 수 없다. 세 곳(title/openGraph/twitter)이 갈라지지
- * 않도록 여기 한 번만 적는다.
- */
-const SITE_TAGLINE = 'Vulnerability Research & OT/ICS Security'
-const SITE_TITLE = `${portfolioData.personal.name} - ${SITE_TAGLINE}`
-
-const baseMetadata: Metadata = {
-  metadataBase: new URL('https://blog.ph4nt0m.xyz'),
-  title: {
-    default: SITE_TITLE,
-    template: `%s - ${portfolioData.personal.name}`,
-  },
-  description: siteDescription,
-  keywords: [
-    'vulnerability research',
-    'penetration testing',
-    'OT security',
-    'ICS security',
-    'IEC 62443',
-    'IoT security',
-    'firmware analysis',
-    'medical device security',
-    'Linux kernel',
-    'fuzzing',
-    'cyber range',
-  ],
-  authors: [{ name: portfolioData.personal.name }],
-  openGraph: {
-    type: 'website',
-    url: 'https://blog.ph4nt0m.xyz',
-    siteName: portfolioData.personal.name,
-    title: SITE_TITLE,
-    description: siteDescription,
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: SITE_TITLE,
-    description: siteDescription,
-    creator: `@${portfolioData.personal.social.twitter}`,
-  },
-}
-
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
-  return { ...baseMetadata, alternates: pageAlternates('/', (await params).locale) }
+  const { locale } = await params
+  setRequestLocale(locale)
+  const t = await getTranslations('common')
+  const { name, description, social } = getPortfolio(locale).personal
+  // 부제를 title, openGraph, twitter 가 함께 쓴다. 갈라지지 않게 문구 하나에서 만든다.
+  const title = t('siteTitle', { name })
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: title, template: `%s - ${name}` },
+    description,
+    keywords: [
+      'vulnerability research',
+      'penetration testing',
+      'OT security',
+      'ICS security',
+      'IEC 62443',
+      'IoT security',
+      'firmware analysis',
+      'medical device security',
+      'Linux kernel',
+      'fuzzing',
+      'cyber range',
+    ],
+    authors: [{ name }],
+    openGraph: { type: 'website', url: SITE_URL, siteName: name, title, description },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      creator: `@${social.twitter}`,
+    },
+    alternates: pageAlternates('/', locale),
+  }
 }
 
 // Runs before paint to apply the saved theme and avoid a flash. Dark is the
@@ -135,10 +122,9 @@ export default async function LocaleLayout({
         </a>
         <NextIntlClientProvider locale={locale} messages={messages}>
           {/*
-            콘텐츠 원본은 한글 하나. 저작 언어(SOURCE_LOCALE)가 아닌 로케일에서는 페이지
-            전체를 런타임 번역한다. 페이지마다 감싸면 홈처럼 빠뜨려 한글이 새므로, 로케일
-            레이아웃 한 곳에서 감싸 모든 페이지가 균일하게 덮이도록 한다. contentKey 는
-            사이트 전역 하나로 둬 같은 문구를 페이지 간 캐시 재사용한다.
+            화면 문구와 사실 기록은 두 언어로 직접 쓴다. 번역기는 영어로만 쓴 글처럼
+            data-translate 를 단 곳만 옮긴다. 레이아웃 한 곳에서 감싸 화면마다 빠뜨리지 않게 하고,
+            contentKey 는 사이트 전역 하나로 둬 같은 글을 페이지 간 캐시로 재사용한다.
           */}
           <DynamicTranslator
             enabled={locale !== SOURCE_LOCALE}
