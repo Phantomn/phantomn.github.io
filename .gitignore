@@ -89,6 +89,7 @@ scripts/*
 !scripts/check-residue.mjs
 !scripts/residue-keep.txt
 !scripts/build-search-index.mjs
+!scripts/build-404.mjs
 !scripts/check-records.mjs
 !scripts/check-i18n.mjs
 !scripts/cv
