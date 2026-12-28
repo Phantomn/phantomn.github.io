@@ -1,12 +1,10 @@
 import type { Metadata } from 'next'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
-import { ArrowLeft, ExternalLink } from 'lucide-react'
-import { Link } from '@/i18n/navigation'
+import { ExternalLink } from 'lucide-react'
 import DisclosureLedger from '@/components/DisclosureLedger'
-import ThemeToggle from '@/components/ThemeToggle'
-import LocaleToggle from '@/components/LocaleToggle'
+import PageHeader from '@/components/PageHeader'
 import { allCveDisclosures, cveRecordUrl, disclosureSummary } from '@/lib/disclosures'
-import { pageAlternates, serializeJsonLd, SITE_URL } from '@/lib/seo'
+import { pageAlternates, serializeJsonLd, localeUrl, SITE_URL } from '@/lib/seo'
 
 type Params = { params: Promise<{ locale: string }> }
 
@@ -17,7 +15,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: t('metaTitle'),
     description: t('metaDescription', { cves: disclosureSummary.cves }),
-    alternates: pageAlternates('/findings/'),
+    alternates: pageAlternates('/findings/', locale),
   }
 }
 
@@ -25,7 +23,7 @@ const collectionJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: 'Security Findings & Disclosures',
-  url: `${SITE_URL}/findings/`,
+  url: localeUrl('/findings/', 'en'),
   author: { '@type': 'Person', name: 'Seungpyo Hong', url: SITE_URL },
   mainEntity: {
     '@type': 'ItemList',
@@ -34,7 +32,7 @@ const collectionJsonLd = {
       '@type': 'ListItem',
       position: index + 1,
       name: cve.id,
-      url: cve.url ?? cveRecordUrl(cve.id),
+      url: cve.url?.startsWith('/') ? localeUrl(cve.url, 'en') : (cve.url ?? cveRecordUrl(cve.id)),
     })),
   },
 }
@@ -43,6 +41,7 @@ export default async function FindingsPage({ params }: Params) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations('findingsPage')
+  const nav = await getTranslations('nav')
 
   return (
     <main id="main-content" className="min-h-screen bg-bg">
@@ -51,27 +50,12 @@ export default async function FindingsPage({ params }: Params) {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionJsonLd) }}
       />
 
-      <div className="border-b border-line">
-        <div className="container-max section-padding py-8">
-          <div className="mb-8 flex items-center justify-between">
-            <Link
-              href="/#findings"
-              className="link-accent inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              <ArrowLeft size={20} className="mr-2" aria-hidden="true" />
-              {t('back')}
-            </Link>
-            <div className="flex items-center">
-              <LocaleToggle />
-              <ThemeToggle />
-            </div>
-          </div>
-
-          <p className="eyebrow mb-3">{t('eyebrow')}</p>
-          <h1 className="section-title mb-5">{t('title')}</h1>
-          <p className="max-w-3xl text-xl leading-relaxed text-muted">{t('intro')}</p>
-        </div>
-      </div>
+      <PageHeader
+        crumbs={[{ label: nav('findings') }]}
+        eyebrow={t('eyebrow')}
+        title={t('title')}
+        intro={t('intro')}
+      />
 
       <div className="container-max section-padding py-12 md:py-16">
         <DisclosureLedger />

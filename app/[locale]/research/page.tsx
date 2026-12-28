@@ -1,12 +1,9 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { Link } from '@/i18n/navigation'
-import { ArrowLeft } from 'lucide-react'
 import portfolioData from '@/data/portfolio.json'
 import { pageAlternates } from '@/lib/seo'
 import ResearchGrid from '@/components/ResearchGrid'
-import ThemeToggle from '@/components/ThemeToggle'
-import LocaleToggle from '@/components/LocaleToggle'
+import PageHeader from '@/components/PageHeader'
 
 export async function generateMetadata({
   params,
@@ -19,15 +16,11 @@ export async function generateMetadata({
   return {
     title: t('archiveMetaTitle'),
     description: t('archiveMetaDescription'),
-    alternates: pageAlternates('/research/'),
+    alternates: pageAlternates('/research/', locale),
   }
 }
 
-export default async function ResearchPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
+export default async function ResearchPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations('research')
@@ -35,29 +28,12 @@ export default async function ResearchPage({
 
   return (
     <main id="main-content" className="min-h-screen bg-bg">
-      <div className="border-b border-line">
-        <div className="container-max section-padding py-8">
-          <div className="mb-6 flex items-center justify-between">
-            <Link
-              href="/"
-              className="link-accent inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              <ArrowLeft size={20} className="mr-2" />
-              {t('archiveBackToPortfolio')}
-            </Link>
-            <div className="flex items-center">
-              <LocaleToggle />
-              <ThemeToggle />
-            </div>
-          </div>
-
-          <div>
-            <p className="eyebrow mb-3">{t('archiveEyebrow')}</p>
-            <h1 className="section-title mb-4">{t('archiveTitle')}</h1>
-            <p className="max-w-3xl text-xl text-muted">{t('archiveBody')}</p>
-          </div>
-        </div>
-      </div>
+      <PageHeader
+        crumbs={[{ label: t('archiveTitle') }]}
+        eyebrow={t('archiveEyebrow')}
+        title={t('archiveTitle')}
+        intro={t('archiveBody')}
+      />
 
       <div className="container-max section-padding py-12">
         <ResearchGrid themes={themes} />

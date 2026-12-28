@@ -1,12 +1,7 @@
 import { getTranslations } from 'next-intl/server'
-import { ExternalLink, ShieldAlert, Users } from 'lucide-react'
-import {
-  additionalPublicFindings,
-  cveRecordUrl,
-  disclosureGroups,
-  disclosureSummary,
-} from '@/lib/disclosures'
-import { Link } from '@/i18n/navigation'
+import { ExternalLink, ShieldAlert } from 'lucide-react'
+import { additionalPublicFindings, disclosureGroups, disclosureSummary } from '@/lib/disclosures'
+import FindingRow, { Attribution } from '@/components/FindingRow'
 
 const projectId = (project: string) =>
   project
@@ -72,7 +67,11 @@ export default async function DisclosureLedger() {
       <section className="mt-16" aria-labelledby="classification-note-heading">
         <div className="rounded-xl border border-line bg-surface/50 p-6 sm:p-8">
           <div className="flex items-start gap-4">
-            <ShieldAlert className="mt-0.5 flex-shrink-0 text-accent" size={20} aria-hidden="true" />
+            <ShieldAlert
+              className="mt-0.5 flex-shrink-0 text-accent"
+              size={20}
+              aria-hidden="true"
+            />
             <div>
               <h2 id="classification-note-heading" className="text-lg font-semibold text-fg">
                 {t('noteHeading')}
@@ -93,12 +92,7 @@ export default async function DisclosureLedger() {
                 <p className="eyebrow mb-2">{group.period}</p>
                 <h2 className="text-2xl font-semibold text-fg">{group.project}</h2>
                 {/* 팀 성과인 그룹(커널 = BoB, IoT = CoreSecurity)은 개인 단독으로 읽히지 않게 배지를 단다. */}
-                {group.attribution && (
-                  <span className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-line bg-surface/60 px-2.5 py-1 text-xs text-muted">
-                    <Users size={12} className="flex-shrink-0 text-accent" aria-hidden="true" />
-                    {group.attribution}
-                  </span>
-                )}
+                {group.attribution && <Attribution>{group.attribution}</Attribution>}
               </div>
               <p className="font-mono text-sm text-faint">
                 {t('cveCount', { count: group.cves.length })}
@@ -107,51 +101,11 @@ export default async function DisclosureLedger() {
 
             <ul className="divide-y divide-line border-y border-line">
               {group.cves.map((cve) => (
-                <li
+                <FindingRow
                   key={cve.id}
-                  id={cve.id.toLowerCase()}
-                  className="grid scroll-mt-24 gap-3 py-5 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-6"
-                >
-                  <div className="flex flex-col items-start gap-2">
-                    {/* FVE 는 상세 비공개라 url 이 없다. CVE 는 항목 url 또는 cve.org 레코드. */}
-                    {(() => {
-                      const href = cve.url ?? (cve.id.startsWith('CVE') ? cveRecordUrl(cve.id) : null)
-                      // '/' 로 시작하면 우리 분석 글(FVE) - i18n Link 로 로케일 접두어를 붙인다.
-                      if (href?.startsWith('/')) {
-                        return (
-                          <Link
-                            href={href}
-                            className="link-accent inline-flex items-center gap-1.5 font-mono text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                          >
-                            {cve.id}
-                          </Link>
-                        )
-                      }
-                      return href ? (
-                        <a
-                          href={href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="link-accent inline-flex items-center gap-1.5 font-mono text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                        >
-                          {cve.id}
-                          <ExternalLink size={13} aria-hidden="true" />
-                        </a>
-                      ) : (
-                        <span className="font-mono text-sm font-semibold text-fg">{cve.id}</span>
-                      )
-                    })()}
-                    <span className="chip">{cve.category}</span>
-                  </div>
-                  <div>
-                    <p className="text-sm leading-relaxed text-fg">{cve.summary}</p>
-                    {cve.impact && (
-                      <p className="mt-2 text-sm leading-relaxed text-muted">
-                        <strong className="font-medium text-fg">{t('impact')}:</strong> {cve.impact}
-                      </p>
-                    )}
-                  </div>
-                </li>
+                  finding={cve}
+                  attributionShownAbove={Boolean(group.attribution)}
+                />
               ))}
             </ul>
 

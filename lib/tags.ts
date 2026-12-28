@@ -1,6 +1,7 @@
 import { getAllPostsMeta } from '@/lib/blog'
+import { normalizeTag } from '@/lib/collections'
 
-export const normalizeTag = (s: string) => s.trim().toLowerCase().replace(/\s+/g, '-')
+export { normalizeTag }
 
 export function getAllTags() {
   const counts = new Map<string, number>()
@@ -15,7 +16,7 @@ export function getAllTags() {
     .sort((a, b) => b.count - a.count)
 }
 
-export function getPostsByTag(tag: string) {
+export function getPostsByTag(tag: string, locale?: string) {
   const key = normalizeTag(tag)
-  return getAllPostsMeta().filter((post) => post.tags.some((t) => normalizeTag(t) === key))
+  return getAllPostsMeta(locale).filter((post) => post.tags.some((t) => normalizeTag(t) === key))
 }

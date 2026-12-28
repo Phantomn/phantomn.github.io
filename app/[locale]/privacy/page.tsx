@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
-import { ArrowLeft, Shield } from 'lucide-react'
-import { Link } from '@/i18n/navigation'
-import LocaleToggle from '@/components/LocaleToggle'
+import { Shield } from 'lucide-react'
+import PageHeader from '@/components/PageHeader'
 import portfolioData from '@/data/portfolio.json'
 import { pageAlternates } from '@/lib/seo'
 
@@ -15,7 +14,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: t('metaTitle'),
     description: t('metaDescription'),
-    alternates: pageAlternates('/privacy/'),
+    alternates: pageAlternates('/privacy/', locale),
   }
 }
 
@@ -30,29 +29,20 @@ export default async function PrivacyPolicyPage({ params }: Params) {
 
   return (
     <main id="main-content" className="min-h-screen bg-bg">
-      <div className="border-b border-line">
-        <div className="container-max section-padding py-8">
-          <div className="mb-6 flex items-center justify-between">
-            <Link
-              href="/"
-              className="link-accent inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              <ArrowLeft size={20} className="mr-2" />
-              {t('backToHome')}
-            </Link>
-            <LocaleToggle />
-          </div>
-
-          <div className="mb-4 flex items-center">
-            <Shield size={32} className="mr-3 text-faint" />
-            <h1 className="section-title">{t('title')}</h1>
-          </div>
-
-          <p className="text-lg text-muted">
+      <PageHeader
+        crumbs={[{ label: t('title') }]}
+        title={
+          <span className="flex items-center">
+            <Shield size={32} className="mr-3 text-faint" aria-hidden="true" />
+            {t('title')}
+          </span>
+        }
+        intro={
+          <>
             {t('lastUpdated')}: {LAST_UPDATED}
-          </p>
-        </div>
-      </div>
+          </>
+        }
+      />
 
       <div className="container-max section-padding py-12">
         <div className="mx-auto max-w-4xl">

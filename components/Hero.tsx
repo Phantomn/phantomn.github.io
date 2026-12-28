@@ -3,10 +3,10 @@ import { ArrowDown, FileText } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { BlogPostMeta } from '@/lib/blog'
 import { formatDate } from '@/lib/format'
-import { disclosureSummary, disclosureYearRange } from '@/lib/disclosures'
+import { disclosureSummary, disclosureYearRange, recentDisclosures } from '@/lib/disclosures'
 import portfolioData from '@/data/portfolio.json'
 
-type LatestPost = Pick<BlogPostMeta, 'slug' | 'title' | 'date'>
+type LatestPost = Pick<BlogPostMeta, 'slug' | 'title' | 'date' | 'localized'>
 
 interface HeroProps {
   latestPost: LatestPost | null
@@ -15,13 +15,10 @@ interface HeroProps {
 export default async function Hero({ latestPost }: HeroProps) {
   const t = await getTranslations('hero')
   const tc = await getTranslations('common')
-  const { themes, exercises, findings } = portfolioData
+  const { themes, exercises } = portfolioData
 
   // 최근 공개 취약점(날짜 내림차순, 대표 1건). url 있는 것만 - FVE 는 상세 비공개라 링크 없음.
-  const recentFindings = [...findings]
-    .filter((f) => f.url)
-    .sort((a, b) => (a.date < b.date ? 1 : -1))
-    .slice(0, 1)
+  const recentFindings = recentDisclosures.filter((f) => f.url).slice(0, 1)
 
   const stats = [
     {
@@ -29,7 +26,7 @@ export default async function Hero({ latestPost }: HeroProps) {
       label: t('statCves', { range: disclosureYearRange }),
       href: '/findings/#cve-disclosures',
     },
-    { value: String(findings.length), label: t('statFindings'), href: '#findings' },
+    { value: String(recentDisclosures.length), label: t('statFindings'), href: '#findings' },
     { value: String(themes.length), label: t('statAreas'), href: '#research' },
     { value: String(exercises.length), label: t('statExercises'), href: '#exercises' },
   ]
@@ -37,7 +34,7 @@ export default async function Hero({ latestPost }: HeroProps) {
   return (
     <section
       id="home"
-      className="relative isolate flex min-h-[100svh] items-center overflow-hidden border-b border-line bg-bg pt-16"
+      className="relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden border-b border-line bg-bg"
     >
       <div className="container-max section-padding w-full py-16 sm:py-20 lg:py-24">
         <div className="max-w-3xl animate-fade-in">
@@ -64,13 +61,13 @@ export default async function Hero({ latestPost }: HeroProps) {
           <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
             {t('recent')}{' '}
             {recentFindings.map((finding, index) => (
-              <span key={finding.title}>
+              <span key={finding.id}>
                 {index > 0 ? '; ' : ''}
                 {/* CVE 번호·날짜 대신 무엇인지(제품+취약점)를 보여준다 - 조사한 관행. */}
                 {/* 내부 글(/...)은 i18n Link 로 로케일 접두어를 붙여 같은 탭에서, 외부는 새 탭. */}
                 {finding.url?.startsWith('/') ? (
                   <Link href={finding.url} className="link-accent">
-                    {finding.description}
+                    {finding.summary}
                   </Link>
                 ) : (
                   <a
@@ -79,7 +76,7 @@ export default async function Hero({ latestPost }: HeroProps) {
                     rel="noopener noreferrer"
                     className="link-accent"
                   >
-                    {finding.description}
+                    {finding.summary}
                   </a>
                 )}
               </span>
@@ -94,7 +91,9 @@ export default async function Hero({ latestPost }: HeroProps) {
             >
               <FileText size={14} className="flex-shrink-0 text-accent" />
               <span className="eyebrow flex-shrink-0">{t('latest')}</span>
-              <span className="truncate">{latestPost.title}</span>
+              <span className="truncate" data-notranslate={latestPost.localized}>
+                {latestPost.title}
+              </span>
               <time
                 dateTime={latestPost.date}
                 className="hidden flex-shrink-0 font-mono text-xs text-faint sm:inline"

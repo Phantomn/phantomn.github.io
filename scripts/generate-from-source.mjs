@@ -1,8 +1,8 @@
 /*
  * data/source/ 의 단일 원본에서 공개 산출물 5개를 만든다.
  *
- *   data/portfolio.json              사이트가 읽는 프로필/경력/케이스 스터디/발견/대회
- *   lib/disclosures.ts               CVE 공시 원장 (findings, bugs, recruiter-brief 가 읽는다)
+ *   data/portfolio.json              사이트가 읽는 프로필/경력/케이스 스터디/대회
+ *   lib/disclosures.ts               발견(CVE/FVE) 원장. 홈, findings, recruiter-brief 가 모두 이것만 읽는다
  *   public/.well-known/claims.json   검증 가능한 주장
  *   public/.well-known/security.txt  RFC 9116
  *   public/llms.txt                  기계 판독용 요약
@@ -194,15 +194,6 @@ const portfolio = {
       evidence: [],
     }
   }),
-  findings: cves.map((c) => ({
-    title: c.id,
-    description: c.title,
-    project: c.groupLabel ?? c.groupKey,
-    type: c.id.startsWith('FVE') ? 'FVE' : c.id.includes('UNASSIGNED') ? 'Pending' : 'CVE',
-    date: c.published ?? String(c.year),
-    // '#' 은 "링크 없음"(FVE 상세 비공개)을 뜻한다. 그대로 두면 빈 앵커가 되므로 null 로.
-    url: realHref(c) ?? null,
-  })),
   /*
    * 저자 저장소의 talks(학회 발표)를 우리 사이버 방어 훈련 실적으로 바꿨다.
    * 발표가 아니라서 venue·slides·video 가 없다 - 훈련은 팀·역할·순위로 기록된다.
@@ -257,8 +248,12 @@ export interface CveDisclosure {
   summary: string
   category: DisclosureCategory
   cwe: string
+  /** 공개일(YYYY-MM-DD). 모르면 연도만. */
+  date: string
   url?: string
   impact?: string
+  /** 단독 성과가 아닌 항목의 귀속. 목록 어디에 나오든 함께 보여야 한다. */
+  attribution?: string
 }
 
 export interface PublicFinding {
@@ -296,8 +291,10 @@ export const disclosureGroups: DisclosureGroup[] = ${JSON.stringify(
         summary: c.title,
         category: categoryOf(c.cwe),
         cwe: c.cwe ?? 'Unclassified',
+        date: c.published ?? String(c.year),
         ...(realHref(c) ? { url: realHref(c) } : {}),
         ...(c.cvssBaseScore ? { impact: `CVSS ${c.cvssBaseScore} (${severityOf(c.cvssBaseScore)})` } : {}),
+        ...(c.attribution ? { attribution: c.attribution } : {}),
       })),
       // 외부 PoC 만 evidence 로. '#'(비공개)나 내부 분석 글(/blog/...)은 항목 링크로 이미 나간다.
       evidence: /^https?:/.test(list[0].href ?? '') ? [{ label: 'Proof of concept', url: list[0].href }] : [],
@@ -311,6 +308,9 @@ export const disclosureGroups: DisclosureGroup[] = ${JSON.stringify(
 export const additionalPublicFindings: PublicFinding[] = []
 
 export const allCveDisclosures = disclosureGroups.flatMap((group) => group.cves)
+
+/** 최신순 전체 목록. 원장과 같은 항목이고 묶음만 풀었다. */
+export const recentDisclosures = [...allCveDisclosures].sort((a, b) => b.date.localeCompare(a.date))
 
 // 그룹 기간에서 뽑아 히어로 라벨이 원장과 어긋날 수 없게 한다.
 const disclosureYears = disclosureGroups.flatMap((group) =>

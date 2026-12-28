@@ -19,6 +19,19 @@ export const COLLECTIONS = [
 
 export type Collection = (typeof COLLECTIONS)[number]
 
+/** One spelling per tag: "AI Agents" and "ai-agents" are the same tag everywhere. */
+export const normalizeTag = (s: string) => s.trim().toLowerCase().replace(/\s+/g, '-')
+
+/** URL segment for a collection, e.g. "OT/ICS & regulated systems" -> "ot-ics-regulated-systems". */
+export const collectionSlug = (collection: Collection) =>
+  collection
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+
+export const collectionFromSlug = (slug: string): Collection | undefined =>
+  COLLECTIONS.find((c) => collectionSlug(c) === slug)
+
 /*
  * Matching runs top-to-bottom; the first rule whose tag set intersects the
  * post's tags wins, so the collection that should own a cross-cutting post
@@ -27,7 +40,8 @@ export type Collection = (typeof COLLECTIONS)[number]
  * turn precedes kernel/binary, or the tool write-ups land under their target.
  *
  * Tags are the ones that actually occur in content/posts frontmatter - a rule
- * naming a tag no post uses silently drops every post into Archive.
+ * naming a tag no post uses silently drops every post into Archive. Write rule
+ * tags in normalizeTag form; post tags are normalized before matching.
  */
 const rules: Array<{ collection: Collection; tags: string[] }> = [
   {
@@ -213,8 +227,9 @@ const rules: Array<{ collection: Collection; tags: string[] }> = [
 ]
 
 export function collectionFor(tags: string[]): Collection {
+  const normalized = new Set(tags.map(normalizeTag))
   for (const rule of rules) {
-    if (rule.tags.some((t) => tags.includes(t))) return rule.collection
+    if (rule.tags.some((t) => normalized.has(t))) return rule.collection
   }
   return 'Archive'
 }

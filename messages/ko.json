@@ -5,7 +5,8 @@
     "switchToLight": "Switch to light theme",
     "switchToDark": "Switch to dark theme",
     "switchToKorean": "Switch to Korean",
-    "switchToEnglish": "Switch to English"
+    "switchToEnglish": "Switch to English",
+    "breadcrumb": "현재 위치"
   },
   "nav": {
     "caseStudies": "Case Studies",
@@ -30,13 +31,9 @@
     "archiveEyebrow": "Disclosure archive",
     "archiveHeading": "{cves} CVEs + {fves} masked platform disclosures (FVE)",
     "archiveDetail": "{memory} memory-corruption, {oob} out-of-bounds read, {injection} injection/command-execution, {auth} authentication/access-control, and {logic} logic/denial-of-service findings.",
-    "exploreLedger": "Explore the full ledger",
-    "type": {
-      "CVE": "CVE",
-      "FVE": "FVE",
-      "Pending": "Pending"
-    },
-    "privateNote": "Bug-bounty submissions and client-security reports are disclosed privately by default; this is the subset with public artifacts. More on <github>GitHub</github>."
+    "exploreLedger": "View all {count}",
+    "privateNote": "Bug-bounty submissions and client-security reports are disclosed privately by default; this is the subset with public artifacts. More on <github>GitHub</github>.",
+    "recentHeading": "{count} most recent"
   },
   "caseStudies": {
     "eyebrow": "Case Studies",
@@ -59,7 +56,6 @@
     "moreFromTo": "{count} more, from {first} to {last}",
     "archiveMetaTitle": "Research Archive",
     "archiveMetaDescription": "The complete archive of security research areas: OT/ICS (IEC 62443) security, IoT and medical device security, LLM inference engine vulnerability research, and cyber range development.",
-    "archiveBackToPortfolio": "Back to Portfolio",
     "archiveEyebrow": "Research",
     "archiveTitle": "Research Archive",
     "archiveBody": "From OT/ICS threat modeling and Achilles certification tooling to LLM inference engine (llama.cpp) vulnerability research, IoT and medical device security, and cyber range/DFIR training system development - every research area to date."
@@ -80,7 +76,6 @@
   "terms": {
     "metaTitle": "Disclaimer",
     "metaDescription": "Disclaimer for blog.ph4nt0m.xyz: personal views, no warranties, and responsible use of published security research.",
-    "backToHome": "Back to Home",
     "title": "Disclaimer",
     "lastUpdated": "Last updated",
     "personalViewsTitle": "Personal views",
@@ -93,7 +88,6 @@
     "questionsBody": "If anything here seems wrong or you have questions about this site, email me at:"
   },
   "notFound": {
-    "backToPortfolio": "Back to the portfolio",
     "eyebrow": "404 · Page not found",
     "title": "Page not found",
     "body": "This URL doesn't resolve - likely an old link from the previous version of this site. The content is still here; it just moved.",
@@ -157,7 +151,6 @@
   "findingsPage": {
     "metaTitle": "Security Findings & Disclosures",
     "metaDescription": "Public security work by Seungpyo Hong: {cves} CVE-backed disclosures plus recent upstream fixes, advisories, and research.",
-    "back": "Back to selected findings",
     "eyebrow": "Evidence archive",
     "title": "Security Findings & Disclosures",
     "intro": "The complete public record behind the portfolio: assigned CVEs, platform-masked disclosures (FVE), and per-project ledgers in a form that is searchable and linkable.",
@@ -225,7 +218,6 @@
   "privacy": {
     "metaTitle": "Privacy",
     "metaDescription": "Privacy notice for blog.ph4nt0m.xyz: a static site that uses Google Analytics to count visits. No contact forms, no accounts.",
-    "backToHome": "Back to Home",
     "title": "Privacy",
     "lastUpdated": "Last updated",
     "shortTitle": "The short version",
@@ -246,17 +238,14 @@
   "blog": {
     "eyebrow": "Blog",
     "heading": "Security Research Blog",
-    "backToPortfolio": "Back to Portfolio",
     "intro": "Field notes on vulnerability research, penetration testing, and the security of OT/ICS and IoT systems.",
-    "searchLabel": "Search posts",
-    "searchPlaceholder": "Search posts...",
-    "noResults": "No posts found matching your criteria.",
+    "searchLabel": "글 검색",
+    "searchPlaceholder": "글 검색...",
+    "noResults": "맞는 글이 없습니다.",
     "filterByCollection": "Filter by collection",
     "allPosts": "All posts",
     "startHere": "Start here",
-    "readFullArticle": "Read full article",
     "subscribeRss": "Subscribe via RSS",
-    "backToBlog": "Back to Blog",
     "onThisPage": "On this page",
     "tableOfContents": "Table of contents",
     "relatedPosts": "Related Posts",
@@ -279,7 +268,22 @@
     "partLabel": "Part {part}:",
     "partOf": "Part {part} of {total}",
     "previousPart": "Previous · Part {part}",
-    "nextPart": "Next · Part {part}"
+    "nextPart": "Next · Part {part}",
+    "searchClose": "검색 닫기",
+    "searchLoading": "불러오는 중...",
+    "searchFailed": "검색 목록을 불러오지 못했습니다.",
+    "searchRetry": "다시 시도",
+    "searchPrompt": "두 글자 이상 입력하세요. 제목, 요약, 태그에서 찾습니다.",
+    "searchCount": "{count}건을 찾았습니다.",
+    "searchTop": "가장 가까운 {count}건",
+    "searchKeyMove": "이동",
+    "searchKeyOpen": "열기",
+    "searchKeyClose": "닫기",
+    "pagination": "쪽 이동",
+    "pageLabel": "{page}쪽",
+    "newerPosts": "Newer",
+    "olderPosts": "Older",
+    "browseTags": "Browse by tag"
   },
   "hero": {
     "eyebrow": "Offensive Security Researcher",
@@ -315,9 +319,9 @@
     "technologies": "Technologies & Tools"
   },
   "translator": {
-    "detected": "{locale} language detected!",
-    "translating": "Translating content...",
-    "translationFailed": "Translation unavailable - showing original",
+    "detected": "{locale} 번역",
+    "translating": "한국어로 옮기는 중...",
+    "translationFailed": "번역하지 못해 원문을 보여 드립니다",
     "poweredBy": "Translation by Lingva"
   },
   "tags": {
@@ -325,9 +329,6 @@
     "title": "Browse by Tag",
     "metaTitle": "Tags",
     "metaDescription": "Browse blog posts by topic tag.",
-    "backToBlog": "Back to Blog",
-    "backToTags": "Back to Tags",
-    "readFullArticle": "Read full article",
     "tagMetaTitle": "Posts tagged \"{tag}\""
   }
 }

@@ -38,10 +38,9 @@
     min-width: 320px;
   }
 
-  /* Single anchor-offset mechanism: 4rem fixed header + breathing room.
-     Deliberately not scroll-padding on html - that would also offset heading
-     anchors on blog/research pages, which have no fixed header. */
-  section[id] {
+  /* Single anchor-offset mechanism: the 4rem sticky header is on every page,
+     so every linkable heading needs it plus breathing room. */
+  :is(section, h2, h3, h4)[id] {
     scroll-margin-top: 5rem;
   }
 
@@ -149,6 +148,15 @@
     --line: 86 86 86;
     --line-strong: 120 120 120;
   }
+}
+
+/* Articles: wide content scrolls inside the text column instead of widening it. */
+.prose {
+  overflow-wrap: break-word;
+}
+.prose table {
+  display: block;
+  overflow-x: auto;
 }
 
 /* rehype-pretty-code support */

@@ -1,4 +1,3 @@
-import Header from '@/components/Header'
 import Hero from '@/components/Hero'
 import About from '@/components/About'
 import CaseStudies from '@/components/CaseStudies'
@@ -7,7 +6,6 @@ import Findings from '@/components/Findings'
 import Exercises from '@/components/Exercises'
 import Writing from '@/components/Writing'
 import Contact from '@/components/Contact'
-import Footer from '@/components/Footer'
 import { setRequestLocale } from 'next-intl/server'
 import { getAllPostsMeta } from '@/lib/blog'
 import { SITE_URL, serializeJsonLd } from '@/lib/seo'
@@ -30,10 +28,7 @@ const personJsonLd = {
     '@type': 'CollegeOrUniversity',
     name: 'Kongju National University',
   },
-  sameAs: [
-    `https://github.com/${social.github}`,
-    `https://linkedin.com/in/${social.linkedin}`,
-  ],
+  sameAs: [`https://github.com/${social.github}`, `https://linkedin.com/in/${social.linkedin}`],
   knowsAbout: [
     'OT/ICS security',
     'IEC 62443',
@@ -50,7 +45,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   // setRequestLocale 이 없으면 하위 getTranslations 가 headers 로 폴백해 정적 내보내기가 막힌다.
   const { locale } = await params
   setRequestLocale(locale)
-  const posts = getAllPostsMeta()
+  const posts = getAllPostsMeta(locale)
   const recentPosts = posts.slice(0, 3)
   const latestPost = posts[0] ?? null
 
@@ -60,7 +55,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(personJsonLd) }}
       />
-      <Header />
       <main id="main-content" className="min-h-screen">
         <Hero latestPost={latestPost} />
         <CaseStudies />
@@ -71,7 +65,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <Writing posts={recentPosts} />
         <Contact />
       </main>
-      <Footer />
     </>
   )
 }

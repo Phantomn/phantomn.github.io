@@ -7,6 +7,9 @@ import { GoogleAnalytics } from '@next/third-parties/google'
 import { routing, SOURCE_LOCALE, type Locale } from '@/i18n/routing'
 import { pageAlternates } from '@/lib/seo'
 import { DynamicTranslator } from '@/components/dynamic-translator'
+import Header from '@/components/Header'
+import Footer from '@/components/Footer'
+import { SearchProvider } from '@/components/Search'
 import portfolioData from '@/data/portfolio.json'
 import '@/app/globals.css'
 
@@ -30,7 +33,7 @@ const siteDescription = portfolioData.personal.description
 const SITE_TAGLINE = 'Vulnerability Research & OT/ICS Security'
 const SITE_TITLE = `${portfolioData.personal.name} - ${SITE_TAGLINE}`
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL('https://blog.ph4nt0m.xyz'),
   title: {
     default: SITE_TITLE,
@@ -51,7 +54,6 @@ export const metadata: Metadata = {
     'cyber range',
   ],
   authors: [{ name: portfolioData.personal.name }],
-  alternates: pageAlternates('/'),
   openGraph: {
     type: 'website',
     url: 'https://blog.ph4nt0m.xyz',
@@ -65,6 +67,14 @@ export const metadata: Metadata = {
     description: siteDescription,
     creator: `@${portfolioData.personal.social.twitter}`,
   },
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  return { ...baseMetadata, alternates: pageAlternates('/', (await params).locale) }
 }
 
 // Runs before paint to apply the saved theme and avoid a flash. Dark is the
@@ -135,7 +145,12 @@ export default async function LocaleLayout({
             targetLocale={locale}
             contentKey="site"
           >
-            {children}
+            {/* 메뉴, 검색, 푸터는 여기 한 곳에만 둔다. 화면마다 붙이면 빠뜨린 화면이 막다른 길이 된다. */}
+            <SearchProvider>
+              <Header />
+              {children}
+              <Footer />
+            </SearchProvider>
           </DynamicTranslator>
         </NextIntlClientProvider>
       </body>

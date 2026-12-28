@@ -2,27 +2,30 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { useTranslations } from 'next-intl'
-import { Link } from '@/i18n/navigation'
+import { Link, usePathname } from '@/i18n/navigation'
 import { Menu, X, Github, Twitter, Linkedin } from 'lucide-react'
 import ThemeToggle from '@/components/ThemeToggle'
 import LocaleToggle from '@/components/LocaleToggle'
-import Search from '@/components/Search'
+import { SearchButton } from '@/components/Search'
 
 interface NavItem {
   key: string
   href: string
+  /** Homepage section this item points at. */
   id?: string
+  /** Routes that belong to this item when the reader is off the homepage. */
+  routes?: string[]
 }
 
 // 라벨은 nav 메시지 키로, 경로만 여기 둔다. i18n Link 가 로케일 접두어를 붙인다.
 const navigation: NavItem[] = [
   { key: 'caseStudies', href: '/#case-studies', id: 'case-studies' },
   { key: 'about', href: '/#about', id: 'about' },
-  { key: 'research', href: '/#research', id: 'research' },
-  { key: 'findings', href: '/#findings', id: 'findings' },
+  { key: 'research', href: '/#research', id: 'research', routes: ['/research'] },
+  { key: 'findings', href: '/#findings', id: 'findings', routes: ['/findings'] },
   { key: 'exercises', href: '/#exercises', id: 'exercises' },
-  { key: 'blog', href: '/blog' },
-  { key: 'recruiters', href: '/recruiter-brief' },
+  { key: 'blog', href: '/blog', routes: ['/blog', '/tags'] },
+  { key: 'recruiters', href: '/recruiter-brief', routes: ['/recruiter-brief'] },
 ]
 
 // 소셜 링크 라벨은 nav 메시지 키. 계정 URL 은 로케일 무관 상수.
@@ -52,6 +55,8 @@ const sectionIds = [
 export default function Header() {
   const t = useTranslations('nav')
   const tc = useTranslations('common')
+  const pathname = usePathname()
+  const isHome = pathname === '/'
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState<string>('home')
@@ -99,7 +104,10 @@ export default function Header() {
       window.removeEventListener('resize', requestUpdate)
       if (frame !== null) window.cancelAnimationFrame(frame)
     }
-  }, [])
+    // The header outlives navigation, so measure again against the new page.
+  }, [pathname])
+
+  useEffect(() => setIsMenuOpen(false), [pathname])
 
   useEffect(() => {
     if (!isMenuOpen) return
@@ -131,7 +139,8 @@ export default function Header() {
   const closeMobile = () => setIsMenuOpen(false)
 
   const renderLink = (item: NavItem, onClick?: () => void, block = false) => {
-    const isActive = Boolean(item.id && activeSection === item.id)
+    const isCurrentPage = Boolean(item.routes?.some((route) => pathname.startsWith(route)))
+    const isActive = isHome ? activeSection === item.id : isCurrentPage
     const className = `${block ? 'flex w-full' : 'inline-flex'} focus-ring min-h-11 items-center border-b-2 px-1 py-2 text-sm font-medium transition-colors duration-200 ${
       isActive ? 'border-accent text-fg' : 'border-transparent text-muted hover:text-fg'
     }`
@@ -143,7 +152,7 @@ export default function Header() {
         href={item.href}
         onClick={onClick}
         className={className}
-        aria-current={isActive ? 'location' : undefined}
+        aria-current={isActive ? (isHome ? 'location' : 'page') : undefined}
       >
         {t(item.key)}
       </Link>
@@ -166,8 +175,10 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
-        isScrolled || isMenuOpen ? 'border-b border-line bg-bg/90 backdrop-blur' : 'bg-transparent'
+      className={`sticky top-0 z-50 border-b transition-colors duration-200 ${
+        isScrolled || isMenuOpen
+          ? 'border-line bg-bg/90 backdrop-blur'
+          : 'border-transparent bg-transparent'
       }`}
     >
       <nav aria-label={t('primary')} className="container-max section-padding">
@@ -189,12 +200,13 @@ export default function Header() {
 
           <div className="hidden items-center space-x-1 lg:flex xl:space-x-2">
             {renderSocialLinks('h-10 w-10')}
-            <Search />
+            <SearchButton />
             <ThemeToggle />
             <LocaleToggle />
           </div>
 
-          <div className="lg:hidden">
+          <div className="flex items-center lg:hidden">
+            <SearchButton className="h-11 w-11" />
             <button
               ref={menuButtonRef}
               type="button"
@@ -210,12 +222,15 @@ export default function Header() {
         </div>
 
         {isMenuOpen && (
-          <div id="mobile-navigation" className="lg:hidden">
-            <div className="mb-3 mt-2 space-y-1 rounded-xl border border-line bg-surface px-3 py-3 shadow-xl shadow-black/10">
+          // Floats over the page: growing the sticky bar would push the content down.
+          <div
+            id="mobile-navigation"
+            className="section-padding absolute inset-x-0 top-full lg:hidden"
+          >
+            <div className="mt-2 max-h-[calc(100svh-5rem)] space-y-1 overflow-y-auto rounded-xl border border-line bg-surface px-3 py-3 shadow-xl shadow-black/10">
               {navigation.map((item) => renderLink(item, closeMobile, true))}
               <div className="flex items-center space-x-4 px-1 py-2">
                 {renderSocialLinks('h-11 w-11')}
-                <Search className="h-11 w-11" />
                 <ThemeToggle className="h-11 w-11" />
                 <LocaleToggle className="h-11 w-11" />
               </div>
@@ -223,8 +238,7 @@ export default function Header() {
           </div>
         )}
       </nav>
-      {/* top-16 pins the bar to the 64px top bar even when the open mobile
-          menu grows the header. No transition: it's rewritten every frame. */}
+      {/* No transition: the bar is rewritten every frame. */}
       <span
         ref={progressRef}
         aria-hidden="true"
