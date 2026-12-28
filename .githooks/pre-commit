@@ -1,0 +1,22 @@
+#!/bin/sh
+# 커밋 전 검사. 막기만 하고 파일은 고치지 않는다(고치려면 pnpm format).
+# 공용 훅(harness-hook pre-commit)이 비밀 값 검사 뒤에 이 파일을 부른다. 공용 훅이 없는 컴퓨터에서는
+# git config core.hooksPath .githooks 로 켠다. 같은 검사가 PR 에서도 돌아 여기를 건너뛰어도 main 에는 못 들어간다.
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+
+if [ ! -d node_modules ]; then
+  echo '[pre-commit] node_modules 가 없다. pnpm install 을 먼저 실행한다.' >&2
+  exit 1
+fi
+
+staged() { git diff --cached --name-only --diff-filter=ACMR -z -- "$@"; }
+
+# 스테이징한 파일만 본다. 전체는 PR 검사가 본다.
+staged | xargs -0 -r pnpm -s exec prettier --check --ignore-unknown --log-level warn
+staged 'app/*.ts' 'app/*.tsx' 'components/*.ts' 'components/*.tsx' 'lib/*.ts' 'lib/*.tsx' |
+  xargs -0 -r pnpm -s exec eslint --max-warnings 0
+
+pnpm -s typecheck
+pnpm -s check:i18n
+node --test --test-reporter=dot "tests/*.test.mjs"
