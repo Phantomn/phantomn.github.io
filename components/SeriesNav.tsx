@@ -45,12 +45,12 @@ export function SeriesNav({ title, parts }: { title: string; parts: SeriesPart[]
               <li key={p.slug}>
                 <span
                   aria-current="page"
-                  className="flex items-center gap-3 rounded-md bg-accent/10 px-2 py-2 text-sm text-fg"
+                  className="flex items-center gap-3 rounded-md bg-accent/5 px-2 py-2 text-sm text-fg"
                 >
                   <PartNumber part={p.part} active />
                   <span className="font-medium">
                     <span className="sr-only">{t('partLabel', { part: p.part })} </span>
-                    {p.label}
+                    <span data-notranslate={p.localized}>{p.label}</span>
                   </span>
                   <span className="eyebrow ml-auto text-accent">{t('youAreHere')}</span>
                 </span>
@@ -64,7 +64,7 @@ export function SeriesNav({ title, parts }: { title: string; parts: SeriesPart[]
                   <PartNumber part={p.part} active={false} />
                   <span className="transition-colors group-hover:text-fg">
                     <span className="sr-only">{t('partLabel', { part: p.part })} </span>
-                    {p.label}
+                    <span data-notranslate={p.localized}>{p.label}</span>
                   </span>
                 </Link>
               </li>
@@ -105,7 +105,10 @@ export function SeriesPager({ parts }: { parts: SeriesPart[] }) {
             <ArrowLeft size={12} />
             {t('previousPart', { part: prev.part })}
           </span>
-          <span className="mt-1.5 block text-sm font-medium text-fg transition-colors group-hover:text-accent">
+          <span
+            data-notranslate={prev.localized}
+            className="mt-1.5 block text-sm font-medium text-fg transition-colors group-hover:text-accent"
+          >
             {prev.label}
           </span>
         </Link>
@@ -120,7 +123,10 @@ export function SeriesPager({ parts }: { parts: SeriesPart[] }) {
             {t('nextPart', { part: next.part })}
             <ArrowRight size={12} />
           </span>
-          <span className="mt-1.5 block text-sm font-medium text-fg transition-colors group-hover:text-accent">
+          <span
+            data-notranslate={next.localized}
+            className="mt-1.5 block text-sm font-medium text-fg transition-colors group-hover:text-accent"
+          >
             {next.label}
           </span>
         </Link>

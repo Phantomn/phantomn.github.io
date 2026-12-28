@@ -42,10 +42,16 @@ export default async function Writing({ posts }: { posts: BlogPostMeta[] }) {
                 </span>
               </div>
               <div className="min-w-0">
-                <h3 className="text-lg font-semibold text-fg transition-colors group-hover:text-accent">
+                <h3
+                  data-notranslate={post.localized}
+                  className="text-lg font-semibold text-fg transition-colors group-hover:text-accent"
+                >
                   {post.title}
                 </h3>
-                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
+                <p
+                  data-notranslate={post.localized}
+                  className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted"
+                >
                   {post.excerpt}
                 </p>
               </div>

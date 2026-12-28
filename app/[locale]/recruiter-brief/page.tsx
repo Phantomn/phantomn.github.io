@@ -2,10 +2,8 @@ import type { Metadata } from 'next'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { ArrowRight, FileDown, Github, Linkedin, Mail, MapPin } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
-import Header from '@/components/Header'
-import Footer from '@/components/Footer'
 import portfolioData from '@/data/portfolio.json'
-import { disclosureSummary } from '@/lib/disclosures'
+import { disclosureSummary, recentDisclosures } from '@/lib/disclosures'
 import { pageAlternates, serializeJsonLd, SITE_URL } from '@/lib/seo'
 
 type Params = { params: Promise<{ locale: string }> }
@@ -17,7 +15,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: t('metaTitle'),
     description: t('metaDescription'),
-    alternates: pageAlternates('/recruiter-brief/'),
+    alternates: pageAlternates('/recruiter-brief/', locale),
     openGraph: {
       title: t('metaTitle'),
       description: t('ogDescription'),
@@ -32,7 +30,7 @@ export default async function RecruiterBriefPage({ params }: Params) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations('recruiterBrief')
-  const { personal, experience, education, themes, findings, exercises } = portfolioData
+  const { personal, experience, education, themes, exercises } = portfolioData
 
   const recruiterJsonLd = {
     '@context': 'https://schema.org',
@@ -58,7 +56,7 @@ export default async function RecruiterBriefPage({ params }: Params) {
   const resumeHref = resume[locale] ?? resume.ko
 
   const stats = [
-    { value: String(findings.length), label: t('statFindings') },
+    { value: String(recentDisclosures.length), label: t('statFindings') },
     { value: String(disclosureSummary.cves), label: t('statCves') },
     { value: String(themes.length), label: t('statAreas') },
     { value: String(exercises.length), label: t('statExercises') },
@@ -70,8 +68,7 @@ export default async function RecruiterBriefPage({ params }: Params) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(recruiterJsonLd) }}
       />
-      <Header />
-      <main id="main-content" className="min-h-screen bg-bg pt-16">
+      <main id="main-content" className="min-h-screen bg-bg">
         <section className="border-b border-line">
           <div className="container-max section-padding py-16 sm:py-20">
             <p className="eyebrow mb-4 text-accent">{t('eyebrow')}</p>
@@ -90,7 +87,10 @@ export default async function RecruiterBriefPage({ params }: Params) {
                 <FileDown size={16} aria-hidden="true" />
                 {t('downloadCv')}
               </a>
-              <a href={roleConversationHref} className="btn-ghost inline-flex items-center gap-2 px-6 py-3">
+              <a
+                href={roleConversationHref}
+                className="btn-ghost inline-flex items-center gap-2 px-6 py-3"
+              >
                 <Mail size={16} aria-hidden="true" />
                 {t('startConversation')}
               </a>
@@ -193,7 +193,10 @@ export default async function RecruiterBriefPage({ params }: Params) {
                   <Github size={15} aria-hidden="true" />
                   GitHub
                 </a>
-                <a href={`mailto:${personal.email}`} className="link-accent inline-flex items-center gap-2">
+                <a
+                  href={`mailto:${personal.email}`}
+                  className="link-accent inline-flex items-center gap-2"
+                >
                   <Mail size={15} aria-hidden="true" />
                   {personal.email}
                 </a>
@@ -222,7 +225,6 @@ export default async function RecruiterBriefPage({ params }: Params) {
           </div>
         </section>
       </main>
-      <Footer />
     </>
   )
 }

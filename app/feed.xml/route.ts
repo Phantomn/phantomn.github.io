@@ -1,5 +1,5 @@
 import { getAllPostsMeta } from '@/lib/blog'
-import { FEED_TITLE, FEED_DESCRIPTION, SITE_URL } from '@/lib/seo'
+import { FEED_TITLE, FEED_DESCRIPTION, SITE_URL, localeUrl } from '@/lib/seo'
 
 export const dynamic = 'force-static'
 
@@ -18,13 +18,15 @@ export async function GET() {
     ? new Date(`${posts[0].date}T00:00:00Z`).toUTCString()
     : new Date().toUTCString()
 
+  // guid keeps the original locale-less string: it is only an identifier now, and
+  // changing it would re-deliver every old post to subscribers as new.
   const items = posts
     .map((post) => {
-      const url = `${SITE_URL}/blog/${post.slug}/`
+      const url = localeUrl(`/blog/${post.slug}/`, 'en')
       return `    <item>
       <title>${escapeXml(post.title)}</title>
       <link>${url}</link>
-      <guid isPermaLink="true">${url}</guid>
+      <guid isPermaLink="false">${SITE_URL}/blog/${post.slug}/</guid>
       <pubDate>${new Date(`${post.date}T00:00:00Z`).toUTCString()}</pubDate>
       <description>${escapeXml(post.excerpt)}</description>
 ${post.tags.map((tag) => `      <category>${escapeXml(tag)}</category>`).join('\n')}
@@ -36,7 +38,7 @@ ${post.tags.map((tag) => `      <category>${escapeXml(tag)}</category>`).join('\
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${escapeXml(FEED_TITLE)}</title>
-    <link>${SITE_URL}/blog/</link>
+    <link>${localeUrl('/blog/', 'en')}</link>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
     <description>${escapeXml(FEED_DESCRIPTION)}</description>
     <language>en-us</language>

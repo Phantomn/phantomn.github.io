@@ -39,15 +39,25 @@ data/source/*.json  --(node scripts/generate-from-source.mjs)-->
 데이터를 고칠 때는 `data/source/*.json`(competitions, cves, labels, pgp, project-text, projects)만
 편집하고 `node scripts/generate-from-source.mjs` 를 다시 돌려 산출물을 갱신한다.
 
+### 공통 틀
+
+메뉴, 검색, 푸터는 `app/[locale]/layout.tsx` 한 곳에서만 그린다. 화면 파일에 다시 넣지 않는다.
+화면 머리(현재 위치, 제목, 소개)는 `components/PageHeader.tsx` 를 쓴다. 밖으로 나가는 주소(공유, canonical,
+RSS)는 `lib/seo.ts` 의 `localeUrl` 로 만든다 - 언어 경로가 빠진 주소는 404 다.
+
 ### 블로그 파이프라인
 
 `content/posts/*.md` -> `lib/blog.ts`(remark/rehype, `allowDangerousHtml: false`) -> 렌더링.
 프런트매터 `tags` 는 `lib/tags.ts` 가 읽어 `/tags`, `/tags/[tag]` 목록을 만든다.
 
+글 목록의 상태는 주소에만 둔다: `/blog/`, `/blog/page/[n]/`, `/blog/category/[분류]/`(와 그 아래 `page/[n]/`).
+모두 `components/BlogListing.tsx` 가 그린다. 분류는 `lib/collections.ts` 의 규칙이 태그에서 정한다.
+한국어 제목과 요약은 `content/posts-localized/ko/` 에 있으면 그것을 쓰고 기계번역하지 않는다.
+
 ### 검색 인덱스
 
 `pnpm build` 의 `postbuild` 라이프사이클이 `scripts/build-search-index.mjs` 를 실행해
-`out/search-index.json` 을 만든다. **`next build` 를 직접 돌리면 이 산출물이 안 생긴다 - 반드시
+`out/search-index.json` 을 만들고, `scripts/build-404.mjs` 가 오류 화면 `out/404.html` 을 만든다. **`next build` 를 직접 돌리면 이 산출물이 안 생긴다 - 반드시
 `pnpm build` 로 실행한다.**
 
 ## 검증 스크립트
@@ -63,7 +73,8 @@ data/source/*.json  --(node scripts/generate-from-source.mjs)-->
 | `check:records` | check-records.mjs | 이력서 yaml의 순위/CVE 건수를 `data/source/*` 와 대조. CVE id는 `^CVE-\d{4}-\d{4,}$`, FVE는 별도 |
 | `check:i18n` | check-i18n.mjs | en/ko 메시지 키 정합성(en이 저작 소스) |
 
-`pnpm check` 는 typecheck + lint + format:check + check:claims + check:pgp 를 묶어서 돈다.
+`pnpm test` 는 `tests/` 의 단위 시험(분류, 쪽 나누기, 발견 원장, 검색)을 Node 내장 시험 도구로 돌린다.
+`pnpm check` 는 typecheck + lint + format:check + check:claims + check:pgp + test 를 묶어서 돈다.
 
 ## i18n
 

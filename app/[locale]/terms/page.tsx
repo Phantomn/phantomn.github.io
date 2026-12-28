@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { Link } from '@/i18n/navigation'
-import LocaleToggle from '@/components/LocaleToggle'
-import { ArrowLeft, Scale } from 'lucide-react'
+import PageHeader from '@/components/PageHeader'
+import { Scale } from 'lucide-react'
 import portfolioData from '@/data/portfolio.json'
 import { pageAlternates } from '@/lib/seo'
 
@@ -17,17 +16,13 @@ export async function generateMetadata({
   return {
     title: t('metaTitle'),
     description: t('metaDescription'),
-    alternates: pageAlternates('/terms/'),
+    alternates: pageAlternates('/terms/', locale),
   }
 }
 
 const LAST_UPDATED = 'September 23, 2026'
 
-export default async function DisclaimerPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}) {
+export default async function DisclaimerPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations('terms')
@@ -35,29 +30,20 @@ export default async function DisclaimerPage({
 
   return (
     <main id="main-content" className="min-h-screen bg-bg">
-      <div className="border-b border-line">
-        <div className="container-max section-padding py-8">
-          <div className="mb-6 flex items-center justify-between">
-            <Link
-              href="/"
-              className="link-accent inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              <ArrowLeft size={20} className="mr-2" />
-              {t('backToHome')}
-            </Link>
-            <LocaleToggle />
-          </div>
-
-          <div className="mb-4 flex items-center">
-            <Scale size={32} className="mr-3 text-faint" />
-            <h1 className="section-title">{t('title')}</h1>
-          </div>
-
-          <p className="text-lg text-muted">
+      <PageHeader
+        crumbs={[{ label: t('title') }]}
+        title={
+          <span className="flex items-center">
+            <Scale size={32} className="mr-3 text-faint" aria-hidden="true" />
+            {t('title')}
+          </span>
+        }
+        intro={
+          <>
             {t('lastUpdated')}: {LAST_UPDATED}
-          </p>
-        </div>
-      </div>
+          </>
+        }
+      />
 
       <div className="container-max section-padding py-12">
         <div className="mx-auto max-w-4xl">

@@ -1,83 +1,113 @@
-"use client";
+'use client'
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Loader2 } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { SOURCE_LOCALE } from "@/i18n/routing";
-import { translateMany } from "@/lib/translation-api";
-import { getCached, setCached } from "@/lib/translation-cache";
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Loader2 } from 'lucide-react'
+import { useTranslations } from 'next-intl'
+import { SOURCE_LOCALE } from '@/i18n/routing'
+import { translateMany } from '@/lib/translation-api'
+import { getCached, setCached } from '@/lib/translation-cache'
 
 interface Props {
-  children: ReactNode;
-  enabled: boolean;
-  targetLocale: string;
-  contentKey: string;
+  children: ReactNode
+  enabled: boolean
+  targetLocale: string
+  contentKey: string
 }
 
 const SKIP_TAGS = new Set([
-  "PRE",
-  "CODE",
-  "SCRIPT",
-  "STYLE",
-  "FIGCAPTION",
-  "NOSCRIPT",
-  "KBD",
-  "SAMP",
-  "VAR",
-]);
+  'PRE',
+  'CODE',
+  'SCRIPT',
+  'STYLE',
+  'FIGCAPTION',
+  'NOSCRIPT',
+  'KBD',
+  'SAMP',
+  'VAR',
+])
 
 const LOCALE_DISPLAY: Record<string, string> = {
-  "pt-br": "PT-BR",
-  es: "ES",
-  en: "EN",
-};
+  'pt-br': 'PT-BR',
+  es: 'ES',
+  en: 'EN',
+}
 
 function collectTextNodes(root: Element): Text[] {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(node) {
-      const parent = node.parentElement;
-      if (!parent) return NodeFilter.FILTER_REJECT;
-      if (SKIP_TAGS.has(parent.tagName)) return NodeFilter.FILTER_REJECT;
-      if (parent.closest("[data-notranslate]")) return NodeFilter.FILTER_REJECT;
-      if (parent.closest("pre, code, kbd, samp")) return NodeFilter.FILTER_REJECT;
-      const text = node.nodeValue?.trim() ?? "";
-      if (text.length < 2) return NodeFilter.FILTER_REJECT;
-      return NodeFilter.FILTER_ACCEPT;
+      const parent = node.parentElement
+      if (!parent) return NodeFilter.FILTER_REJECT
+      if (SKIP_TAGS.has(parent.tagName)) return NodeFilter.FILTER_REJECT
+      if (parent.closest('[data-notranslate]')) return NodeFilter.FILTER_REJECT
+      if (parent.closest('pre, code, kbd, samp')) return NodeFilter.FILTER_REJECT
+      const text = node.nodeValue?.trim() ?? ''
+      if (text.length < 2) return NodeFilter.FILTER_REJECT
+      return NodeFilter.FILTER_ACCEPT
     },
-  });
-  const nodes: Text[] = [];
-  let n: Node | null;
-  while ((n = walker.nextNode())) nodes.push(n as Text);
-  return nodes;
+  })
+  const nodes: Text[] = []
+  let n: Node | null
+  while ((n = walker.nextNode())) nodes.push(n as Text)
+  return nodes
 }
 
-export function DynamicTranslator({
-  children,
-  enabled,
-  targetLocale,
-  contentKey,
-}: Props) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [status, setStatus] = useState<"idle" | "running" | "done" | "error">(
-    "idle",
-  );
+const replaceText = (node: Text, from: string, to: string) => {
+  node.nodeValue = (node.nodeValue ?? '').replace(from, () => to)
+}
+
+/** Page address the reader last scrolled on by hand; tells a jump target from a reading position. */
+let handScrolledAt: string | null = null
+
+/**
+ * Translated text is rarely as tall as the original, so swapping it moves
+ * everything below. Put the reader back: on the #section they just asked for,
+ * or on whatever they had under the header.
+ */
+function keepReadingPosition(write: () => void) {
+  const target =
+    window.location.hash && handScrolledAt !== window.location.href
+      ? document.getElementById(decodeURIComponent(window.location.hash.slice(1)))
+      : null
+  const anchor =
+    target ??
+    document
+      .elementsFromPoint(window.innerWidth / 2, 96)
+      .find((element) => element.closest('main') && element.tagName !== 'MAIN')
+  const before = anchor?.getBoundingClientRect().top ?? 0
+  write()
+  if (target) target.scrollIntoView({ behavior: 'instant' })
+  else if (anchor && window.scrollY > 0) {
+    const shift = anchor.getBoundingClientRect().top - before
+    if (shift !== 0) window.scrollBy({ top: shift, behavior: 'instant' })
+  }
+}
+
+export function DynamicTranslator({ children, enabled, targetLocale, contentKey }: Props) {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [status, setStatus] = useState<'idle' | 'running' | 'done' | 'error'>('idle')
   const [progress, setProgress] = useState<{ done: number; total: number }>({
     done: 0,
     total: 0,
-  });
-  const t = useTranslations("translator");
-  const localeLabel = LOCALE_DISPLAY[targetLocale] ?? targetLocale.toUpperCase();
+  })
+  const t = useTranslations('translator')
+  const localeLabel = LOCALE_DISPLAY[targetLocale] ?? targetLocale.toUpperCase()
 
   useEffect(() => {
     if (!enabled) {
-      setStatus("idle");
-      return;
+      setStatus('idle')
+      return
     }
-    const root = containerRef.current;
-    if (!root) return;
+    const root = containerRef.current
+    if (!root) return
 
-    const controller = new AbortController();
-    let cancelled = false;
+    const onHandScroll = () => {
+      handScrolledAt = window.location.href
+    }
+    const handEvents = ['wheel', 'touchmove', 'keydown'] as const
+    handEvents.forEach((name) => window.addEventListener(name, onHandScroll, { passive: true }))
+
+    const controller = new AbortController()
+    let cancelled = false
     // Content that appears after the initial pass (e.g. a child gated
     // behind <Suspense> resolving post-mount, such as the blog list's
     // search/pagination UI) would otherwise never get scanned - a single
@@ -86,36 +116,35 @@ export function DynamicTranslator({
     // lifetime of this component. `processed` prevents re-translating
     // nodes we already mutated in place (their nodeValue is now the
     // target language, not the source).
-    const processed = new WeakSet<Text>();
-    let queued = false;
+    const processed = new WeakSet<Text>()
+    let queued = false
 
     async function translateNodes(nodes: Text[]) {
-      const fresh = nodes.filter((n) => !processed.has(n));
-      if (fresh.length === 0) return;
-      fresh.forEach((n) => processed.add(n));
+      const fresh = nodes.filter((n) => !processed.has(n))
+      if (fresh.length === 0) return
+      fresh.forEach((n) => processed.add(n))
 
-      const originals = fresh.map((n) => (n.nodeValue ?? "").trim());
+      const originals = fresh.map((n) => (n.nodeValue ?? '').trim())
 
       // Phase 1: apply cached translations immediately, collect misses.
-      const missNodes: Text[] = [];
-      const missOriginals: string[] = [];
-      await Promise.all(
-        fresh.map(async (node, i) => {
-          const trimmed = originals[i];
-          if (!trimmed) return;
-          const cached = await getCached(targetLocale, contentKey, trimmed);
-          if (cached) {
-            if (cancelled) return;
-            const raw = node.nodeValue ?? "";
-            node.nodeValue = raw.replace(trimmed, cached);
-          } else {
-            missNodes.push(node);
-            missOriginals.push(trimmed);
+      const missNodes: Text[] = []
+      const missOriginals: string[] = []
+      const cached = await Promise.all(
+        originals.map((text) => (text ? getCached(targetLocale, contentKey, text) : null)),
+      )
+      if (cancelled) return
+      keepReadingPosition(() => {
+        fresh.forEach((node, i) => {
+          const hit = cached[i]
+          if (hit) replaceText(node, originals[i], hit)
+          else if (originals[i]) {
+            missNodes.push(node)
+            missOriginals.push(originals[i])
           }
-        }),
-      );
+        })
+      })
 
-      if (cancelled || missOriginals.length === 0) return;
+      if (missOriginals.length === 0) return
 
       // Phase 2: translate the misses in batched, parallel requests.
       const translated = await translateMany(
@@ -126,73 +155,76 @@ export function DynamicTranslator({
         {
           signal: controller.signal,
           onProgress: (done, total) => {
-            if (!cancelled) setProgress({ done, total });
+            if (!cancelled) setProgress({ done, total })
           },
         },
-      );
+      )
 
-      if (cancelled) return;
+      if (cancelled) return
 
+      const changed = missOriginals.flatMap((original, i) => {
+        const result = translated[i]
+        return result && result !== original ? [{ node: missNodes[i], original, result }] : []
+      })
+      keepReadingPosition(() => {
+        for (const { node, original, result } of changed) replaceText(node, original, result)
+      })
       await Promise.all(
-        missNodes.map(async (node, i) => {
-          const original = missOriginals[i];
-          const result = translated[i];
-          if (!result || result === original) return;
-          const raw = node.nodeValue ?? "";
-          node.nodeValue = raw.replace(original, result);
-          await setCached(targetLocale, contentKey, original, result);
-        }),
-      );
+        changed.map(({ original, result }) =>
+          setCached(targetLocale, contentKey, original, result),
+        ),
+      )
     }
 
-    setStatus("running");
-    setProgress({ done: 0, total: 0 });
+    setStatus('running')
+    setProgress({ done: 0, total: 0 })
 
-    (async () => {
+    ;(async () => {
       try {
-        await translateNodes(collectTextNodes(root));
-        if (!cancelled) setStatus("done");
+        await translateNodes(collectTextNodes(root))
+        if (!cancelled) setStatus('done')
       } catch {
-        if (!cancelled) setStatus("error");
+        if (!cancelled) setStatus('error')
       }
-    })();
+    })()
 
     const observer = new MutationObserver(() => {
-      if (cancelled || queued) return;
-      queued = true;
+      if (cancelled || queued) return
+      queued = true
       // Debounce: batch bursts of DOM mutations (e.g. React committing
       // several nodes at once) into one scan instead of one per mutation.
       setTimeout(() => {
-        queued = false;
-        if (cancelled) return;
+        queued = false
+        if (cancelled) return
         translateNodes(collectTextNodes(root)).catch(() => {
-          if (!cancelled) setStatus("error");
-        });
-      }, 150);
-    });
-    observer.observe(root, { childList: true, subtree: true, characterData: true });
+          if (!cancelled) setStatus('error')
+        })
+      }, 150)
+    })
+    observer.observe(root, { childList: true, subtree: true, characterData: true })
 
     return () => {
-      cancelled = true;
-      controller.abort();
-      observer.disconnect();
-    };
-  }, [enabled, targetLocale, contentKey]);
+      cancelled = true
+      controller.abort()
+      observer.disconnect()
+      handEvents.forEach((name) => window.removeEventListener(name, onHandScroll))
+    }
+  }, [enabled, targetLocale, contentKey])
 
   return (
     <>
-      {enabled && status === "running" && (
+      {enabled && status === 'running' && (
         <div
-          className="mb-4 flex items-center gap-2 rounded-md border border-primary/30 bg-primary/5 px-3 py-2 text-xs text-foreground/80"
+          className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-md border border-line bg-surface px-3 py-2 text-xs text-muted shadow-lg shadow-black/20"
           data-notranslate
           role="status"
           aria-live="polite"
         >
-          <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-primary" />
+          <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-accent" />
           <span>
-            {t("detected", { locale: localeLabel })}{" "}
-            <span className="text-muted-foreground">
-              {t("translating")}
+            {t('detected', { locale: localeLabel })}{' '}
+            <span>
+              {t('translating')}
               {progress.total > 0 && (
                 <span className="ml-1 tabular-nums">
                   ({progress.done}/{progress.total})
@@ -202,17 +234,18 @@ export function DynamicTranslator({
           </span>
         </div>
       )}
-      {enabled && status === "error" && (
+      {enabled && status === 'error' && (
         <div
-          className="mb-4 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-muted-foreground"
+          className="fixed bottom-4 right-4 z-40 rounded-md border border-line bg-surface px-3 py-2 text-xs text-muted shadow-lg shadow-black/20"
+          role="status"
           data-notranslate
         >
-          {t("translationFailed")}
+          {t('translationFailed')}
         </div>
       )}
-      <div ref={containerRef} style={{ display: "contents" }}>
+      <div ref={containerRef} style={{ display: 'contents' }}>
         {children}
       </div>
     </>
-  );
+  )
 }

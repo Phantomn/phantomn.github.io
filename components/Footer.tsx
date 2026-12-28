@@ -24,7 +24,7 @@ export default function Footer() {
       <div className="container-max section-padding">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           <div className="md:col-span-2">
-            <h3 className="mb-4 text-2xl font-semibold tracking-tight text-fg">{personal.name}</h3>
+            <h2 className="mb-4 text-2xl font-semibold tracking-tight text-fg">{personal.name}</h2>
             <p className="mb-6 max-w-md text-muted">{t('footer.tagline')}</p>
             <div className="flex space-x-5">
               <a
@@ -65,7 +65,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="eyebrow mb-4">{t('footer.quickLinks')}</h4>
+            <h3 className="eyebrow mb-4">{t('footer.quickLinks')}</h3>
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.key}>
@@ -78,7 +78,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="eyebrow mb-4">{t('footer.resources')}</h4>
+            <h3 className="eyebrow mb-4">{t('footer.resources')}</h3>
             <ul className="space-y-2">
               <li>
                 <a

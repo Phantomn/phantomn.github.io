@@ -1,37 +1,26 @@
 import type { Metadata } from 'next'
-import { setRequestLocale } from 'next-intl/server'
-import { getAllPostsMeta } from '@/lib/blog'
+import BlogListing, { listingMetadata } from '@/components/BlogListing'
 import {
-  pageAlternates,
-  serializeJsonLd,
   AUTHOR,
-  FEED_TITLE,
   FEED_DESCRIPTION,
+  FEED_TITLE,
+  localeUrl,
+  serializeJsonLd,
   SITE_URL,
 } from '@/lib/seo'
-import BlogIndexClient from './BlogIndexClient'
 
-const BLOG_DESCRIPTION = FEED_DESCRIPTION
+type Params = { params: Promise<{ locale: string }> }
 
-export const metadata: Metadata = {
-  title: 'Blog',
-  description: `${BLOG_DESCRIPTION.slice(0, -1)} by ${AUTHOR}.`,
-  alternates: pageAlternates('/blog/'),
-  openGraph: {
-    type: 'website',
-    url: `${SITE_URL}/blog/`,
-    siteName: AUTHOR,
-    title: FEED_TITLE,
-    description: BLOG_DESCRIPTION,
-  },
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  return listingMetadata((await params).locale)
 }
 
 const blogJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Blog',
   name: FEED_TITLE,
-  url: `${SITE_URL}/blog/`,
-  description: BLOG_DESCRIPTION,
+  url: localeUrl('/blog/', 'en'),
+  description: FEED_DESCRIPTION,
   author: {
     '@type': 'Person',
     name: AUTHOR,
@@ -39,18 +28,15 @@ const blogJsonLd = {
   },
 }
 
-export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function BlogPage({ params }: Params) {
   const { locale } = await params
-  setRequestLocale(locale)
-  const posts = getAllPostsMeta()
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogJsonLd) }}
       />
-      {/* 런타임 번역은 로케일 레이아웃이 페이지 전체에 적용한다(여기서 따로 감싸지 않는다). */}
-      <BlogIndexClient posts={posts} />
+      <BlogListing locale={locale} />
     </>
   )
 }

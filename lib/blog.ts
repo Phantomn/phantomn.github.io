@@ -43,6 +43,8 @@ export interface SeriesPart {
   part: number
   label: string
   isCurrent: boolean
+  /** The label is hand-written in the page locale, so the runtime translator must skip it. */
+  localized?: true
 }
 
 export interface BlogPostMeta {
@@ -55,6 +57,8 @@ export interface BlogPostMeta {
   /** Pins the post to the top of the blog index with a "Start here" badge. */
   pinned?: boolean
   series?: SeriesInfo
+  /** Title and excerpt are hand-written in the page locale; the runtime translator must skip them. */
+  localized?: true
 }
 
 export interface PostHeading {
@@ -65,7 +69,6 @@ export interface PostHeading {
 export interface BlogPost extends BlogPostMeta {
   contentHtml: string
   headings: PostHeading[]
-  localized?: true
 }
 
 interface PostFrontmatter {
@@ -128,17 +131,31 @@ function readPostFile(
 
 export function getAllSlugs(): string[] {
   if (!fs.existsSync(POSTS_DIR)) return []
-  return fs
-    .readdirSync(POSTS_DIR)
-    // _index.md 는 섹션 인덱스(제목만 있고 본문·excerpt 없음)라 포스트가 아니다.
-    .filter((f) => f.endsWith('.md') && f !== '_index.md')
-    .map((f) => f.replace(/\.md$/, ''))
+  return (
+    fs
+      .readdirSync(POSTS_DIR)
+      // _index.md 는 섹션 인덱스(제목만 있고 본문·excerpt 없음)라 포스트가 아니다.
+      .filter((f) => f.endsWith('.md') && f !== '_index.md')
+      .map((f) => f.replace(/\.md$/, ''))
+  )
 }
 
-export function getAllPostsMeta(): BlogPostMeta[] {
+/** Hand-written translation of a post for the locale, or null when only the original exists. */
+const readLocalizedPost = (slug: string, locale: string) =>
+  locale === 'ko' ? readPostFile(slug, KOREAN_POSTS_DIR) : null
+
+// Newest first. Same-day series parts run latest part first; the slug settles
+// the rest so page boundaries are identical in every locale and build.
+const byNewest = (a: BlogPostMeta, b: BlogPostMeta) =>
+  b.date.localeCompare(a.date) ||
+  (b.series?.part ?? 0) - (a.series?.part ?? 0) ||
+  a.slug.localeCompare(b.slug)
+
+export const getAllPostsMeta = cache((locale: string = 'en'): BlogPostMeta[] => {
   return getAllSlugs()
     .map((slug): BlogPostMeta | null => {
-      const parsed = readPostFile(slug)
+      const localized = readLocalizedPost(slug, locale)
+      const parsed = localized ?? readPostFile(slug)
       if (!parsed) return null
       const { frontmatter, body } = parsed
       return {
@@ -150,18 +167,23 @@ export function getAllPostsMeta(): BlogPostMeta[] {
         readTime: computeReadTime(body),
         pinned: frontmatter.pinned === true || undefined,
         series: parseSeries(frontmatter, slug),
+        ...(localized ? { localized: true as const } : {}),
       }
     })
     .filter((p): p is BlogPostMeta => p !== null)
-    .sort((a, b) => (a.date < b.date ? 1 : -1))
-}
+    .sort(byNewest)
+})
 
 /**
  * All posts in a series, ordered by part. Returns [] when the series has
  * fewer than two posts (a lone post is not a series).
  */
-export function getSeriesParts(seriesId: string, currentSlug?: string): SeriesPart[] {
-  const parts = getAllPostsMeta()
+export function getSeriesParts(
+  seriesId: string,
+  currentSlug?: string,
+  locale?: string,
+): SeriesPart[] {
+  const parts = getAllPostsMeta(locale)
     .filter((p) => p.series?.id === seriesId)
     .sort((a, b) => a.series!.part - b.series!.part)
     .map((p) => ({
@@ -169,6 +191,7 @@ export function getSeriesParts(seriesId: string, currentSlug?: string): SeriesPa
       part: p.series!.part,
       label: p.series!.label ?? p.title,
       isCurrent: p.slug === currentSlug,
+      ...(p.localized ? { localized: true as const } : {}),
     }))
   return parts.length > 1 ? parts : []
 }
@@ -199,50 +222,52 @@ function extractHeadings(contentHtml: string): PostHeading[] {
 
 // cache() dedupes the markdown pipeline within a render pass - without it,
 // generateMetadata and the page component each recompile every post at build.
-export const getPostBySlug = cache(async (slug: string, locale: string = 'en'): Promise<BlogPost | null> => {
-  const original = readPostFile(slug)
-  if (!original) return null
-  const localized = locale === 'ko' ? readPostFile(slug, KOREAN_POSTS_DIR) : null
-  const parsed = localized ?? original
-  const { frontmatter, body } = parsed
+export const getPostBySlug = cache(
+  async (slug: string, locale: string = 'en'): Promise<BlogPost | null> => {
+    const original = readPostFile(slug)
+    if (!original) return null
+    const localized = readLocalizedPost(slug, locale)
+    const parsed = localized ?? original
+    const { frontmatter, body } = parsed
 
-  const processed = await unified()
-    .use(remarkParse)
-    .use(remarkGfm)
-    .use(remarkRehype, { allowDangerousHtml: false })
-    .use(rehypeSlug)
-    .use(rehypeAutolinkHeadings, { behavior: 'append' })
-    .use(rehypePrettyCode, {
-      theme: 'github-dark-dimmed',
-      keepBackground: true,
-    })
-    .use(rehypeStringify)
-    .process(body)
+    const processed = await unified()
+      .use(remarkParse)
+      .use(remarkGfm)
+      .use(remarkRehype, { allowDangerousHtml: false })
+      .use(rehypeSlug)
+      .use(rehypeAutolinkHeadings, { behavior: 'append' })
+      .use(rehypePrettyCode, {
+        theme: 'github-dark-dimmed',
+        keepBackground: true,
+      })
+      .use(rehypeStringify)
+      .process(body)
 
-  let contentHtml = String(processed)
-  const figureSet = articleFigures.get(slug)
-  if (figureSet) {
-    // Replace exact markers with checked-in, locale-specific figures after Markdown is sanitized.
-    // Arbitrary HTML in posts stays disabled.
-    const figures = locale === 'ko' ? figureSet.ko : figureSet.en
-    for (const [marker, figure] of Object.entries(figures)) {
-      if (contentHtml.split(marker).length !== 2) {
-        throw new Error(`Expected exactly one research figure marker: ${marker}`)
+    let contentHtml = String(processed)
+    const figureSet = articleFigures.get(slug)
+    if (figureSet) {
+      // Replace exact markers with checked-in, locale-specific figures after Markdown is sanitized.
+      // Arbitrary HTML in posts stays disabled.
+      const figures = locale === 'ko' ? figureSet.ko : figureSet.en
+      for (const [marker, figure] of Object.entries(figures)) {
+        if (contentHtml.split(marker).length !== 2) {
+          throw new Error(`Expected exactly one research figure marker: ${marker}`)
+        }
+        contentHtml = contentHtml.replace(marker, () => figure)
       }
-      contentHtml = contentHtml.replace(marker, () => figure)
     }
-  }
 
-  return {
-    slug,
-    title: frontmatter.title,
-    date: normalizeDate(frontmatter.date),
-    excerpt: frontmatter.excerpt,
-    tags: frontmatter.tags ?? [],
-    readTime: computeReadTime(body),
-    series: parseSeries(frontmatter, slug),
-    contentHtml,
-    headings: extractHeadings(contentHtml),
-    ...(localized ? { localized: true as const } : {}),
-  }
-})
+    return {
+      slug,
+      title: frontmatter.title,
+      date: normalizeDate(frontmatter.date),
+      excerpt: frontmatter.excerpt,
+      tags: frontmatter.tags ?? [],
+      readTime: computeReadTime(body),
+      series: parseSeries(frontmatter, slug),
+      contentHtml,
+      headings: extractHeadings(contentHtml),
+      ...(localized ? { localized: true as const } : {}),
+    }
+  },
+)

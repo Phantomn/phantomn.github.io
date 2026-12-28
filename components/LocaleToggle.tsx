@@ -19,7 +19,15 @@ export default function LocaleToggle({ className = 'h-10 w-10' }: { className?: 
     <button
       type="button"
       data-notranslate
-      onClick={() => router.replace(pathname, { locale: next })}
+      onClick={() => {
+        // app/(root)/page.tsx 가 다음 방문 때 이 값을 읽어 고른 언어로 보낸다.
+        try {
+          localStorage.setItem('preferred-locale', next)
+        } catch {
+          // 저장소를 못 쓰면 이번 이동에만 적용된다
+        }
+        router.replace(pathname, { locale: next })
+      }}
       aria-label={next === 'ko' ? t('switchToKorean') : t('switchToEnglish')}
       className={`focus-ring inline-flex items-center justify-center rounded-md font-mono text-xs font-semibold text-muted transition-colors hover:text-fg ${className}`}
     >

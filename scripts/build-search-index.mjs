@@ -7,6 +7,7 @@ import path from 'path'
 import { load } from 'js-yaml'
 
 const DIR = path.join(process.cwd(), 'content', 'posts')
+const KO_DIR = path.join(process.cwd(), 'content', 'posts-localized', 'ko')
 const OUT = path.join(process.cwd(), 'out', 'search-index.json')
 const FM = /^---\r?\n([\s\S]*?)\r?\n---/
 
@@ -18,12 +19,24 @@ function deriveType(slug, tags) {
   return 'blog'
 }
 
+const frontmatter = (file) => {
+  const m = FM.exec(fs.readFileSync(file, 'utf-8'))
+  return m ? (load(m[1]) ?? {}) : {}
+}
+
+// 직접 쓴 한국어판이 있으면 그 제목과 요약도 넣어 한국어로도 찾게 한다.
+function koreanMeta(f) {
+  const file = path.join(KO_DIR, f)
+  if (!fs.existsSync(file)) return {}
+  const { title, excerpt } = frontmatter(file)
+  return { ko: { title: title ?? '', description: excerpt ?? '' } }
+}
+
 const entries = fs
   .readdirSync(DIR)
   .filter((f) => /\.mdx?$/.test(f) && !/^_index\./.test(f))
   .map((f) => {
-    const m = FM.exec(fs.readFileSync(path.join(DIR, f), 'utf-8'))
-    const data = m ? (load(m[1]) ?? {}) : {}
+    const data = frontmatter(path.join(DIR, f))
     const slug = f.replace(/\.mdx?$/, '')
     const tags = Array.isArray(data.tags) ? data.tags.map(String) : []
     return {
@@ -32,6 +45,7 @@ const entries = fs
       description: data.excerpt ?? '',
       tags,
       type: deriveType(slug, tags),
+      ...koreanMeta(f),
     }
   })
 
