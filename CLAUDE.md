@@ -20,15 +20,15 @@
 
 콘텐츠는 `data/source/*.json`(정형 데이터)과 `content/posts/*.md`(블로그 + CVE/FVE + CTF/wargame 라이트업)
 두 갈래로 저작한다. **`data/source/`, `content/posts/`, `scripts/`, `docs/` 는 손으로 고치는 소스,
-그 밖에 생성기가 쓰는 파일(`data/portfolio.json`, `lib/disclosures.ts`, `public/.well-known/*`,
+그 밖에 생성기가 쓰는 파일(`data/portfolio*.json`, `lib/disclosures.ts`, `public/.well-known/*`,
 `public/llms.txt`, `public/pgp-key.asc`)은 산출물이니 절대 직접 고치지 않는다** - 다음 생성 실행에
 덮어써진다.
 
-### 생성기: 1개 -> 산출물 5종
+### 생성기: 1개 -> 산출물 6종
 
 ```
 data/source/*.json  --(node scripts/generate-from-source.mjs)-->
-    data/portfolio.json
+    data/portfolio.json, data/portfolio.ko.json
     lib/disclosures.ts
     public/.well-known/claims.json
     public/.well-known/security.txt (+ public/security.txt)
@@ -36,7 +36,7 @@ data/source/*.json  --(node scripts/generate-from-source.mjs)-->
     public/pgp-key.asc
 ```
 
-데이터를 고칠 때는 `data/source/*.json`(competitions, cves, labels, pgp, project-text, projects)만
+데이터를 고칠 때는 `data/source/*.json`(competitions, cves, labels, pgp, project-text, projects, 한국어는 labels.ko 와 project-text.ko)만
 편집하고 `node scripts/generate-from-source.mjs` 를 다시 돌려 산출물을 갱신한다.
 
 ### 공통 틀
@@ -71,16 +71,24 @@ RSS)는 `lib/seo.ts` 의 `localeUrl` 로 만든다 - 언어 경로가 빠진 주
 | `check:residue` | check-residue.mjs | 이전 콘텐츠 잔재 |
 | `check:links` | check-links.mjs | href/img src가 `out/` 실제 파일을 가리키는지(누락 시 exit 1) |
 | `check:records` | check-records.mjs | 이력서 yaml의 순위/CVE 건수를 `data/source/*` 와 대조. CVE id는 `^CVE-\d{4}-\d{4,}$`, FVE는 별도 |
-| `check:i18n` | check-i18n.mjs | en/ko 메시지 키 정합성(en이 저작 소스) |
+| `check:i18n` | check-i18n.mjs | en/ko 문구와 사실 기록의 키, 자리표시자, 숫자가 같은지, 옮기지 않은 문구가 있는지. 뜻은 못 본다 |
 
 `pnpm test` 는 `tests/` 의 단위 시험(분류, 쪽 나누기, 발견 원장, 검색)을 Node 내장 시험 도구로 돌린다.
-`pnpm check` 는 typecheck + lint + format:check + check:claims + check:pgp + test 를 묶어서 돈다.
+`pnpm check` 는 typecheck + lint + format:check + check:i18n + check:records + check:claims + check:pgp + test 를 묶어서 돈다.
+커밋 전에는 `.githooks/pre-commit` 이 스테이징한 파일의 서식과 린트, 타입, 문구, 단위 시험을 본다. PR 에서는 CI 의 `verify` 가
+`pnpm check`, `pnpm build`, `check:links` 를 돌고, 통과해야 main 에 합칠 수 있다.
 
 ## i18n
 
-next-intl 사용, **en 이 유일한 저작 소스**다. ko 등 다른 로케일은 `DynamicTranslator`(런타임 번역,
-`i18n/routing.ts` 의 `SOURCE_LOCALE = 'en'`)가 처리한다. 사실 데이터를 `ko.json` 같은 메시지
-파일에 손으로 번역해 넣지 않는다 - 번역은 런타임 책임이다.
+next-intl 사용. en 이 원본이고 ko 는 직접 쓴다. 영어를 고치면 한국어도 같은 커밋에서 고친다.
+
+- 화면 문구: `messages/en.json`, `messages/ko.json`
+- 사실 기록(경력, 사례, 훈련, 취약점): `data/source/labels.ko.json`, `project-text.ko.json`, `cves.json` 의 `ko`.
+  메시지 파일에 넣지 않는다. 화면은 `lib/portfolio.ts` 의 `getPortfolio(locale)` 로 읽는다.
+- 글: `content/posts-localized/ko/` 에 한국어판이 없는 글만 `DynamicTranslator`(런타임 기계번역)가 옮긴다.
+
+번역기는 `data-translate` 를 단 곳만 건드린다. 이름과 사실에는 달지 않는다 - 기계번역은 CoreSecurity 를 "핵심보안",
+Locked Shields 를 "잠긴 방패" 로 바꾼다.
 
 ## 이력서(CV)
 
@@ -91,8 +99,8 @@ next-intl 사용, **en 이 유일한 저작 소스**다. ko 등 다른 로케일
 ## Git / 배포 워크플로
 
 - `main` push = 배포(`.github/workflows/deploy.yml`): `pnpm install` -> `generate-from-source.mjs`
-  -> `check:claims`/`check:pgp` -> cosign으로 `claims.json` 서명/검증(Phantomn identity) -> `pnpm build`
-  -> `check:links` -> GitHub Pages 업로드. PR에서는 배포 단계 없이 CI만 돈다.
+  -> `pnpm check` -> cosign으로 `claims.json` 서명/검증(Phantomn identity) -> `pnpm build`
+  -> `check:links` -> GitHub Pages 업로드. PR에서는 배포 없이 CI(`.github/workflows/ci.yml`)만 돈다.
 - 커스텀 도메인은 `public/CNAME` = `blog.ph4nt0m.xyz`.
 - 패키지 매니저는 **pnpm**(버전은 `package.json` 의 `packageManager` 필드가 고정). `package-lock.json` 없음.
 - 커밋 전에 `git diff --cached --name-status` 로 스테이징 목록을 확인한다(무관한 삭제가 딸려
@@ -102,7 +110,7 @@ next-intl 사용, **en 이 유일한 저작 소스**다. ko 등 다른 로케일
 
 - **`pnpm dev` 를 켜 둔 채 `pnpm build` 를 돌리지 않는다** - `.next` vendor-chunk가 깨져 500 에러가
   난다. build 전에는 dev 서버를 먼저 끈다.
-- 생성기 산출물(`data/portfolio.json`, `lib/disclosures.ts`, `public/.well-known/*`, `public/llms.txt`,
+- 생성기 산출물(`data/portfolio*.json`, `lib/disclosures.ts`, `public/.well-known/*`, `public/llms.txt`,
   `public/pgp-key.asc`)을 직접 편집하지 않는다 - `data/source/*.json` 을 고치고 생성기를 다시 돌린다.
 - 지원처에 맞춘 이력서(yaml, PDF)는 이 저장소에 두지 않는다. 공개 저장소라 지원 사실이 드러난다. 저장소 밖 비공개 폴더에서 관리한다.
 - CVE 번호를 받으면 `data/source/cves.json` 의 `CVE-UNASSIGNED-*` id 를 실제 번호로 바꾼다(생성기가 id 문자열로 대기/확정을
