@@ -101,6 +101,7 @@ private/
 
 # Claude Code local state
 .claude/
+.impeccable/
 
 # Coverage profile artefacts
 *.profraw
