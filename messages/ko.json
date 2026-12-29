@@ -24,7 +24,7 @@
     "closeMenu": "메뉴 닫기"
   },
   "findings": {
-    "title": "취<cut>약</cut>점",
+    "title": "취약점",
     "heading": "번호가 붙은 것만 {cves}건",
     "together": "대부분은 함께 찾았어요. Linux 커널 {kernel}건은 다섯 명이 모인 BoB 팀과, 공유기 {router}건은 CoreSecurity 연구팀과 한 일이에요.",
     "joint": "MariaDB 건은 동료 Daesik Bae가 찾았고 저는 분석과 재현을 거들었어요. llama.cpp {solo}건은 혼자 했고요.",
@@ -55,7 +55,7 @@
     }
   },
   "research": {
-    "title": "한 일 <cut>{count}건</cut> 모두",
+    "title": "한 일 {count}건 모두",
     "plain": "한 일 {count}건 모두",
     "intro": "2020년부터 맡은 일을 분야별로 모았어요. 그림이 있는 일은 따로 읽을 수 있어요.",
     "metaDescription": "홍승표가 한 일 {count}건을 분야별로 모았어요. 산업제어, IoT, 취약점 연구, 사이버 훈련, 의료기기, 금융, 컨설팅.",
@@ -64,7 +64,7 @@
     "exercisesIntro": "어떤 때는 막는 쪽, 어떤 때는 문제를 내는 쪽이었어요."
   },
   "writing": {
-    "title": "적어 <cut>둔</cut> 글",
+    "title": "적어 둔 글",
     "intro": "뜯어본 것과, 뜯으면서 적어 둔 것들이에요.",
     "allPosts": "글 {count}편 모두 보기"
   },
@@ -83,7 +83,7 @@
     "questionsBody": "틀린 곳이 있거나 이 사이트에 대해 궁금한 게 있으면 메일을 보내 주세요:"
   },
   "notFound": {
-    "title": "<cut>아무것도</cut> 없어요",
+    "title": "아무것도 없어요",
     "body": "이 주소를 열어 봤는데 비어 있네요. 사이트를 옮기기 전의 링크일 수 있어요. 내용은 다 남아 있어요.",
     "destinations": {
       "works": {
@@ -147,7 +147,7 @@
   "findingsPage": {
     "metaTitle": "취약점 전체 목록",
     "metaDescription": "홍승표가 찾은 CVE {cves}건과 비공개 플랫폼 제보. 누가 찾았는지와 공개 기록 링크를 함께 적었어요.",
-    "title": "{count}건, <cut>하나씩</cut>",
+    "title": "{count}건, 하나씩",
     "intro": "번호를 누르면 공개 기록이나 제가 쓴 분석 글로 가요. 팀으로 찾은 건 팀이라고 적어 뒀어요.",
     "provenance": "이 목록은 공식 CVE 기록과 대조했어요. Linux 커널 건은 Best of the Best(BoB) 팀 프로젝트에서 나왔고, 개념 증명 코드는 팀 저장소에 있어요. 공유기 건은 CoreSecurity OT 연구팀의 성과예요.",
     "cveCorpus": "공식 CVE 기록 저장소"
@@ -164,7 +164,7 @@
     "metaTitle": "채용 담당자용",
     "metaDescription": "채용팀을 위한 홍승표 한 장 요약. 맡길 수 있는 일, 근거, 경력, 연락처.",
     "ogDescription": "맡길 수 있는 일, 근거, 경력, 연락처를 한 장에 모았어요.",
-    "title": "사람을 <cut>찾고</cut> 계신다면",
+    "title": "사람을 찾고 계신다면",
     "lead": "지금은 Doverunner에서 취약점 연구원으로 일하면서 취약점 점검과 모의해킹(VAPT) 프레임워크를 만들고 있어요. 바쁘실 테니 필요한 건 이 한 장에 다 모았어요.",
     "downloadCv": "이력서 (PDF)",
     "startConversation": "메일 보내기",
@@ -210,7 +210,7 @@
   },
   "blog": {
     "eyebrow": "글",
-    "heading": "적어 <cut>둔</cut> 글",
+    "heading": "적어 둔 글",
     "intro": "뜯어본 것, 틀렸던 것, 그걸 어떻게 알아냈는지를 적어요.",
     "searchLabel": "글 검색",
     "searchPlaceholder": "글에서 찾기",
@@ -265,14 +265,14 @@
     }
   },
   "hero": {
-    "title": "<cut>뜯어보고</cut> 찾아요",
+    "title": "뜯어보고 찾아요",
     "lead": "홍승표예요. Linux 커널, 산업용 장비, IoT, LLM 추론 엔진에서 취약점을 찾아요. 제 손으로 재현하지 못한 건 제보하지 않아요.",
     "hint": "스크롤하면 공유기가 뜯겨요. 끌면 돌아가고요.",
     "uart": "UART 단자",
     "flash": "펌웨어가 든 플래시"
   },
   "about": {
-    "title": "소<cut>개</cut>",
+    "title": "소개",
     "bio1": "취약점 연구원 홍승표예요. IoT 기기, 공장 제어기, 금융 서비스, AI 소프트웨어에서 들어갈 틈을 찾아 왔어요.",
     "bio2": "요즘은 LLM으로 취약점을 찾는 파이프라인을 직접 만들어 돌려요. 어디를 볼지는 제가 정해요. 그 녀석이 물어 온 건 손으로 다시 재현해 보고, 진짜 영향이 있는 것만 제보해요.",
     "experience": "지나온 곳",
@@ -280,7 +280,7 @@
     "downloadCv": "경력기술서 (PDF)",
     "recruiters": "채용 담당자를 위한 한 장짜리",
     "research": "한 일 {count}건 모두 보기",
-    "ask": "같이 <cut>뜯어볼</cut> 게 있나요?",
+    "ask": "같이 뜯어볼 게 있나요?",
     "askNote": "격식 없이 편하게 보내 주세요. 다만 첫 메일에 비밀은 적지 말아 주세요."
   },
   "translator": {
@@ -289,7 +289,7 @@
   },
   "tags": {
     "eyebrow": "태그",
-    "title": "태그로 <cut>찾기</cut>",
+    "title": "태그로 찾기",
     "metaTitle": "태그",
     "metaDescription": "태그로 글을 찾아보세요.",
     "tagMetaTitle": "\"{tag}\" 태그가 붙은 글"
@@ -305,7 +305,7 @@
     "archive": "그 밖에"
   },
   "works": {
-    "title": "한 <cut>일</cut>",
+    "title": "한 일",
     "index": "한 일로 바로 가기",
     "open": "처음부터 끝까지 읽기",
     "hint": "슬라이더나 그림을 끌어 보세요.",
@@ -328,8 +328,8 @@
     },
     "achilles-l2": {
       "control": "던지는 패킷",
-      "low": "이 정도면 평범한 하루예요.",
-      "high": "마구 쏟아지는데 가운데 신호는 꿈쩍도 안 해요."
+      "low": "그림 속 패킷 {value}개. 이 정도면 평범한 하루예요.",
+      "high": "그림 속 패킷 {value}개. 그래도 가운데 신호는 그대로예요."
     },
     "ls-62443-tool": {
       "control": "도구가 물어본 만큼",
@@ -349,7 +349,7 @@
     "apex-2026": {
       "control": "배가 하는 거짓말",
       "low": "배는 자기가 말한 곳에 있어요.",
-      "high": "AIS는 배가 저쪽에 있다고 우겨요.",
+      "high": "거짓말 {value}%. AIS는 배가 저쪽에 있다고 우겨요.",
       "real": "진짜 배",
       "fake": "AIS가 말하는 배"
     },

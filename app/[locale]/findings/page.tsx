@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { ExternalLink } from 'lucide-react'
-import { cut } from '@/components/Cut'
 import DisclosureLedger from '@/components/DisclosureLedger'
 import PageHeader from '@/components/PageHeader'
 import { allCveDisclosures, cveRecordUrl, disclosureSummary } from '@/lib/disclosures'
@@ -53,7 +52,7 @@ export default async function FindingsPage({ params }: Params) {
 
       <PageHeader
         crumbs={[{ label: nav('findings') }]}
-        title={t.rich('title', { cut, count: allCveDisclosures.length })}
+        title={t('title', { count: allCveDisclosures.length })}
         intro={t('intro')}
       />
 

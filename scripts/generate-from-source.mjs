@@ -214,7 +214,6 @@ const buildPortfolio = ({ records: rec, portfolio: t }, text) => ({
       short: x.short,
       title: x.title,
       // 제목에서 가늘게 그리는 말.
-      cut: x.cut,
       lead: x.lead,
       why: x.background,
       did: x.actions,

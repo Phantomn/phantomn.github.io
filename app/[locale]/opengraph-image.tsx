@@ -14,10 +14,8 @@ export function generateStaticParams() {
 
 export default async function Image({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  const [thin, title] = locale === 'ko' ? ['뜯어보고', '찾아요'] : ['I take', 'it apart']
   return ogImage({
-    title,
-    thin,
+    title: locale === 'ko' ? '뜯어보고 찾아요' : 'I take it apart',
     note: `${getPortfolio(locale).personal.name}, blog.ph4nt0m.xyz`,
     scene: 'device',
   })

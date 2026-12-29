@@ -43,7 +43,7 @@ export default function Header() {
         href={href}
         onClick={() => setOpen(false)}
         aria-current={routes.some((route) => pathname.startsWith(route)) ? 'page' : undefined}
-        className="focus-ring inline-flex min-h-11 items-center decoration-1 underline-offset-8 hover:underline aria-[current]:font-extrabold max-md:text-4xl max-md:font-extrabold max-md:leading-snug max-md:tracking-[-0.03em]"
+        className="focus-ring inline-flex min-h-11 items-center decoration-1 underline-offset-8 hover:underline aria-[current]:font-bold max-md:text-4xl max-md:font-bold max-md:leading-snug max-md:tracking-[-0.03em]"
       >
         {t(key)}
       </Link>

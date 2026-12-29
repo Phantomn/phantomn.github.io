@@ -104,7 +104,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           ]}
         />
         <h1
-          className="mt-10 max-w-[19em] text-[clamp(2.1rem,5.2vw,5rem)] font-extrabold leading-[1.14] tracking-[-0.038em] lg:mt-14"
+          className="mt-10 max-w-[19em] text-[clamp(2.1rem,5.2vw,5rem)] font-bold leading-[1.14] tracking-[-0.038em] lg:mt-14"
           data-translate={post.translated ? undefined : true}
         >
           <PostTitle title={post.title} variant="full" />

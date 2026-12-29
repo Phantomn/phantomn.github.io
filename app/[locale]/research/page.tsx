@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
-import { cut } from '@/components/Cut'
 import PageHeader from '@/components/PageHeader'
 import { Link } from '@/i18n/navigation'
 import { getPortfolio } from '@/lib/portfolio'
@@ -33,7 +32,7 @@ export default async function ResearchPage({ params }: Params) {
     <main id="main-content" className="min-h-screen">
       <PageHeader
         crumbs={[{ label: t('plain', { count }) }]}
-        title={t.rich('title', { cut, count })}
+        title={t('title', { count })}
         intro={t('intro')}
       >
         <nav aria-label={t('jump')} className="mt-8">

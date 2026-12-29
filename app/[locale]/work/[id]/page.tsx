@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { ArrowRight } from 'lucide-react'
-import { CutTitle } from '@/components/Cut'
 import SceneControl from '@/components/scene/SceneControl'
 import SceneFigure from '@/components/scene/SceneFigure'
 import TransitionLink from '@/components/scene/TransitionLink'
@@ -65,9 +64,7 @@ export default async function WorkPage({ params }: Params) {
       <div className="section-padding container-max">
         <Picture id={work.id as SceneId} />
         <div className="grid gap-x-24 gap-y-8 pt-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-          <h1 className="headline lg:text-[clamp(3rem,5.4vw,5.6rem)]">
-            <CutTitle text={work.title} part={work.cut} />
-          </h1>
+          <h1 className="headline lg:text-[clamp(3rem,5.4vw,5.6rem)]">{work.title}</h1>
           <SceneControl id={work.id as SceneId} />
         </div>
         <p className="mt-10 max-w-[30em] text-[clamp(1.2rem,1.7vw,1.6rem)] leading-[1.6]">
@@ -114,7 +111,7 @@ export default async function WorkPage({ params }: Params) {
           <p className="text-muted">{t('next')}</p>
           <TransitionLink href={`/work/${next.id}`} className="focus-ring group mt-2 block">
             <span className="headline flex flex-wrap items-baseline gap-x-5">
-              <CutTitle text={next.title} part={next.cut} />
+              {next.title}
               <ArrowRight
                 aria-hidden="true"
                 className="h-[0.7em] w-[0.7em] self-center transition-transform duration-300 group-hover:translate-x-3"

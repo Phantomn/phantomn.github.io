@@ -6,7 +6,6 @@ import { getAllPostsMeta } from '@/lib/blog'
 import { COLLECTIONS, collectionFor, collectionSlug, type Collection } from '@/lib/collections'
 import { pageCount, pageSlice } from '@/lib/paginate'
 import { AUTHOR, FEED_TITLE, localeUrl, pageAlternates } from '@/lib/seo'
-import { cut } from '@/components/Cut'
 import PageHeader from '@/components/PageHeader'
 import PostList, { Pagination } from '@/components/PostList'
 import { SearchField } from '@/components/Search'
@@ -84,7 +83,7 @@ export default async function BlogListing({
             ? [{ label: t('eyebrow'), href: '/blog' }, { label: name }]
             : [{ label: t('eyebrow') }]
         }
-        title={name ?? t.rich('heading', { cut })}
+        title={name ?? t('heading')}
         intro={collection ? undefined : t('intro')}
       >
         <div className="mt-10">

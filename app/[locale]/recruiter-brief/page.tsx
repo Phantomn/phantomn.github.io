@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { ArrowRight, FileDown, Mail } from 'lucide-react'
-import { cut } from '@/components/Cut'
 import PageHeader from '@/components/PageHeader'
 import { Link } from '@/i18n/navigation'
 import { getPortfolio } from '@/lib/portfolio'
@@ -81,11 +80,7 @@ export default async function RecruiterBriefPage({ params }: Params) {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(recruiterJsonLd) }}
       />
       <main id="main-content" className="min-h-screen">
-        <PageHeader
-          crumbs={[{ label: t('metaTitle') }]}
-          title={t.rich('title', { cut })}
-          intro={t('lead')}
-        >
+        <PageHeader crumbs={[{ label: t('metaTitle') }]} title={t('title')} intro={t('lead')}>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={resumeHref} target="_blank" rel="noopener noreferrer" className="btn-primary">
               <FileDown size={17} aria-hidden="true" />

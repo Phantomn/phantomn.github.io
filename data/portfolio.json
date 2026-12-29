@@ -479,7 +479,6 @@
       "area": "IoT Vulnerability Research & Tooling",
       "short": "CCTV",
       "title": "Getting 40 CCTV models to say what happened",
-      "cut": "say",
       "lead": "A camera that has been broken into cannot tell you about it. So I built the tool that asks.",
       "why": "When a CCTV camera or another IoT device was breached, there was no set procedure and no tool for collecting evidence. We needed a quick way to get the settings and logs out of the firmware.",
       "did": [
@@ -509,7 +508,6 @@
       "area": "OT/ICS Security (IEC 62443)",
       "short": "PLC",
       "title": "The PLC that keeps going while packets pour in",
-      "cut": "keeps",
       "lead": "I threw every kind of bad packet at a factory controller. The rule was that control must not stop.",
       "why": "LS ELECTRIC wanted the Achilles Communication Certificate Level 2, an international test of how well a device holds up on a hostile network. To pass, a PLC has to keep controlling through DoS, storms and malformed traffic.",
       "did": [
@@ -538,7 +536,6 @@
       "area": "OT/ICS Security (IEC 62443)",
       "short": "62443",
       "title": "Handing the 62443 checklist to a tool",
-      "cut": "tool",
       "lead": "People were asking the device the same questions by hand, again and again. Now a tool asks the ones it can.",
       "why": "Preparing a PLC line for IEC 62443-4-2 meant checking the component requirements mostly by hand. The ones that can be checked over the network were worth handing over.",
       "did": [
@@ -569,7 +566,6 @@
       "area": "Vulnerability Research (CVE/FVE)",
       "short": "llama.cpp",
       "title": "Wrap JSON 7,000 deep and the LLM server gives up",
-      "cut": "gives",
       "lead": "No login needed. I sent a schema wrapped inside itself, and the server fell over trying to unwrap it.",
       "why": "LLM inference engines are going into products fast, but few people had looked at what they expose when they run as a server. I went through the parts of llama.cpp that take input from outside: grammar conversion, the model parser and the rerank API.",
       "did": [
@@ -600,7 +596,6 @@
       "area": "Cyber Range & CTF Development",
       "short": "Locked Shields",
       "title": "Reading the traces while the attack is still going",
-      "cut": "still",
       "lead": "The attack does not wait for you to finish. My job was to work out what had just happened.",
       "why": "Locked Shields is the world's largest international cyber defence exercise. Teams defend live systems, and the forensics side has to analyse and report while the attack goes on. I joined with the Korea-Canada team, and in 2026 with the Korea-Hungary team on special systems.",
       "did": [
@@ -629,7 +624,6 @@
       "area": "Cyber Range & CTF Development",
       "short": "APEX",
       "title": "The day a ship started lying about where it was",
-      "cut": "lying",
       "lead": "Command traffic, a navigation screen, a firmware image. I hid the clues across all three and wrote the forensics challenge on my own.",
       "why": "I was on the APEX 2026 DFIR green team and wrote the challenge for FOR400, the hardest forensics tier. It is an incident at sea that ties together satellite communication (VSAT), AIS and firmware reversing.",
       "did": [
@@ -657,7 +651,6 @@
       "area": "Cyber Range & CTF Development",
       "short": "HACKSIUM",
       "title": "16 challenges named after Busan, and a 6-hour final",
-      "cut": "final",
       "lead": "I wrote every qualifier challenge, then built a shipping company for people to defend.",
       "why": "HACKSIUM is an attack and defence competition in Busan. In the final, blue teams protect a maritime logistics group that is being attacked in real time.",
       "did": [

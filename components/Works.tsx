@@ -1,6 +1,5 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { ArrowRight } from 'lucide-react'
-import { cut, CutTitle } from '@/components/Cut'
 import SceneControl from '@/components/scene/SceneControl'
 import TransitionLink from '@/components/scene/TransitionLink'
 import { getPortfolio } from '@/lib/portfolio'
@@ -24,9 +23,9 @@ export default function Works() {
             className="flex min-h-[92svh] scroll-mt-[46svh] flex-col justify-start pb-[16svh] pt-12 lg:min-h-[125svh] lg:w-[37%] lg:scroll-mt-0 lg:justify-center lg:py-[14svh]"
           >
             <div className="pointer-events-auto">
-              {i === 0 && <h2 className="display mb-10 lg:mb-14">{t.rich('title', { cut })}</h2>}
+              {i === 0 && <h2 className="display mb-10 lg:mb-14">{t('title')}</h2>}
               <h3 id={`${work.id}-title`} className="headline">
-                <CutTitle text={work.title} part={work.cut} />
+                {work.title}
               </h3>
               <p className="mt-6 max-w-[34em] text-lg leading-relaxed text-fg">{work.lead}</p>
               <p className="mt-4 text-sm text-muted">

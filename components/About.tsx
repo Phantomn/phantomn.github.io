@@ -1,5 +1,4 @@
 import { useLocale, useTranslations } from 'next-intl'
-import { cut } from '@/components/Cut'
 import { Link } from '@/i18n/navigation'
 import { getPortfolio } from '@/lib/portfolio'
 
@@ -19,7 +18,7 @@ export default function About() {
       {/* Old addresses of this page: both now live in full on /research. */}
       <span id="research" />
       <span id="exercises" />
-      <h2 className="display">{t.rich('title', { cut })}</h2>
+      <h2 className="display">{t('title')}</h2>
       <div className="mt-12 grid gap-16 lg:mt-20 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-24">
         <div>
           <div className="max-w-[27em] space-y-6 text-[clamp(1.2rem,1.8vw,1.7rem)] leading-[1.6] tracking-[-0.01em]">

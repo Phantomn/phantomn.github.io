@@ -38,7 +38,7 @@ export default async function DisclosureLedger() {
               key={key}
               className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-x-6 border-t border-line py-4 sm:grid-cols-[4.5rem_18rem_minmax(0,1fr)]"
             >
-              <dd className="order-first text-4xl font-extrabold tabular-nums tracking-[-0.03em]">
+              <dd className="order-first text-4xl font-bold tabular-nums tracking-[-0.03em]">
                 {value}
               </dd>
               <dt className="text-lg font-bold">{t(`categories.${key}.label`)}</dt>

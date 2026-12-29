@@ -24,7 +24,7 @@
     "closeMenu": "Close the menu"
   },
   "findings": {
-    "title": "Vulner<cut>abil</cut>ities",
+    "title": "Vulnerabilities",
     "heading": "{cves} with a CVE number",
     "together": "Most of them were found together: {kernel} in the Linux kernel with a five-person BoB team, {router} in routers with the CoreSecurity research team.",
     "joint": "The MariaDB one was found by my colleague Daesik Bae, and I helped analyse and reproduce it. The {solo} in llama.cpp I did alone.",
@@ -55,7 +55,7 @@
     }
   },
   "research": {
-    "title": "All <cut>{count}</cut> projects",
+    "title": "All {count} projects",
     "plain": "All {count} projects",
     "intro": "Everything I have been paid or trusted to do since 2020, by field. The ones with a picture have their own page.",
     "metaDescription": "All {count} projects by Seungpyo Hong, by field: industrial control systems, IoT, vulnerability research, cyber exercises, medical devices, financial services and consulting.",
@@ -64,7 +64,7 @@
     "exercisesIntro": "Sometimes on the defending side, sometimes writing the problems."
   },
   "writing": {
-    "title": "<cut>Wri</cut>ting",
+    "title": "Writing",
     "intro": "What I took apart, and the notes from doing it.",
     "allPosts": "All {count} posts"
   },
@@ -83,7 +83,7 @@
     "questionsBody": "If anything here seems wrong or you have questions about this site, email me at:"
   },
   "notFound": {
-    "title": "Nothing <cut>here</cut>",
+    "title": "Nothing here",
     "body": "I opened this address and it was empty. It may be an old link from before the site moved. The things themselves are still around.",
     "destinations": {
       "works": {
@@ -147,7 +147,7 @@
   "findingsPage": {
     "metaTitle": "Every vulnerability",
     "metaDescription": "All {cves} CVEs and the undisclosed platform reports by Seungpyo Hong, with who found what and links to the public records.",
-    "title": "All {count}, <cut>one by one</cut>",
+    "title": "All {count}, one by one",
     "intro": "Pick a number and you get the public record or my own write-up. Where I worked in a team, it says so.",
     "provenance": "I checked this list against the official CVE records. The Linux kernel ones came out of a Best of the Best (BoB) team project, and the proof-of-concept code is in the team repository. The router ones belong to the CoreSecurity OT research team.",
     "cveCorpus": "The official CVE records"
@@ -164,7 +164,7 @@
     "metaTitle": "For recruiters",
     "metaDescription": "One page on Seungpyo Hong for hiring teams: what to hand over, where the evidence is, experience and contact.",
     "ogDescription": "What to hand over, where the evidence is, experience and contact, on one page.",
-    "title": "If you are <cut>hiring</cut>",
+    "title": "If you are hiring",
     "lead": "I work as a vulnerability researcher at Doverunner, where I also build a framework for vulnerability assessment and penetration testing (VAPT). You are probably short of time, so everything is on this one page.",
     "downloadCv": "Resume (PDF)",
     "startConversation": "Send a mail",
@@ -210,7 +210,7 @@
   },
   "blog": {
     "eyebrow": "Writing",
-    "heading": "<cut>Writ</cut>ing",
+    "heading": "Writing",
     "intro": "What I took apart, what I got wrong, and how I found out.",
     "searchLabel": "Search posts",
     "searchPlaceholder": "Search the posts",
@@ -265,14 +265,14 @@
     }
   },
   "hero": {
-    "title": "I <cut>take</cut> it apart",
+    "title": "I take it apart",
     "lead": "I'm Seungpyo Hong. I look for vulnerabilities in Linux kernels, industrial devices, IoT and LLM inference engines. If I can't reproduce it with my own hands, I don't report it.",
     "hint": "Scroll and the router comes apart. Drag it to turn it around.",
     "uart": "UART pins",
     "flash": "Flash with the firmware"
   },
   "about": {
-    "title": "Ab<cut>o</cut>ut",
+    "title": "About",
     "bio1": "I'm Seungpyo Hong, a vulnerability researcher. I have looked for ways in through IoT devices, factory controllers, financial services and AI software.",
     "bio2": "These days I build and run my own LLM pipeline that searches for vulnerabilities. I choose where it looks. What it brings back I reproduce by hand, and only the ones with real impact go out as reports.",
     "experience": "Where I have been",
@@ -280,7 +280,7 @@
     "downloadCv": "Career statement (PDF)",
     "recruiters": "A one-page version for recruiters",
     "research": "All {count} projects",
-    "ask": "Got something worth <cut>opening up</cut>?",
+    "ask": "Got something worth opening up?",
     "askNote": "Write to me the way you would to a colleague. Please leave the secrets out of the first mail."
   },
   "translator": {
@@ -289,7 +289,7 @@
   },
   "tags": {
     "eyebrow": "Tags",
-    "title": "By <cut>tag</cut>",
+    "title": "By tag",
     "metaTitle": "Tags",
     "metaDescription": "Find posts by tag.",
     "tagMetaTitle": "Posts tagged \"{tag}\""
@@ -305,7 +305,7 @@
     "archive": "Archive"
   },
   "works": {
-    "title": "Things I <cut>did</cut>",
+    "title": "Things I did",
     "index": "Jump to a project",
     "open": "Read the whole story",
     "hint": "Drag the slider, or the picture itself.",
@@ -328,8 +328,8 @@
     },
     "achilles-l2": {
       "control": "Packets thrown at it",
-      "low": "An ordinary day on the network.",
-      "high": "It is pouring, and the signal in the middle has not moved."
+      "low": "{value} packets in the picture. An ordinary day.",
+      "high": "{value} packets in the picture. The signal in the middle has not changed."
     },
     "ls-62443-tool": {
       "control": "How far the tool has got",
@@ -349,7 +349,7 @@
     "apex-2026": {
       "control": "How much the ship lies",
       "low": "The ship is where it says it is.",
-      "high": "AIS insists the ship is over there.",
+      "high": "{value}% lie. AIS insists the ship is over there.",
       "real": "The real ship",
       "fake": "Where AIS says it is"
     },

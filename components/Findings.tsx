@@ -1,6 +1,5 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { ArrowRight } from 'lucide-react'
-import { cut } from '@/components/Cut'
 import FindingBars from '@/components/FindingBars'
 import { Link } from '@/i18n/navigation'
 import { disclosureGroups, disclosureSummary, recentDisclosures } from '@/lib/disclosures'
@@ -27,7 +26,7 @@ export default function Findings() {
 
   return (
     <section id="findings" className="section-padding container-max pt-[18svh]">
-      <h2 className="display">{t.rich('title', { cut })}</h2>
+      <h2 className="display">{t('title')}</h2>
       <div className="mt-12 grid gap-14 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)] lg:gap-24">
         <div>
           <p className="section-title">{t('heading', { cves: disclosureSummary.cves })}</p>

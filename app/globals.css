@@ -82,25 +82,13 @@
     @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fg;
   }
 
-  /* The page's voice: very heavy, with one thin word cut out of it. */
+  /* The page's voice: large and heavy, one weight per title. */
   .display {
-    @apply text-[clamp(3.25rem,11.5vw,11.5rem)] font-extrabold leading-[1.04] tracking-[-0.04em] text-fg;
+    @apply text-[clamp(3.25rem,11.5vw,11.5rem)] font-bold leading-[1.04] tracking-[-0.04em] text-fg;
   }
   .headline {
-    @apply text-[clamp(1.9rem,3.7vw,3.9rem)] font-extrabold leading-[1.18] tracking-[-0.035em] text-fg;
+    @apply text-[clamp(1.9rem,3.7vw,3.9rem)] font-bold leading-[1.18] tracking-[-0.035em] text-fg;
   }
-  /* Hangul carries far more ink than Latin at one weight; thin has to be thinner. */
-  .cut {
-    font-weight: 200;
-    transition: font-weight 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  :lang(ko) .cut {
-    font-weight: 100;
-  }
-  :is(a, button):is(:hover, :focus-visible) .cut {
-    font-weight: 800;
-  }
-
   .section-title {
     @apply text-[clamp(1.6rem,2.6vw,2.4rem)] font-bold leading-tight tracking-[-0.025em] text-fg;
   }
@@ -123,27 +111,42 @@
 
   /* A ruler with a block to push along it. */
   .scene-range {
-    @apply h-11 w-full cursor-grab appearance-none bg-transparent focus-visible:outline-none active:cursor-grabbing;
+    /* Horizontal swipes push the block, vertical ones still scroll the page. */
+    @apply h-11 w-full cursor-grab touch-pan-y appearance-none bg-transparent focus-visible:outline-none active:cursor-grabbing;
+    --block: 1.1rem;
+  }
+  @media (pointer: coarse) {
+    .scene-range {
+      --block: 1.75rem;
+    }
   }
   .scene-range::-webkit-slider-runnable-track {
-    height: 2px;
-    background: rgb(var(--fg));
+    height: 4px;
+    background: linear-gradient(
+      to right,
+      rgb(var(--fg)) var(--filled),
+      rgb(var(--line-strong)) var(--filled)
+    );
   }
   .scene-range::-moz-range-track {
-    height: 2px;
+    height: 4px;
+    background: rgb(var(--line-strong));
+  }
+  .scene-range::-moz-range-progress {
+    height: 4px;
     background: rgb(var(--fg));
   }
   .scene-range::-webkit-slider-thumb {
     appearance: none;
-    width: 1.1rem;
+    width: var(--block);
     height: 1.9rem;
-    margin-top: calc(-0.95rem + 1px);
+    margin-top: calc(-0.95rem + 2px);
     border: 0;
     border-radius: 0;
     background: rgb(var(--fg));
   }
   .scene-range::-moz-range-thumb {
-    width: 1.1rem;
+    width: var(--block);
     height: 1.9rem;
     border: 0;
     border-radius: 0;

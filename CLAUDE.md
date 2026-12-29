@@ -48,7 +48,7 @@ RSS)는 `lib/seo.ts` 의 `localeUrl` 로 만든다 - 언어 경로가 빠진 주
 
 ### 선 그림 무대
 
-디자인은 검정과 흰색뿐이고 강조색이 없다. 아주 굵은 제목에서 한 낱말만 가늘게 뺀다(`components/Cut.tsx`, 문구에서는 `<cut>`).
+디자인은 검정과 흰색뿐이고 강조색이 없다. 제목 하나는 굵기 하나로 쓴다. 제목 안에서 굵기를 섞지 않는다.
 제목 위 작은 라벨, 둥근 상자, 번호 매기기는 쓰지 않는다. 색은 `app/globals.css` 의 변수만 쓴다.
 
 - 그림은 `lib/scene/art.ts` 에 있다. "시간, 크기, 조작값(0~1)을 받아 선을 긋는 함수" 하나가 그림 하나다. 열쇠는 `projects.json` 의 id.
@@ -56,7 +56,7 @@ RSS)는 `lib/seo.ts` 의 `localeUrl` 로 만든다 - 언어 경로가 빠진 주
 - 홈은 `components/scene/Stage.tsx`, 상세 화면은 `SceneFigure.tsx`, 슬라이더와 끌기가 함께 쓰는 값은 `lib/scene/controls.ts`.
 - 그림에 쓰는 숫자(7,000번, 40종, 17팀 중 6위, 6시간)는 기록에 있는 것만 쓴다.
 - 공유 그림은 `lib/og.tsx` 가 같은 그림으로 만든다. 글꼴은 `assets/og/`(KS X 1001 한글만 들어 있다).
-- 대표 일을 더하려면 `featured` 순서, `art.ts` 의 그림과 `REST`, `messages` 의 `scenes`, `project-text` 의 `short`, `cut`, `lead` 가 필요하다. 빠지면 `pnpm test` 나 타입 검사가 막는다.
+- 대표 일을 더하려면 `featured` 순서, `art.ts` 의 그림과 `REST`, `messages` 의 `scenes`, `project-text` 의 `short`, `lead` 가 필요하다. 빠지면 `pnpm test` 나 타입 검사가 막는다.
 
 ### 블로그 파이프라인
 

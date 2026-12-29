@@ -206,7 +206,7 @@ export default function Stage({
             className="scene-shared pointer-events-auto block h-full w-full cursor-grab touch-pan-y bg-bg text-fg active:cursor-grabbing"
           />
           <div
-            className={`absolute inset-x-0 bottom-0 flex items-center gap-2 border-line px-3 transition-[opacity,visibility] duration-500 lg:left-[42%] lg:right-0 lg:px-6 ${
+            className={`absolute inset-x-0 bottom-0 flex items-center gap-2 px-3 transition-[opacity,visibility] duration-500 max-lg:bg-bg lg:left-[42%] lg:right-0 lg:px-6 ${
               current ? 'pointer-events-auto opacity-100' : 'invisible opacity-0'
             }`}
           >

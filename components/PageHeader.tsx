@@ -51,7 +51,7 @@ export default function PageHeader({
   return (
     <header className="section-padding container-max pb-6 pt-6">
       <Breadcrumbs crumbs={crumbs} />
-      <h1 className="mt-10 break-words text-[clamp(2.6rem,8.2vw,8rem)] font-extrabold leading-[1.06] tracking-[-0.04em] lg:mt-14">
+      <h1 className="mt-10 break-words text-[clamp(2.6rem,8.2vw,8rem)] font-bold leading-[1.06] tracking-[-0.04em] lg:mt-14">
         {title}
       </h1>
       {intro && (

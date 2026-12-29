@@ -2,7 +2,6 @@
   "achilles-l2": {
     "short": "PLC",
     "title": "패킷이 쏟아져도 하던 일을 하는 PLC",
-    "cut": "하던",
     "lead": "공장 제어기에 이상한 패킷이란 패킷은 다 던져 봤어요. 조건은 하나, 그래도 제어는 멈추면 안 돼요.",
     "client": "LS ELECTRIC",
     "role": "인증 점검과 시험 총괄",
@@ -20,7 +19,6 @@
   "locked-shields": {
     "short": "Locked Shields",
     "title": "공격이 쏟아지는 동안 흔적 읽기",
-    "cut": "흔적",
     "lead": "공격은 분석이 끝날 때까지 기다려 주지 않아요. 방금 무슨 일이 있었는지 알아내는 게 제 몫이었어요.",
     "client": "NATO CCDCOE",
     "role": "DFIR 블루팀원",
@@ -35,7 +33,6 @@
   "llama-cpp-cve": {
     "short": "llama.cpp",
     "title": "JSON을 7,000겹 싸서 보내면 쓰러지는 LLM 서버",
-    "cut": "쓰러",
     "lead": "로그인도 필요 없었어요. 스키마를 겹겹이 싸서 보냈더니, 서버가 끝까지 풀어 보려다 쓰러졌어요.",
     "client": "ggml-org/llama.cpp (오픈소스)",
     "role": "분석과 제보",
@@ -66,7 +63,6 @@
   "iot-cctv-forensics": {
     "short": "CCTV",
     "title": "CCTV 40종에게 무슨 일이 있었는지 묻기",
-    "cut": "묻",
     "lead": "침해당한 카메라는 스스로 말해 주지 않아요. 그래서 대신 물어보는 도구를 만들었어요.",
     "client": "CoreSecurity (R&D)",
     "role": "도구 설계와 개발",
@@ -167,7 +163,6 @@
   "ls-62443-tool": {
     "short": "62443",
     "title": "손으로 하던 62443 점검, 도구에게 넘기기",
-    "cut": "도구",
     "lead": "사람이 장비에게 같은 질문을 하고 또 하고 있었어요. 도구가 물을 수 있는 건 도구가 묻게 했어요.",
     "client": "LS ELECTRIC",
     "role": "도구 설계와 개발 주담당",
@@ -320,7 +315,6 @@
   "apex-2026": {
     "short": "APEX",
     "title": "배가 자기 위치를 거짓말하기 시작한 날",
-    "cut": "거짓말",
     "lead": "명령 기록, 항법 화면, 펌웨어. 세 군데에 단서를 나눠 숨긴 포렌식 문제를 혼자 냈어요.",
     "client": "APEX CTF 2026",
     "role": "DFIR 그린팀, FOR400 출제",
@@ -335,7 +329,6 @@
   "hacksium": {
     "short": "HACKSIUM",
     "title": "부산 지명이 붙은 문제 16개와 6시간짜리 본선",
-    "cut": "본선",
     "lead": "예선 문제를 전부 내고, 본선에서 지킬 해운 회사를 하나 지었어요.",
     "client": "부산정보산업진흥원",
     "role": "문제 출제와 대회 운영",

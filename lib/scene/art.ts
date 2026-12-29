@@ -79,13 +79,16 @@ const nest: Draw = (g, { w, h, t, k, px, py, ink }) => {
   g.globalAlpha = 1
 }
 
+/** Packets in the picture: a trickle at 0, a wall of them at 1. */
+export const packets = (k: number) => Math.round(8 + k ** 1.6 * 900)
+
 /** Achilles: packets hit the controller from every side, the signal inside keeps its shape. */
 const storm: Draw = (g, { w, h, t, k, ink, bg }) => {
   const bw = Math.min(w * 0.46, 460)
   const bh = Math.min(h * 0.34, 230)
   const x0 = (w - bw) / 2
   const y0 = (h - bh) / 2
-  const count = Math.round(24 + k * 460)
+  const count = packets(k)
   g.fillStyle = ink
   for (let i = 0; i < count; i++) {
     const side = i % 4
@@ -103,7 +106,7 @@ const storm: Draw = (g, { w, h, t, k, ink, bg }) => {
       const x = mix(ax, bx, s * s)
       const y = mix(ay, by, s * s)
       const d = Math.hypot(bx - ax, by - ay) || 1
-      const l = 7 + 18 * s
+      const l = (7 + 18 * s) * (0.8 + k * 0.7)
       g.lineWidth = 1.3
       g.globalAlpha = 0.25 + 0.75 * s
       g.beginPath()
@@ -334,7 +337,8 @@ const sea: Draw = (g, { w, h, t, k, ink, bg, font, words }) => {
     g.setLineDash([])
     g.restore()
   }
-  const satX = w * 0.82
+  // On a phone the pause button sits in the corner.
+  const satX = w * (w < 600 ? 0.74 : 0.82)
   const satY = h * 0.17 + Math.sin(t * 0.4) * 8
   const z = u * 52
   g.save()
@@ -394,7 +398,8 @@ const sea: Draw = (g, { w, h, t, k, ink, bg, font, words }) => {
     g.font = `600 ${clamp(w * 0.024, 13, 17)}px ${font}`
     g.textAlign = 'center'
     g.fillText(words[0] ?? '', shipX, horizon - 215 * u)
-    g.fillText(words[1] ?? '', ghostX, horizon - 215 * u)
+    // One line up, or the two names run into each other while the ships are close.
+    g.fillText(words[1] ?? '', ghostX, horizon - 215 * u - 26)
     g.textAlign = 'left'
   }
 }
@@ -504,7 +509,7 @@ export function readout(id: SceneId, k: number): { state: 'low' | 'high'; value:
       return { state: k < 1 ? 'low' : 'high', value: Math.round(k * 100) }
     case 'apex-2026':
       return { state: k < 0.05 ? 'low' : 'high', value: Math.round(k * 100) }
-    default:
-      return { state: k < 0.5 ? 'low' : 'high', value: Math.round(k * 100) }
+    case 'achilles-l2':
+      return { state: k < 0.4 ? 'low' : 'high', value: packets(k) }
   }
 }

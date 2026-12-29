@@ -2,7 +2,6 @@
   "achilles-l2": {
     "short": "PLC",
     "title": "The PLC that keeps going while packets pour in",
-    "cut": "keeps",
     "lead": "I threw every kind of bad packet at a factory controller. The rule was that control must not stop.",
     "client": "LS ELECTRIC",
     "role": "Lead for certification review and testing",
@@ -20,7 +19,6 @@
   "locked-shields": {
     "short": "Locked Shields",
     "title": "Reading the traces while the attack is still going",
-    "cut": "still",
     "lead": "The attack does not wait for you to finish. My job was to work out what had just happened.",
     "client": "NATO CCDCOE",
     "role": "DFIR blue team member",
@@ -35,7 +33,6 @@
   "llama-cpp-cve": {
     "short": "llama.cpp",
     "title": "Wrap JSON 7,000 deep and the LLM server gives up",
-    "cut": "gives",
     "lead": "No login needed. I sent a schema wrapped inside itself, and the server fell over trying to unwrap it.",
     "client": "ggml-org/llama.cpp (open source)",
     "role": "Analysis and reporting",
@@ -68,7 +65,6 @@
   "iot-cctv-forensics": {
     "short": "CCTV",
     "title": "Getting 40 CCTV models to say what happened",
-    "cut": "say",
     "lead": "A camera that has been broken into cannot tell you about it. So I built the tool that asks.",
     "client": "CoreSecurity (R&D)",
     "role": "Tool design and development",
@@ -171,7 +167,6 @@
   "ls-62443-tool": {
     "short": "62443",
     "title": "Handing the 62443 checklist to a tool",
-    "cut": "tool",
     "lead": "People were asking the device the same questions by hand, again and again. Now a tool asks the ones it can.",
     "client": "LS ELECTRIC",
     "role": "Lead for tool design and development",
@@ -338,7 +333,6 @@
   "apex-2026": {
     "short": "APEX",
     "title": "The day a ship started lying about where it was",
-    "cut": "lying",
     "lead": "Command traffic, a navigation screen, a firmware image. I hid the clues across all three and wrote the forensics challenge on my own.",
     "client": "APEX CTF 2026",
     "role": "DFIR green team, FOR400 author",
@@ -355,7 +349,6 @@
   "hacksium": {
     "short": "HACKSIUM",
     "title": "16 challenges named after Busan, and a 6-hour final",
-    "cut": "final",
     "lead": "I wrote every qualifier challenge, then built a shipping company for people to defend.",
     "client": "Busan IT Industry Promotion Agency",
     "role": "Challenge author and competition operations",

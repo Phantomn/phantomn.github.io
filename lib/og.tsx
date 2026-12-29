@@ -34,20 +34,14 @@ function picture(scene: SceneId | 'device', w: number, h: number) {
 /** One layout for every share image: the title large, a picture when the page has one. */
 export async function ogImage({
   title,
-  thin,
   note,
   scene,
 }: {
   title: string
-  /** Set before the title and drawn thin. */
-  thin?: string
   note: string
   scene?: SceneId | 'device'
 }) {
-  const [bold, light] = await Promise.all([
-    font('NotoSansKR-ExtraBold.ttf'),
-    font('NotoSansKR-ExtraLight.ttf'),
-  ])
+  const bold = await font('NotoSansKR-ExtraBold.ttf')
   const art = scene && { w: 600, h: 520 }
   const units = [...title].reduce((sum, c) => sum + (/[가-힣]/.test(c) ? 1 : 0.56), 0)
   const fontSize = Math.max(
@@ -95,11 +89,10 @@ export async function ogImage({
           }}
         >
           {/* One box per word: the renderer would break Hangul and CVE numbers in the middle. */}
-          {[...(thin ? [thin.replace(/ /g, '\u00a0')] : []), ...title.split(' ')].map((word, i) => (
+          {title.split(' ').map((word, i) => (
             <span
               key={i}
               style={{
-                fontWeight: thin && i === 0 ? 200 : 800,
                 marginRight: fontSize * 0.24,
                 whiteSpace: 'nowrap',
               }}
@@ -113,10 +106,7 @@ export async function ogImage({
     </div>,
     {
       ...OG_SIZE,
-      fonts: [
-        { name: 'Noto', data: bold, weight: 800 },
-        { name: 'Noto', data: light, weight: 200 },
-      ],
+      fonts: [{ name: 'Noto', data: bold, weight: 800 }],
     },
   )
 }
