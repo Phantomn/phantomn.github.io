@@ -1,13 +1,13 @@
 ---
-title: I pointed to the mobile setting. Why did the agent pick desktop?
+title: 'I pointed at mobile. It changed desktop.'
 date: '2026-12-17'
-excerpt: Two settings share a name. Tell apart missing selection data and a selection from an earlier revision.
+excerpt: 'Two settings, one name. Either the agent never got my selection, or it got the one from before.'
 tags:
 - AI Agents
 - Reference Resolution
 - Agent Harness
 seriesId: ai-agent-failure-modes
-series: AI Agent Failure Modes
+series: 'How AI agents go wrong'
 seriesPart: 7
 seriesLabel: Referential Ambiguity
 ---

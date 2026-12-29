@@ -93,7 +93,8 @@ const severityOf = (score) =>
 // href/nvdHref 가 '#'(FVE 상세 비공개) 이면 링크가 없는 것으로 본다.
 const realHref = (c) => [c.href, c.nvdHref].find((h) => h && h !== '#')
 const groupNames = [...new Set(cves.map((c) => c.groupLabel ?? c.groupKey))]
-const featured = projects.filter((p) => p.featured)
+// featured 는 홈에서 보여 주는 순서다(1부터). 앞 그림의 선이 다음 그림으로 이어지므로 순서에 뜻이 있다.
+const featured = projects.filter((p) => p.featured).sort((a, b) => a.featured - b.featured)
 
 const ls = (id) => competitions.find((c) => c.id === id)
 const resultOf = (c, rec) =>
@@ -106,8 +107,9 @@ const resultOf = (c, rec) =>
     .filter(Boolean)
     .join(' · ')
 const ls2025 = ls('ls2025')
-// 문장 목록을 한 문단으로 잇는다. 원본 항목엔 마침표가 없어 그냥 이으면 문장이 붙어 버린다.
-const sentences = (xs) => xs.map((x) => (/[.!?]$/.test(x) ? x : `${x}.`)).join(' ')
+// 문구의 {ls2025} 같은 자리는 대회 기록으로 채운다(순위는 competitions.json 한 곳에만).
+const withResults = (s, rec) =>
+  s.replace(/\{(ls\d{4})\}/g, (_, id) => `${ls(id).name} ${ls(id).year}: ${resultOf(ls(id), rec)}`)
 
 /* ---------- 1. data/portfolio.json, data/portfolio.ko.json ---------- */
 // 언어마다 문구만 다르고 구조와 숫자는 같다(check:i18n 이 두 산출물을 대조한다).
@@ -193,29 +195,34 @@ const buildPortfolio = ({ records: rec, portfolio: t }, text) => ({
       ),
       tags: [...new Set(list.flatMap((p) => p.stack ?? []))].slice(0, 8),
       period: `${periods[0].slice(0, 7)} - ${periods.at(-1).slice(-7)}`,
-      highlights: list.slice(0, 4).map((p) => text[p.id].title),
-      links: [],
+      projects: list.map((p) => ({
+        id: p.id,
+        title: text[p.id].title,
+        lead: text[p.id].lead,
+        client: text[p.id].client,
+        role: text[p.id].role,
+        period: p.period,
+        featured: Boolean(p.featured),
+      })),
     }
   }),
   caseStudies: featured.map((p) => {
     const x = text[p.id]
     return {
       id: p.id,
-      eyebrow: t.categories[p.category],
+      area: t.categories[p.category],
+      short: x.short,
       title: x.title,
-      stakes: x.background ?? '',
-      approach: sentences(x.actions),
-      // {ls2025} 같은 자리표시는 대회 기록으로 채운다(순위는 competitions.json 한 곳에만).
-      result: sentences(
-        x.results.map((r) =>
-          r.replace(
-            /\{(ls\d{4})\}/g,
-            (_, id) => `${ls(id).name} ${ls(id).year}: ${resultOf(ls(id), rec)}`,
-          ),
-        ),
-      ),
-      demonstrates: `${x.client} · ${p.period} · ${x.role}`,
-      evidence: [],
+      // 제목에서 가늘게 그리는 말.
+      lead: x.lead,
+      why: x.background,
+      did: x.actions,
+      got: x.results.map((r) => withResults(r, rec)),
+      client: x.client,
+      role: x.role,
+      period: p.period,
+      contribution: p.contribution,
+      stack: p.stack,
     }
   }),
   /*

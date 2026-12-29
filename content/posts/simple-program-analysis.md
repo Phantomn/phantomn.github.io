@@ -1,7 +1,7 @@
 ---
-title: "Simple Program Analysis - An Introduction to x86 Assembly"
+title: 'Hello World, seen from below'
 date: "2020-12-09"
-excerpt: "Understanding x86 assembly patterns by debugging Hello World, addition, and calculator programs with GDB"
+excerpt: 'Hello World, an addition and a calculator, stepped through in GDB to get used to x86 assembly.'
 tags: ["reversing", "x86", "assembly", "gdb", "beginner"]
 categories: ["research"]
 authors:

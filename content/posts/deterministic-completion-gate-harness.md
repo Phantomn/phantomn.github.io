@@ -1,13 +1,7 @@
 ---
-title: An LLM Doesn't Know Whether It Finished - Designing a Harness That Moves the Completion Verdict Outside the Model
+title: 'An LLM cannot tell you whether it is done'
 date: 2026-08-11T00:00:00.000Z
-excerpt: >-
-  Multiple studies conclude that an LLM agent's completion bias and
-  overconfidence cannot be corrected by prompting. This post lays out the design
-  principles of a vulnerability-checking automation harness that makes "surveyed
-  everything" and "0 vulnerabilities" computed from an HMAC receipt ledger and
-  deterministic hooks rather than from the model's narrative. A "200 OK" without
-  a negative control is not confirmation.
+excerpt: 'Prompting does not cure it. So I moved the verdict out of the model: "checked everything" and "0 vulnerabilities" are computed from an HMAC receipt ledger and hooks. And a "200 OK" with nothing to compare it to proves nothing.'
 tags:
   - llm
   - ai-agents

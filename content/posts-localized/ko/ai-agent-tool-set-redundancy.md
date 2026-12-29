@@ -1,10 +1,10 @@
 ---
-title: '한국어 블로그 링크가 빠졌는데, 코딩 에이전트는 왜 정상이라고 답했을까?'
+title: '한국어 링크가 빠졌는데 괜찮다고 했어요'
 date: '2026-12-17'
-excerpt: '빌드된 페이지를 확인하는 도구가 후보에서 빠진 경우와, 후보에 있는데도 Markdown 검사기를 고른 경우를 실행 기록에서 구분한다.'
+excerpt: '맞는 도구가 후보에 오르지 않았거나, 올랐는데도 Markdown만 확인했거나예요. 실행 기록을 보면 어느 쪽인지 나와요.'
 tags: [ai-agents, tool-use, harness-engineering]
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'AI 에이전트는 이렇게 틀려요'
 seriesPart: 20
 seriesLabel: '도구 중복과 맥락 비용'
 ---

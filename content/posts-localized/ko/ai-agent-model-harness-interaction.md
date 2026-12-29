@@ -1,10 +1,10 @@
 ---
-title: '모델을 바꾸면 SPEC 수정 뒤의 추가 검토도 다시 시험해야 할까?'
+title: '모델이 바뀌면 예전 검토 규칙도 다시 시험해야 해요'
 date: '2026-12-17'
-excerpt: '모델과 검토 규칙을 함께 바꾸면 무엇이 결과를 바꿨는지 알 수 없다. 같은 과제를 네 조건에 놓고 어떤 모델에서 검토를 남길지 판단한다.'
+excerpt: '모델과 검토 규칙을 한꺼번에 바꾸면 무엇이 도왔는지 알 수 없어요. 같은 과제를 네 조건에 놓고 돌려 보는 게 먼저예요.'
 tags: ['AI Agents', 'Model-Harness Interaction', 'Agent Evaluation']
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'AI 에이전트는 이렇게 틀려요'
 seriesPart: 15
 seriesLabel: '모델별 하네스 효과'
 ---

@@ -26,12 +26,6 @@ const SKIP_TAGS = new Set([
   'VAR',
 ])
 
-const LOCALE_DISPLAY: Record<string, string> = {
-  'pt-br': 'PT-BR',
-  es: 'ES',
-  en: 'EN',
-}
-
 /**
  * Only text inside [data-translate] is machine-translated: posts that exist in
  * English alone. Everything else is authored in both languages, and names such
@@ -95,7 +89,6 @@ export function DynamicTranslator({ children, enabled, targetLocale, contentKey 
     total: 0,
   })
   const t = useTranslations('translator')
-  const localeLabel = LOCALE_DISPLAY[targetLocale] ?? targetLocale.toUpperCase()
 
   useEffect(() => {
     if (!enabled) {
@@ -221,13 +214,12 @@ export function DynamicTranslator({ children, enabled, targetLocale, contentKey 
     <>
       {enabled && status === 'running' && (
         <div
-          className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-md border border-line bg-surface px-3 py-2 text-xs text-muted shadow-lg shadow-black/20"
+          className="fixed bottom-4 right-4 z-40 flex items-center gap-2 border border-fg bg-bg px-4 py-3 text-sm text-fg"
           role="status"
           aria-live="polite"
         >
-          <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-accent" />
+          <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
           <span>
-            {t('detected', { locale: localeLabel })}{' '}
             <span>
               {t('translating')}
               {progress.total > 0 && (
@@ -241,7 +233,7 @@ export function DynamicTranslator({ children, enabled, targetLocale, contentKey 
       )}
       {enabled && status === 'error' && (
         <div
-          className="fixed bottom-4 right-4 z-40 rounded-md border border-line bg-surface px-3 py-2 text-xs text-muted shadow-lg shadow-black/20"
+          className="fixed bottom-4 right-4 z-40 border border-fg bg-bg px-4 py-3 text-sm text-fg"
           role="status"
         >
           {t('translationFailed')}

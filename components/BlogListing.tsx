@@ -86,10 +86,10 @@ export default async function BlogListing({
         title={name ?? t('heading')}
         intro={collection ? undefined : t('intro')}
       >
-        <div className="mt-8">
+        <div className="mt-10">
           <SearchField />
         </div>
-        <nav aria-label={t('filterByCollection')} className="mt-6">
+        <nav aria-label={t('filterByCollection')} className="mt-7">
           <ul className="flex flex-wrap gap-2">
             {filters.map((filter) => {
               const current = filter === collection
@@ -98,31 +98,31 @@ export default async function BlogListing({
                   <Link
                     href={listingPath(filter)}
                     aria-current={current ? 'page' : undefined}
-                    className={`chip focus-ring min-h-8 hover:text-fg ${
-                      current ? 'border-accent text-accent' : ''
+                    className={`chip focus-ring min-h-11 ${
+                      current ? 'border-fg bg-fg font-bold text-bg hover:text-bg' : ''
                     }`}
                   >
                     <span>{filter ? tc(collectionSlug(filter)) : t('allPosts')}</span>
-                    <span className="ml-2 text-faint">{listingPosts('en', filter).length}</span>
+                    <span className="ml-2 tabular-nums">{listingPosts('en', filter).length}</span>
                   </Link>
                 </li>
               )
             })}
           </ul>
         </nav>
-        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-          <Link href="/tags" className="link-accent inline-flex min-h-8 items-center gap-1.5">
+        <div className="mt-4 flex flex-wrap gap-x-7">
+          <Link href="/tags" className="link-accent inline-flex min-h-11 items-center gap-1.5">
             <span>{t('browseTags')}</span>
             <ArrowRight size={14} aria-hidden="true" />
           </Link>
-          <a href="/feed.xml" className="link-accent inline-flex min-h-8 items-center gap-1.5">
+          <a href="/feed.xml" className="link-accent inline-flex min-h-11 items-center gap-1.5">
             <Rss size={14} aria-hidden="true" />
             <span>{t('subscribeRss')}</span>
           </a>
         </div>
       </PageHeader>
 
-      <div className="container-max section-padding py-10">
+      <div className="container-max section-padding pt-6">
         <PostList posts={pageSlice(posts, page)} />
         <Pagination
           page={page}

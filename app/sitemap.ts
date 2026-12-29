@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getAllPostsMeta } from '@/lib/blog'
+import { getPortfolio } from '@/lib/portfolio'
 import { getAllTags } from '@/lib/tags'
 import { routing } from '@/i18n/routing'
 export const dynamic = 'force-static'
@@ -15,6 +16,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }[] = [
     { path: '', changeFrequency: 'monthly', priority: 1 },
     { path: 'blog/', changeFrequency: 'weekly', priority: 0.9 },
+    ...getPortfolio('en').caseStudies.map(({ id }) => ({
+      path: `work/${id}/`,
+      changeFrequency: 'yearly' as const,
+      priority: 0.8,
+    })),
     { path: 'research/', changeFrequency: 'monthly', priority: 0.8 },
     { path: 'findings/', changeFrequency: 'monthly', priority: 0.8 },
     { path: 'recruiter-brief/', changeFrequency: 'monthly', priority: 0.9 },

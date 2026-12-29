@@ -28,7 +28,7 @@ export default function LocaleToggle({ className = 'h-10 w-10' }: { className?: 
         router.replace(pathname, { locale: next, scroll: false })
       }}
       aria-label={next === 'ko' ? t('switchToKorean') : t('switchToEnglish')}
-      className={`focus-ring inline-flex items-center justify-center rounded-md font-mono text-xs font-semibold text-muted transition-colors hover:text-fg ${className}`}
+      className={`focus-ring inline-flex items-center justify-center text-sm font-bold text-muted transition-colors hover:text-fg ${className}`}
     >
       {next.toUpperCase()}
     </button>

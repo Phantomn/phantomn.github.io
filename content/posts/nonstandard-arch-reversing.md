@@ -1,11 +1,7 @@
 ---
-title: 'Reversing Non-Standard Architectures: Building PPC-VLE and TriCore Disassemblers from Scratch'
+title: 'When your disassembler has never heard of the chip'
 date: 2026-08-12T00:00:00.000Z
-excerpt: >-
-  How to analyze automotive ECU architectures (PPC-VLE, TriCore) that IDA, Ghidra, and Binary Ninja
-  don't support out of the box. The IR-as-common-language structure of RE tools, the formula for
-  implementing an architecture plugin, and how non-standard calling conventions poison data-flow
-  analysis, with the fix.
+excerpt: 'Car ECUs run on PPC-VLE and TriCore, and IDA, Ghidra and Binary Ninja do not read them out of the box. I build the support myself, and fix the calling conventions that poison data flow.'
 tags:
   - reversing
   - ppc-vle

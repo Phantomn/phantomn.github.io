@@ -4,7 +4,7 @@
     "period": "2024.07 - 2025.03",
     "category": "ics-ot",
     "contribution": 100,
-    "featured": true,
+    "featured": 2,
     "stack": ["Achilles Test Platform", "XGT Protocol", "PLC", "Wireshark", "Python"]
   },
   {
@@ -12,7 +12,7 @@
     "period": "2025.01 - 2025.04",
     "category": "cyber-range",
     "contribution": 45,
-    "featured": true,
+    "featured": 5,
     "stack": ["DFIR", "Volatility", "Wireshark", "Sysmon", "YARA"]
   },
   {
@@ -20,7 +20,7 @@
     "period": "2026.07 - 2026.08",
     "category": "vuln-research",
     "contribution": 100,
-    "featured": true,
+    "featured": 4,
     "stack": ["C/C++", "llama.cpp", "GGUF", "Fuzzing", "CVSS 3.1", "PoC"]
   },
   {
@@ -36,7 +36,7 @@
     "period": "2022.08 - 2022.12",
     "category": "iot",
     "contribution": 45,
-    "featured": true,
+    "featured": 1,
     "stack": ["Python", "C/C++", "UART", "binwalk", "Firmware Dump", "Linux"]
   },
   {
@@ -91,7 +91,7 @@
     "period": "2025.03 - 2025.11",
     "category": "ics-ot",
     "contribution": 90,
-    "featured": true,
+    "featured": 3,
     "stack": ["Python", "FastAPI", "TypeScript", "React", "TailwindCSS", "SQLite3", "IEC 62443-4-2"]
   },
   {
@@ -192,7 +192,7 @@
     "period": "2026.06 - 2026.09",
     "category": "cyber-range",
     "contribution": 100,
-    "featured": true,
+    "featured": 6,
     "stack": ["DFIR", "CCSDS", "AIS", "Firmware Reversing", "PCAP Analysis"]
   },
   {
@@ -200,7 +200,7 @@
     "period": "2026.06 - 2026.09",
     "category": "cyber-range",
     "contribution": 70,
-    "featured": true,
+    "featured": 7,
     "stack": ["LiveFire", "Blue Team Defense", "ICS/OT", "Scenario Design", "CTF Ops"]
   },
   {

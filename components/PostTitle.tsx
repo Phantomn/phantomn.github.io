@@ -45,13 +45,13 @@ export function PostTitle({
               original title for screen readers and SEO, despite the visual split. */}
           <span className="sr-only">{' - '}</span>
           {part && (
-            <span className="block font-mono text-xs uppercase tracking-[0.2em] text-accent">
+            <span className="block text-lg font-bold">
               {part}
               {subtitle && <span className="sr-only">: </span>}
             </span>
           )}
           {subtitle && (
-            <span className="mt-1.5 block text-pretty text-lg font-normal leading-snug text-muted sm:text-xl">
+            <span className="mt-2 block text-pretty text-[0.55em] font-normal leading-snug tracking-[-0.02em]">
               {subtitle}
             </span>
           )}

@@ -1,7 +1,7 @@
 ---
-title: 'Best of the Best Cohort 8: Kernel Exploitation and a Filesystem Fuzzer'
+title: 'Best of the Best, cohort 8: we built a filesystem fuzzer'
 date: 2019-07-01T00:00:00.000Z
-excerpt: 'A retrospective on my time in Best of the Best (BoB) Cohort 8 - building a filesystem fuzzer, finding 16 CVEs, and speaking at CodeBlue and HITB'
+excerpt: 'Our team worked on a filesystem fuzzer, found 16 CVEs, and spoke at CodeBlue and HITB. This is how that year went.'
 tags:
   - bob
   - fuzzing

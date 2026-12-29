@@ -1,125 +1,113 @@
 {
   "common": {
     "name": "홍승표",
-    "skipToContent": "본문으로 건너뛰기",
-    "switchToLight": "밝은 테마로 전환",
-    "switchToDark": "어두운 테마로 전환",
-    "switchToKorean": "한국어로 전환",
-    "switchToEnglish": "영어로 전환",
+    "skipToContent": "본문으로 바로 가기",
+    "switchToLight": "밝은 화면으로",
+    "switchToDark": "어두운 화면으로",
+    "switchToKorean": "한국어로 보기",
+    "switchToEnglish": "영어로 보기",
     "breadcrumb": "현재 위치",
-    "siteTitle": "{name} - 취약점 연구, OT/ICS 보안"
+    "siteTitle": "{name} - 뜯어보고 취약점을 찾아요",
+    "pauseMotion": "움직임 멈추기",
+    "resumeMotion": "다시 움직이기"
   },
   "nav": {
-    "caseStudies": "수행 사례",
-    "about": "소개",
-    "research": "연구 분야",
+    "works": "한 일",
     "findings": "취약점",
-    "exercises": "사이버 훈련",
-    "blog": "블로그",
+    "blog": "글",
+    "about": "소개",
+    "research": "29건 모두 보기",
     "recruiters": "채용 담당자용",
-    "home": "홈",
+    "home": "처음으로",
     "primary": "주 메뉴",
     "openMenu": "메뉴 열기",
-    "closeMenu": "메뉴 닫기",
-    "github": "GitHub 프로필",
-    "twitter": "X 프로필",
-    "linkedin": "LinkedIn 프로필"
+    "closeMenu": "메뉴 닫기"
   },
   "findings": {
-    "eyebrow": "취약점",
-    "title": "발견한 취약점",
-    "intro": "수행 사례의 근거가 되는 목록입니다. 모든 항목은 공개 자료(CVE 레코드, 권고문, 병합된 수정)로 이어지고, 상세를 가린 플랫폼 공개 건은 제가 쓴 글로 이어집니다.",
-    "archiveEyebrow": "공개 기록",
-    "archiveHeading": "CVE {cves}건 + 상세 비공개 플랫폼 제보(FVE) {fves}건",
-    "archiveDetail": "메모리 손상 {memory}건, 범위 밖 읽기 {oob}건, 주입/명령 실행 {injection}건, 인증/접근 제어 {auth}건, 로직/서비스 거부 {logic}건입니다.",
-    "exploreLedger": "전체 {count}건 보기",
-    "privateNote": "버그바운티 제보와 고객사 점검 보고서는 기본적으로 공개하지 않습니다. 여기에는 공개 자료가 있는 것만 실었습니다. 더 많은 내용은 <github>GitHub</github>에 있습니다.",
-    "recentHeading": "최근 {count}건"
-  },
-  "caseStudies": {
-    "eyebrow": "수행 사례",
-    "title": "수행 사례",
-    "intro": "{count}건의 사례 - 무엇이 문제였고, 어떻게 접근했으며, 무엇을 남겼는지 정리했습니다.",
-    "stakes": "배경",
-    "approach": "접근",
-    "result": "결과",
-    "demonstrates": "역할과 기간",
-    "whereThisFits": "이런 일을 맡길 분을 찾는다면",
-    "whereThisFitsBody": "이런 점검을 수행할 사람을 찾고 계신가요?",
-    "recruiterBrief": "채용 담당자용"
+    "title": "취약점",
+    "heading": "번호가 붙은 것만 {cves}건",
+    "together": "대부분은 함께 찾았어요. Linux 커널 {kernel}건은 다섯 명이 모인 BoB 팀과, 공유기 {router}건은 CoreSecurity 연구팀과 한 일이에요.",
+    "joint": "MariaDB 건은 동료 Daesik Bae가 찾았고 저는 분석과 재현을 거들었어요. llama.cpp {solo}건은 혼자 했고요.",
+    "masked": "버그바운티 플랫폼에 낸 제보(FVE)도 {fves}건 있어요. 이건 더 말씀드리면 안 돼요.",
+    "legend": "막대 하나가 취약점 하나, 높이는 CVSS 점수예요. 꽉 찬 막대는 혼자, 빈 막대는 함께 찾은 거예요.",
+    "all": "{count}건 모두 보기",
+    "groups": {
+      "Kernel": {
+        "label": "Linux 커널",
+        "who": "다섯 명이 모인 BoB 팀과"
+      },
+      "IoT": {
+        "label": "공유기",
+        "who": "CoreSecurity 연구팀과"
+      },
+      "Database": {
+        "label": "MariaDB",
+        "who": "동료가 찾고 함께 분석"
+      },
+      "LLM": {
+        "label": "llama.cpp",
+        "who": "혼자"
+      },
+      "Web": {
+        "label": "비공개 제보(FVE)",
+        "who": "혼자, 내용은 비밀"
+      }
+    }
   },
   "research": {
-    "eyebrow": "연구 분야",
-    "title": "보안 연구",
-    "intro": "지금 집중하는 분야 - 버그 헌팅, OT/ICS 보안(IEC 62443 관련), AI를 활용한 취약점 연구입니다.",
-    "allAreas": "모든 연구 분야",
-    "viewArchive": "전체 기록 보기",
-    "moreFromTo": "{first}부터 {last}까지 {count}개 분야가 더 있습니다",
-    "archiveMetaTitle": "연구 기록",
-    "archiveMetaDescription": "보안 연구 분야 전체 기록: OT/ICS(IEC 62443) 보안, IoT와 의료기기 보안, LLM 추론 엔진 취약점 연구, 사이버훈련장 개발.",
-    "archiveEyebrow": "연구 분야",
-    "archiveTitle": "연구 기록",
-    "archiveBody": "OT/ICS 위협 모델링과 Achilles 인증 도구부터 LLM 추론 엔진(llama.cpp) 취약점 연구, IoT와 의료기기 보안, 사이버훈련장과 DFIR 훈련 시스템 개발까지, 지금까지의 연구 분야를 모두 모았습니다."
-  },
-  "exercises": {
-    "eyebrow": "사이버 훈련",
-    "title": "사이버 공방 훈련",
-    "intro": "국내외 사이버 공방 훈련에 블루팀 운영자와 그린팀 문제 개발자로 참여했습니다."
+    "title": "한 일 {count}건 모두",
+    "plain": "한 일 {count}건 모두",
+    "intro": "2020년부터 맡은 일을 분야별로 모았어요. 그림이 있는 일은 따로 읽을 수 있어요.",
+    "metaDescription": "홍승표가 한 일 {count}건을 분야별로 모았어요. 산업제어, IoT, 취약점 연구, 사이버 훈련, 의료기기, 금융, 컨설팅.",
+    "jump": "분야로 바로 가기",
+    "exercises": "사이버 공방 훈련",
+    "exercisesIntro": "어떤 때는 막는 쪽, 어떤 때는 문제를 내는 쪽이었어요."
   },
   "writing": {
-    "eyebrow": "글",
-    "title": "최근 글",
-    "intro": "취약점 연구 기록입니다.",
-    "allPosts": "전체 글",
-    "feedNote": "새 글은 피드에 가장 먼저 올라옵니다 -",
-    "subscribeRss": "RSS로 구독하기"
+    "title": "적어 둔 글",
+    "intro": "뜯어본 것과, 뜯으면서 적어 둔 것들이에요.",
+    "allPosts": "글 {count}편 모두 보기"
   },
   "terms": {
     "metaTitle": "면책 고지",
-    "metaDescription": "blog.ph4nt0m.xyz 면책 고지: 개인 의견, 무보증, 공개한 보안 연구의 책임 있는 이용.",
+    "metaDescription": "blog.ph4nt0m.xyz 면책 고지. 개인 의견, 보증하지 않는 것, 보안 연구를 책임 있게 쓰는 방법.",
     "title": "면책 고지",
     "lastUpdated": "최종 수정",
     "personalViewsTitle": "개인 의견",
-    "personalViewsBody": "이곳은 개인 웹사이트입니다. 여기에 싣는 글, 발견한 취약점, 의견은 모두 제 것이며, 따로 밝히지 않는 한 소속 회사나 함께 일하는 고객사의 입장을 대변하지 않습니다.",
+    "personalViewsBody": "여기는 제 개인 웹사이트예요. 글과 취약점, 의견은 모두 제 것이고, 따로 밝히지 않는 한 다니는 회사나 함께 일하는 고객사의 입장이 아니에요.",
     "securityResearchTitle": "보안 연구",
-    "securityResearchBody": "이 사이트의 취약점 분석 글과 보안 연구는 방어와 교육을 목적으로 하며, 해당하는 경우 조율된 공개 절차를 거친 뒤 싣습니다. 여기 있는 내용을 허가받지 않은 시스템을 공격하는 데 쓰지 마세요.",
-    "noWarrantyTitle": "무보증",
-    "noWarrantyBody": "코드 예제를 포함한 모든 내용은 어떤 보증도 없이 \"있는 그대로\" 제공합니다. 기술 자료는 시간이 지나 맞지 않게 되거나 오류가 있을 수 있으며, 이용으로 생긴 손해에 책임지지 않습니다. 외부 사이트 링크는 편의를 위한 것이며 보증이나 추천을 뜻하지 않습니다.",
+    "securityResearchBody": "취약점 분석 글과 보안 연구는 방어하고 배우는 데 쓰라고 올려요. 해당하는 경우에는 조율된 공개 절차를 거친 뒤에 실어요. 여기 있는 내용으로 허가받지 않은 시스템을 공격하지 마세요.",
+    "noWarrantyTitle": "보증하지 않아요",
+    "noWarrantyBody": "코드 예제를 포함한 모든 내용은 어떤 보증도 없이 \"있는 그대로\" 드려요. 기술 자료는 시간이 지나면 맞지 않게 되거나 틀린 곳이 있을 수 있고, 써서 생긴 손해는 책임지지 않아요. 바깥 사이트 링크는 편하시라고 걸어 둔 것이고, 보증이나 추천은 아니에요.",
     "questionsTitle": "문의",
-    "questionsBody": "잘못된 내용이 있거나 이 사이트에 궁금한 점이 있으면 이메일을 보내 주세요:"
+    "questionsBody": "틀린 곳이 있거나 이 사이트에 대해 궁금한 게 있으면 메일을 보내 주세요:"
   },
   "notFound": {
-    "eyebrow": "404 - 페이지를 찾을 수 없음",
-    "title": "페이지를 찾을 수 없습니다",
-    "body": "이 주소에는 페이지가 없습니다. 이 사이트의 이전 버전에서 쓰던 링크일 수 있습니다. 내용은 그대로 있고 자리만 옮겼습니다.",
+    "title": "아무것도 없어요",
+    "body": "이 주소를 열어 봤는데 비어 있네요. 사이트를 옮기기 전의 링크일 수 있어요. 내용은 다 남아 있어요.",
     "destinations": {
-      "findings": {
-        "title": "발견한 취약점과 공개 기록",
-        "description": "전체 CVE 목록, 취약점 공개 기록, 최근 병합된 수정입니다."
+      "works": {
+        "title": "한 일",
+        "description": "움직여 볼 수 있는 그림과 함께 일곱 건을 모았어요."
       },
-      "research": {
-        "title": "연구 기록",
-        "description": "OT/ICS, IoT, LLM 추론 엔진에 걸친 지금과 이전의 연구 주제입니다."
+      "findings": {
+        "title": "취약점",
+        "description": "누가 찾았는지까지 하나씩 적었어요."
       },
       "blog": {
-        "title": "블로그",
-        "description": "OT/ICS 보안, IoT, 사이버훈련장, 취약점 연구에 관한 기술 글입니다."
+        "title": "글",
+        "description": "뜯어본 것과 거기서 배운 것이에요."
       }
     },
-    "lookingFor": "예전에 여기 있던 것을 찾고 계신가요?",
-    "emailMe": "이메일을 보내 주시면",
-    "pointYou": "어디에 있는지 알려 드리겠습니다."
+    "lookingFor": "예전에 여기 있던 걸 찾으세요?",
+    "emailMe": "메일을 주시면",
+    "pointYou": "어디로 갔는지 알려 드릴게요."
   },
   "ledger": {
-    "summaryHeading": "공개 현황",
-    "publishedCves": "공개된 CVE",
-    "maskedFves": "상세 비공개 제보(FVE)",
-    "pending": "번호 대기",
-    "groups": "연구 묶음",
-    "noteHeading": "CVE 레코드, 권고문, 공개된 발견은 서로 다릅니다",
-    "noteBody": "CVE는 공개 취약점 레코드입니다. 제조사가 권고문을 따로 내기도 하고, CVE 없이 패치나 이슈에만 남는 발견도 있습니다. 이 목록은 번호가 부여된 {cves}건을 CVE로 세고, 플랫폼이 상세를 가린 {fves}건(FVE)은 따로 둡니다. 식별자만 보고 심각도를 짐작해 적지 않습니다.",
+    "summaryHeading": "종류별로",
+    "noteHeading": "한 건을 세는 방법",
+    "noteBody": "CVE 번호가 있는 {cves}건은 CVE로 세요. 플랫폼이 내용을 가려 둔 {fves}건(FVE)은 번호밖에 보여 드릴 수 없어서 따로 뒀어요. 심각도는 기록에 있을 때만 적어요.",
     "itemCount": "{count}건",
-    "impact": "영향",
     "cvss": "CVSS {score} ({severity})",
     "severity": {
       "low": "낮음",
@@ -128,162 +116,137 @@
       "critical": "심각"
     },
     "proofOfConcept": "개념 증명(PoC)",
-    "additionalEyebrow": "CVE 없이 공개",
-    "additionalTitle": "그 밖의 발견",
+    "additionalTitle": "CVE 없이 공개한 것",
     "categories": {
       "memoryCorruption": {
         "label": "메모리 손상",
-        "detail": "커널과 파서의 힙/버퍼 오버플로 경로"
+        "detail": "커널이나 파서가 멈춰야 할 곳을 지나서 써 버려요"
       },
       "outOfBoundsReads": {
         "label": "범위 밖 읽기",
-        "detail": "패킷과 프로토콜 파서의 경계 검사 실패"
+        "detail": "길이를 확인하지 않아서 끝을 지나서 읽어요"
       },
       "injectionOrRce": {
-        "label": "주입 / 명령 실행",
-        "detail": "명령과 인자 주입 경로"
+        "label": "주입과 명령 실행",
+        "detail": "입력한 글자가 명령으로 실행돼요"
       },
       "authOrAccessControl": {
-        "label": "인증 / 접근 제어",
-        "detail": "인증 우회와 접근 제어 결함"
+        "label": "인증과 접근 제어",
+        "detail": "맞는 열쇠 없이도 문이 열려요"
       },
       "logicOrDos": {
-        "label": "로직 / 서비스 거부",
-        "detail": "가용성에 영향을 주는 검증 누락이나 중단 경로"
+        "label": "로직과 서비스 거부",
+        "detail": "확인 하나가 빠져서 요청 하나에 서비스가 멈춰요"
       },
       "unclassified": {
         "label": "미분류",
-        "detail": "원 기록에 CWE가 없는 항목"
+        "detail": "원래 기록에 CWE가 없어요"
       }
     }
   },
   "findingsPage": {
-    "metaTitle": "발견한 취약점과 공개 기록",
-    "metaDescription": "홍승표의 공개 보안 활동: CVE {cves}건과 최근 업스트림 수정, 권고문, 연구.",
-    "eyebrow": "근거 자료",
-    "title": "발견한 취약점과 공개 기록",
-    "intro": "포트폴리오의 바탕이 되는 전체 공개 기록입니다. 번호가 부여된 CVE, 플랫폼이 상세를 가린 제보(FVE), 프로젝트별 목록을 검색하고 링크할 수 있는 형태로 정리했습니다.",
-    "provenance": "사이트를 옮기기 전 기록에서 복원하고 공식 CVE 레코드와 대조했습니다. Linux 커널 파일시스템 CVE는 Best of the Best(BoB) 팀 프로젝트의 결과이며, 개념 증명 코드는 팀 저장소에 있습니다. 공유기 CVE는 CoreSecurity OT 연구팀의 결과입니다.",
-    "cveCorpus": "공식 CVE 레코드 저장소"
+    "metaTitle": "취약점 전체 목록",
+    "metaDescription": "홍승표가 찾은 CVE {cves}건과 비공개 플랫폼 제보. 누가 찾았는지와 공개 기록 링크를 함께 적었어요.",
+    "title": "{count}건, 하나씩",
+    "intro": "번호를 누르면 공개 기록이나 제가 쓴 분석 글로 가요. 팀으로 찾은 건 팀이라고 적어 뒀어요.",
+    "provenance": "이 목록은 공식 CVE 기록과 대조했어요. Linux 커널 건은 Best of the Best(BoB) 팀 프로젝트에서 나왔고, 개념 증명 코드는 팀 저장소에 있어요. 공유기 건은 CoreSecurity OT 연구팀의 성과예요.",
+    "cveCorpus": "공식 CVE 기록 저장소"
   },
   "footer": {
-    "tagline": "커널, 산업용 장비, 펌웨어처럼 실제로 쓰이는 시스템을 뜯어보고, 찾은 결함을 재현 가능한 근거로 남깁니다.",
-    "quickLinks": "바로가기",
-    "resources": "자료",
-    "openSource": "오픈소스",
-    "rssFeed": "RSS 피드",
+    "rss": "RSS",
     "llmIndex": "LLM용 색인",
-    "email": "이메일",
-    "rights": "모든 권리 보유.",
     "privacy": "개인정보",
     "disclaimer": "면책 고지",
-    "builtWith": "Next.js와 Tailwind CSS로 제작"
-  },
-  "contact": {
-    "eyebrow": "함께 일하기",
-    "title": "가장 빠른 길을 고르세요",
-    "intro": "지금은 Doverunner에서 취약점 연구원으로 일하며 취약점 점검 및 모의해킹(VAPT) 프레임워크도 개발하고 있습니다. 어려운 보안 문제에 관한 이야기는 언제나 반갑습니다.",
-    "hiring": {
-      "eyebrow": "채용 담당자용",
-      "title": "직무 적합성을 빠르게 확인하세요",
-      "description": "지금 집중하는 분야, 대표 근거, 경력, 근무 형태, 이력서와 프로필 링크를 짧게 모았습니다.",
-      "cta": "채용 담당자용 요약 보기"
-    },
-    "firstNote": "기밀이 아닌 첫 연락이라면 격식을 차리지 않으셔도 됩니다."
+    "email": "이메일",
+    "menu": "다른 화면"
   },
   "recruiterBrief": {
-    "metaTitle": "채용 담당자용 요약",
-    "metaDescription": "홍승표 채용 담당자용 요약: OT/ICS, IoT와 의료기기 보안, Linux 커널과 LLM 추론 엔진 취약점 연구, 웹/앱 모의해킹.",
-    "ogDescription": "직무 적합성, 지금 집중하는 분야, 공개 근거, 경력, 연락처를 채용팀에 맞춰 짧게 정리했습니다.",
-    "eyebrow": "채용 담당자용",
-    "title": "실제로 쓰이는 시스템에서 취약점을 찾고, 익스플로잇으로 입증합니다",
-    "lead": "지금은 Doverunner에서 취약점 연구원으로 일하며 취약점 점검 및 모의해킹(VAPT) 프레임워크도 개발하고 있습니다. 어려운 보안 문제에 관한 이야기는 언제나 반갑습니다. 이 페이지에서 근거를 가장 빠르게 살펴보실 수 있습니다.",
-    "downloadCv": "이력서 내려받기 (PDF)",
-    "startConversation": "대화 시작하기",
-    "statFindings": "발견한 취약점",
-    "statCves": "CVE",
-    "statAreas": "연구 분야",
-    "statExercises": "사이버 훈련",
-    "mandates": "맡을 수 있는 일",
+    "metaTitle": "채용 담당자용",
+    "metaDescription": "채용팀을 위한 홍승표 한 장 요약. 맡길 수 있는 일, 근거, 경력, 연락처.",
+    "ogDescription": "맡길 수 있는 일, 근거, 경력, 연락처를 한 장에 모았어요.",
+    "title": "사람을 찾고 계신다면",
+    "lead": "지금은 Doverunner에서 취약점 연구원으로 일하면서 취약점 점검과 모의해킹(VAPT) 프레임워크를 만들고 있어요. 바쁘실 테니 필요한 건 이 한 장에 다 모았어요.",
+    "downloadCv": "이력서 (PDF)",
+    "startConversation": "메일 보내기",
+    "mandates": "이런 걸 맡기시면 돼요",
     "focus": {
-      "otIcs": "OT/ICS 보안(IEC 62443 관련)과 산업용 장비 점검, 인증 시험",
-      "iotFirmware": "IoT와 펌웨어 취약점 연구, 리버스 엔지니어링, 익스플로잇 개발",
-      "kernelBinary": "Linux 커널과 바이너리 취약점 연구, 퍼징",
-      "webLlm": "웹/앱 모의해킹과 LLM 추론 엔진 보안"
+      "otIcs": "산업제어 장비 점검과 인증 시험. IEC 62443을 따라가요",
+      "iotFirmware": "IoT와 펌웨어. 꺼내고, 리버싱하고, 익스플로잇으로 확인해요",
+      "kernelBinary": "Linux 커널과 바이너리. 퍼징하고 취약점을 연구해요",
+      "webLlm": "웹과 앱 모의해킹, 그리고 LLM 추론 엔진 보안"
     },
-    "experience": "경력",
-    "atAGlance": "한눈에 보기",
-    "currentRole": "현재 직무",
-    "workingModel": "근무 지역",
-    "education": "학력",
-    "availability": "대화 가능 여부",
-    "availabilityBody": "선별해서 이야기를 나누고 있습니다. 시기와 적합성은 직접 상의합니다.",
-    "startEvidence": "근거부터 보기",
-    "evidenceCases": "수행 사례",
-    "evidenceFindings": "발견한 취약점",
-    "evidenceResearch": "연구 기록",
+    "experience": "지나온 곳",
+    "atAGlance": "짧게 말하면",
+    "currentRole": "지금",
+    "workingModel": "있는 곳",
+    "education": "학교",
+    "availability": "이야기할 수 있나요?",
+    "availabilityBody": "재미있는 문제라면 좋아요. 시기와 조건은 직접 이야기하는 게 빨라요.",
+    "startEvidence": "직접 확인해 보세요",
+    "evidenceCases": "그림으로 보는 한 일 7건",
+    "evidenceFindings": "취약점 {count}건 전체",
+    "evidenceResearch": "한 일 {count}건 전체",
     "mailSubject": "직무 관련 문의"
   },
   "privacy": {
     "metaTitle": "개인정보",
-    "metaDescription": "blog.ph4nt0m.xyz 개인정보 안내: 방문 수를 세는 데 Google Analytics를 쓰는 정적 사이트입니다. 문의 양식도 계정도 없습니다.",
+    "metaDescription": "blog.ph4nt0m.xyz 개인정보 안내. 방문 수를 세는 데 Google Analytics를 쓰는 정적 사이트예요. 문의 양식도 계정도 없어요.",
     "title": "개인정보",
     "lastUpdated": "최종 수정",
-    "shortTitle": "요약",
-    "shortBody": "이곳은 문의 양식과 계정이 없는 정적 개인 웹사이트입니다. 방문 수를 세기 위해 Google Analytics를 쓰며, 이 도구는 브라우저에 쿠키를 저장합니다. 이 측정 말고는 방문에서 아무것도 수집하지 않으며, 누구신지 알 수 없습니다.",
+    "shortTitle": "짧게 말하면",
+    "shortBody": "문의 양식도 계정도 없는 정적 개인 웹사이트예요. 방문 수를 세려고 Google Analytics를 쓰는데, 이 도구는 브라우저에 쿠키를 저장해요. 이 측정 말고는 아무것도 모으지 않고, 누구신지 알 수 없어요.",
     "storesTitle": "사이트가 저장하는 것",
-    "storesTheme": "밝은 테마와 어두운 테마 선택은 브라우저의 localStorage에 저장됩니다. 이 값은 기기를 벗어나지 않으며 브라우저 설정에서 언제든 지울 수 있습니다.",
-    "storesGa": "Google Analytics 4(측정 ID G-KV41V41G5J)는 재방문을 구분하기 위해 _ga 쿠키를 저장합니다. 어떤 페이지를 보았는지, IP 주소로 추정한 대략적인 위치, 기기와 브라우저 종류를 보고합니다. 저는 합계만 볼 수 있고 개별 방문자는 볼 수 없습니다. 데이터는 <policy>Google 개인정보처리방침</policy>에 따라 Google이 처리합니다.",
-    "storesOptOut": "원하지 않으면 브라우저에서 이 사이트의 쿠키를 차단하거나, <optout>Google Analytics 차단 부가기능</optout> 또는 콘텐츠 차단기를 쓰세요. 측정을 막아도 사이트는 모두 그대로 동작합니다.",
+    "storesTheme": "밝은 화면과 어두운 화면 중 고르신 것은 브라우저의 localStorage에 저장돼요. 기기 밖으로 나가지 않고, 브라우저 설정에서 언제든 지울 수 있어요.",
+    "storesGa": "Google Analytics 4(측정 ID G-KV41V41G5J)는 다시 온 방문을 구분하려고 _ga 쿠키를 저장해요. 어떤 페이지를 봤는지, IP 주소로 짐작한 대략의 위치, 기기와 브라우저 종류를 보고해요. 저는 합계만 볼 수 있고 한 분 한 분은 볼 수 없어요. 데이터는 <policy>Google 개인정보처리방침</policy>에 따라 Google이 처리해요.",
+    "storesOptOut": "원하지 않으시면 브라우저에서 이 사이트의 쿠키를 막거나, <optout>Google Analytics 차단 부가기능</optout> 또는 콘텐츠 차단기를 쓰세요. 측정을 막아도 사이트는 똑같이 동작해요.",
     "hostingTitle": "호스팅",
-    "hostingBody": "이 사이트는 GitHub Pages로 제공합니다. GitHub는 <github>GitHub 개인정보 보호정책</github>에 설명한 대로 보안을 위해 방문자의 IP 주소를 기록할 수 있습니다. 저는 이 기록에서 방문자별 데이터를 볼 수 없습니다.",
-    "emailTitle": "이메일을 보내시면",
-    "emailBody": "이 사이트에서 저에게 연락하는 방법은 이메일(<mail></mail>)뿐입니다. 주소와 내용은 답장하는 데만 쓰며 누구와도 공유하지 않습니다.",
+    "hostingBody": "이 사이트는 GitHub Pages가 보여 드려요. GitHub는 <github>GitHub 개인정보 보호정책</github>에 적힌 대로 보안을 위해 방문자의 IP 주소를 기록할 수 있어요. 저는 그 기록에서 방문자별 데이터를 볼 수 없어요.",
+    "emailTitle": "메일을 보내시면",
+    "emailBody": "이 사이트에서 저에게 연락하는 방법은 이메일(<mail></mail>)뿐이에요. 주소와 내용은 답장할 때만 쓰고 누구와도 나누지 않아요.",
     "linksTitle": "외부 링크",
-    "linksBody": "GitHub, LinkedIn, 취약점 등록 기관 등 외부 사이트 링크에는 각 서비스의 개인정보 정책이 적용됩니다.",
-    "changesTitle": "변경",
-    "changesBody": "수집하는 데이터가 바뀌면 이 페이지를 먼저 고치고 위의 날짜를 바꿉니다."
+    "linksBody": "GitHub, LinkedIn, 취약점 등록 기관 같은 바깥 사이트에는 각 서비스의 개인정보 정책이 적용돼요.",
+    "changesTitle": "바뀌면",
+    "changesBody": "모으는 데이터가 바뀌면 이 페이지를 먼저 고치고 위의 날짜를 바꿔요."
   },
   "blog": {
-    "eyebrow": "블로그",
-    "heading": "보안 연구 블로그",
-    "intro": "취약점 연구, 모의해킹, OT/ICS와 IoT 시스템 보안에 관한 현장 기록입니다.",
+    "eyebrow": "글",
+    "heading": "적어 둔 글",
+    "intro": "뜯어본 것, 틀렸던 것, 그걸 어떻게 알아냈는지를 적어요.",
     "searchLabel": "글 검색",
-    "searchPlaceholder": "글 검색...",
-    "noResults": "맞는 글이 없습니다.",
-    "filterByCollection": "분류로 거르기",
-    "allPosts": "전체 글",
-    "startHere": "먼저 읽기",
-    "subscribeRss": "RSS로 구독하기",
-    "onThisPage": "이 글의 내용",
+    "searchPlaceholder": "글에서 찾기",
+    "noResults": "맞는 글이 없어요. 더 짧은 말로 찾아보세요.",
+    "filterByCollection": "주제 고르기",
+    "allPosts": "전부",
+    "startHere": "여기부터",
+    "subscribeRss": "RSS로 받아 보기",
+    "onThisPage": "이 글에서",
     "tableOfContents": "목차",
-    "relatedPosts": "관련 글",
+    "relatedPosts": "이어서 읽기",
     "copyLink": "링크 복사",
-    "copied": "복사했습니다",
+    "copied": "복사했어요",
     "share": "공유",
     "shareLinkedin": "LinkedIn에 공유",
     "shareX": "X에 게시",
     "submitHN": "Hacker News에 제출",
-    "shareOriginal": "원문 공유하기",
-    "shareOriginalDesc": "원래 주소와 제목을 그대로 씁니다. 추적용 매개변수는 붙이지 않습니다.",
-    "nextStep": "다음으로",
-    "nextStepDesc": "채용팀이라면 채용 담당자용 요약에서 직무 적합성과 근거를 짧게 확인하실 수 있습니다.",
-    "seeCaseStudies": "수행 사례 보기",
-    "recruiterBrief": "채용 담당자용 요약",
+    "shareOriginal": "다른 분에게 보내기",
+    "shareOriginalDesc": "주소와 제목 그대로예요. 추적 꼬리표는 붙이지 않아요.",
+    "nextStep": "한 일이 궁금하세요?",
+    "nextStepDesc": "이 글들의 바탕이 된 일을 첫 화면에 모아 뒀어요. 만져 볼 수 있는 그림도 있어요.",
+    "seeCaseStudies": "한 일 보러 가기",
+    "recruiterBrief": "채용 담당자용",
     "articleSeries": "연재 글",
     "series": "연재",
     "seriesNav": "연재 이동",
-    "youAreHere": "지금 읽는 글",
     "partLabel": "{part}부:",
     "partOf": "전체 {total}부 중 {part}부",
     "previousPart": "이전 - {part}부",
     "nextPart": "다음 - {part}부",
     "searchClose": "검색 닫기",
-    "searchLoading": "불러오는 중...",
-    "searchFailed": "검색 목록을 불러오지 못했습니다.",
+    "searchLoading": "불러오는 중이에요",
+    "searchFailed": "검색 목록을 불러오지 못했어요.",
     "searchRetry": "다시 시도",
-    "searchPrompt": "두 글자 이상 입력하세요. 제목, 요약, 태그에서 찾습니다.",
-    "searchCount": "{count}건을 찾았습니다.",
+    "searchPrompt": "두 글자 이상 적어 주세요. 제목, 요약, 태그에서 찾아요.",
+    "searchCount": "{count}건을 찾았어요.",
     "searchTop": "가장 가까운 {count}건",
     "searchKeyMove": "이동",
     "searchKeyOpen": "열기",
@@ -292,69 +255,112 @@
     "pageLabel": "{page}쪽",
     "newerPosts": "최신 글",
     "olderPosts": "이전 글",
-    "browseTags": "태그로 찾아보기",
-    "readTime": "{minutes}분 읽기",
-    "metaDescription": "홍승표가 취약점 연구, OT/ICS와 IoT 보안, 펌웨어 분석, 퍼징, 익스플로잇에 관해 쓰는 글.",
+    "browseTags": "태그로 찾기",
+    "readTime": "{minutes}분",
+    "metaDescription": "홍승표가 취약점 연구, 산업제어와 IoT 보안, 펌웨어, 퍼징, 익스플로잇, AI 에이전트에 대해 쓰는 글이에요.",
     "searchType": {
-      "blog": "블로그",
+      "blog": "글",
       "cve": "CVE",
       "writeup": "풀이"
     }
   },
   "hero": {
-    "eyebrow": "Offensive Security Researcher",
-    "thesis": "Linux 커널, OT/ICS, IoT를 비롯한 여러 분야의 취약점을 연구합니다.",
-    "summary": "",
-    "recent": "최근 발견:",
-    "statCves": "CVE - {range}",
-    "statFindings": "발견한 취약점",
-    "statAreas": "연구 분야",
-    "statExercises": "사이버 훈련",
-    "latest": "최신 글",
-    "seeCaseStudies": "수행 사례",
-    "forHiring": "채용 담당자용",
-    "exploreEvidence": "둘러보기"
+    "title": "뜯어보고 찾아요",
+    "lead": "홍승표예요. Linux 커널, 산업용 장비, IoT, LLM 추론 엔진에서 취약점을 찾아요. 제 손으로 재현하지 못한 건 제보하지 않아요.",
+    "hint": "스크롤하면 공유기가 뜯겨요. 끌면 돌아가고요.",
+    "uart": "UART 단자",
+    "flash": "펌웨어가 든 플래시"
   },
   "about": {
-    "eyebrow": "소개",
     "title": "소개",
-    "bio1": "취약점 연구원 홍승표입니다. IoT, ICS, 금융권, AI 소프트웨어 등 여러 분야에서 취약점을 찾아 왔습니다.",
-    "bio2": "요즘은 LLM 기반 파이프라인을 직접 설계하고 운영하며 취약점 탐색을 자동화하고 있습니다. 어떤 대상의 어느 부분을 볼지 제가 정하고, 직접 재현해 실제 영향을 입증한 후보만 제보합니다. LLM을 활용한 취약점 분석 자동화를 더 깊이 연구하고 싶습니다.",
-    "coreExpertise": "핵심 분야",
-    "expertise": {
-      "otIcs": "OT/ICS 보안 (IEC 62443 관련)",
-      "iotFirmware": "임베디드/IoT 분석",
-      "kernel": "Linux 커널 취약점 연구",
-      "webApp": "웹/앱 모의해킹",
-      "llm": "LLM 추론 엔진 보안",
-      "medical": "의료기기 보안 (FDA)"
-    },
-    "experience": "경력",
-    "education": "학력",
-    "downloadCv": "경력기술서 내려받기 (PDF)",
-    "technologies": "기술과 도구"
+    "bio1": "취약점 연구원 홍승표예요. IoT 기기, 공장 제어기, 금융 서비스, AI 소프트웨어에서 들어갈 틈을 찾아 왔어요.",
+    "bio2": "요즘은 LLM으로 취약점을 찾는 파이프라인을 직접 만들어 돌려요. 어디를 볼지는 제가 정해요. 그 녀석이 물어 온 건 손으로 다시 재현해 보고, 진짜 영향이 있는 것만 제보해요.",
+    "experience": "지나온 곳",
+    "education": "학교",
+    "downloadCv": "경력기술서 (PDF)",
+    "recruiters": "채용 담당자를 위한 한 장짜리",
+    "research": "한 일 {count}건 모두 보기",
+    "ask": "같이 뜯어볼 게 있나요?",
+    "askNote": "격식 없이 편하게 보내 주세요. 다만 첫 메일에 비밀은 적지 말아 주세요."
   },
   "translator": {
-    "detected": "{locale} 번역",
-    "translating": "한국어로 옮기는 중...",
-    "translationFailed": "번역하지 못해 원문을 보여 드립니다",
-    "poweredBy": "Lingva 번역"
+    "translating": "한국어로 옮기고 있어요",
+    "translationFailed": "옮기지 못해서 원문을 보여 드려요"
   },
   "tags": {
     "eyebrow": "태그",
-    "title": "태그로 찾아보기",
+    "title": "태그로 찾기",
     "metaTitle": "태그",
-    "metaDescription": "주제 태그로 블로그 글을 찾아봅니다.",
+    "metaDescription": "태그로 글을 찾아보세요.",
     "tagMetaTitle": "\"{tag}\" 태그가 붙은 글"
   },
   "collections": {
-    "ot-ics-regulated-systems": "OT/ICS와 규제 대상 시스템",
+    "ot-ics-regulated-systems": "산업제어와 규제 대상",
     "iot-firmware": "IoT와 펌웨어",
-    "kernel-binary-exploitation": "커널과 바이너리 익스플로잇",
-    "web-security": "웹 보안",
+    "kernel-binary-exploitation": "커널과 바이너리",
+    "web-security": "웹",
     "fuzzing-program-analysis": "퍼징과 프로그램 분석",
-    "malware-analysis": "악성코드 분석",
-    "ai-llm-security": "AI와 LLM 보안",
-    "archive": "기타"
+    "malware-analysis": "악성코드",
+    "ai-llm-security": "AI와 LLM",
+    "archive": "그 밖에"
+  },
+  "works": {
+    "title": "한 일",
+    "index": "한 일로 바로 가기",
+    "open": "처음부터 끝까지 읽기",
+    "hint": "슬라이더나 그림을 끌어 보세요.",
+    "why": "왜 했냐면",
+    "did": "한 일",
+    "got": "그래서",
+    "role": "맡은 몫",
+    "where": "어디서",
+    "period": "언제",
+    "stack": "쓴 도구",
+    "contribution": "기여도 {value}%",
+    "next": "다음",
+    "back": "한 일로 돌아가기"
+  },
+  "scenes": {
+    "iot-cctv-forensics": {
+      "control": "물어본 카메라",
+      "low": "40종 중 {value}종이 대답했어요.",
+      "high": "40종이 전부 대답했어요."
+    },
+    "achilles-l2": {
+      "control": "던지는 패킷",
+      "low": "그림 속 패킷 {value}개. 이 정도면 평범한 하루예요.",
+      "high": "그림 속 패킷 {value}개. 그래도 가운데 신호는 그대로예요."
+    },
+    "ls-62443-tool": {
+      "control": "도구가 물어본 만큼",
+      "low": "도구가 FR2, FR3, FR4, FR7을 훑고 있어요. {value}% 왔어요.",
+      "high": "다 물었어요. 나머지 묶음은 통신으로 물어볼 수 없는 쪽이에요."
+    },
+    "llama-cpp-cve": {
+      "control": "JSON을 싼 횟수",
+      "low": "{value}겹. 아직은 버텨요.",
+      "high": "{value}겹. 스택이 바닥나서 서버가 쓰러졌어요."
+    },
+    "locked-shields": {
+      "control": "공격이 오는 방향",
+      "low": "{value}도 쪽에서 들어와요. 두꺼운 고리가 우리 팀이고, 17팀 중 6위였어요.",
+      "high": "{value}도 쪽에서 들어와요. 두꺼운 고리가 우리 팀이고, 17팀 중 6위였어요."
+    },
+    "apex-2026": {
+      "control": "배가 하는 거짓말",
+      "low": "배는 자기가 말한 곳에 있어요.",
+      "high": "거짓말 {value}%. AIS는 배가 저쪽에 있다고 우겨요.",
+      "real": "진짜 배",
+      "fake": "AIS가 말하는 배"
+    },
+    "hacksium": {
+      "control": "본선 시계",
+      "low": "6시간 중 {value}시간째예요.",
+      "high": "6시간이 끝났어요. 네 구역이 모두 공격받았어요.",
+      "satellite": "위성",
+      "ship": "선박",
+      "port": "항만",
+      "office": "본사 IT"
+    }
   }
 }

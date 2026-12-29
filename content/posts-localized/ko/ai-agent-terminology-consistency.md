@@ -1,13 +1,13 @@
 ---
-title: 목록에서 사라진 기록, 보관된 걸까 삭제된 걸까?
+title: '보관한 걸까, 지운 걸까'
 date: '2026-12-17'
-excerpt: 버튼 이름과 목록 결과가 같아도 저장 상태는 다를 수 있다. 보존·복원 조건을 요구사항부터 테스트까지 잇는다.
+excerpt: '버튼 이름과 목록만 봐서는 알 수 없어요. "되돌릴 수 있나요?"라는 질문을 요구사항에서 시험까지 끌고 가야 해요.'
 tags:
 - ai-agents
 - llm-evaluation
 - software-engineering
 seriesId: ai-agent-failure-modes
-series: AI Agent Failure Modes
+series: 'AI 에이전트는 이렇게 틀려요'
 seriesPart: 6
 seriesLabel: 용어 일관성
 ---

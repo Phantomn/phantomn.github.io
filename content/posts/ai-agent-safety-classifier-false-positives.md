@@ -1,10 +1,10 @@
 ---
-title: 'How to diagnose a blocked benign request in Claude Code or Codex'
+title: 'Claude Code or Codex blocked a harmless request. Who did it?'
 date: '2026-12-17'
-excerpt: 'The same missing table can come from an input false positive, a hook denial, an unavailable verdict, or a correct output block. Trace each one back to its source.'
+excerpt: 'A classifier that guessed wrong, a hook, a verdict that never arrived, or an output that deserved blocking. The symptom is the same, so follow the log.'
 tags: [ai-agents, llm-evaluation, safety-classifier]
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'How AI agents go wrong'
 seriesPart: 4
 seriesLabel: 'Safety Classifier False Positives'
 ---

@@ -1,13 +1,13 @@
 ---
-title: 기존 대시보드의 저장 버그를 맡겼는데, 왜 AI는 새 화면을 계획할까?
+title: '저장 버그를 맡겼더니 새 화면을 계획했어요'
 date: '2026-12-17'
-excerpt: 논의용 목업, 현재 합의, 최종 검증 기준을 분리해 목표 이탈과 구현 실패를 가른다.
+excerpt: '이야기하려고 그린 목업이 어느새 계획이 돼 있었어요. 목표를 잃은 것과 구현에 실패한 것을 어떻게 가르는지 봐요.'
 tags:
 - AI Agents
 - Intent Drift
 - Agent Harness
 seriesId: ai-agent-failure-modes
-series: AI Agent Failure Modes
+series: 'AI 에이전트는 이렇게 틀려요'
 seriesPart: 8
 seriesLabel: 목표·의도 이탈
 ---

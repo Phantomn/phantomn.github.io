@@ -2,7 +2,7 @@
   "personal": {
     "name": "Seungpyo Hong",
     "title": "Offensive Security Researcher · Web/App · OT/ICS Pentesting · Security Consulting",
-    "description": "From Web/App penetration testing in the financial sector to OT/ICS (IEC 62443), IoT, and medical device (FDA) security and cyber range development, I have delivered more than 29 projects. I earned the Achilles Communication Certificate Level 2 for LS ELECTRIC automation devices.",
+    "description": "I take things apart to find vulnerabilities: web and mobile services in finance, industrial control systems (IEC 62443), IoT and medical devices (FDA). Here are 29 projects and the posts that came out of them, including the Achilles Communication Certificate Level 2 for LS ELECTRIC controllers.",
     "location": "Seoul, South Korea",
     "email": "newbiepwner@kakao.com",
     "cv": {
@@ -36,19 +36,19 @@
       "title": "Vulnerability Researcher",
       "company": "Doverunner",
       "period": "2026.10 - Present",
-      "description": "Conducts vulnerability research. Builds a Vulnerability Assessment and Penetration Testing (VAPT) framework."
+      "description": "I research vulnerabilities. I build a framework for vulnerability assessment and penetration testing (VAPT)."
     },
     {
       "title": "ICS Security Researcher (Associate Researcher)",
       "company": "CoreSecurity",
       "period": "2021.06 - 2026.10",
-      "description": "OT/ICS security - performed IEC 62443-4-2 based threat modeling and penetration testing. Earned the Achilles Communication Certificate Level 2 for LS ELECTRIC automation devices and developed an automated assessment tool. IoT security - developed and validated smart-building IoT vulnerability-detection technology and built IoT/CCTV incident-investigation tools."
+      "description": "I modelled threats and ran penetration tests on industrial control devices along IEC 62443-4-2. I took LS ELECTRIC automation devices through the Achilles Communication Certificate Level 2 and built an automated assessment tool. I built and field-tested technology that finds IoT vulnerabilities in smart buildings, and a tool for investigating breached CCTV cameras."
     },
     {
       "title": "Web/App Pentester (Staff)",
       "company": "A3 Security",
       "period": "2020.06 - 2021.06",
-      "description": "Performed penetration testing of financial and public electronic-finance infrastructure. Targets included Cham Savings Bank, Acuon Capital, KOFIA, SBI Savings Bank, Hyundai Motor (HKMC), and Nonghyup RPA. Performed security reviews of non-standard systems. Targets included the KT GiGA Genie AI speaker, IoT thermal-detection equipment, and DB Insurance's claim-call system."
+      "description": "I ran penetration tests on electronic finance infrastructure for banks and public institutions, among them Cham Savings Bank, Acuon Capital, KOFIA, SBI Savings Bank, Hyundai Motor (HKMC) and Nonghyup RPA. I also reviewed systems that fit no template: the KT GiGA Genie AI speaker, IoT thermal cameras and DB Insurance's claim-call system."
     }
   ],
   "education": [
@@ -107,13 +107,44 @@
         "DFD"
       ],
       "period": "2023.03 - 2025.11",
-      "highlights": [
-        "LS ELECTRIC Automation Devices - Achilles Communication Certificate Level 2 Certification",
-        "LS ELECTRIC Automation Devices - Threat Modeling Consulting",
-        "LS ELECTRIC IEC 62443-4-2 Automated Assessment Tool Development",
-        "Smart Ship Infrastructure Vulnerability Analysis/Validation Tool and Security Technology Development"
-      ],
-      "links": []
+      "projects": [
+        {
+          "id": "achilles-l2",
+          "title": "The PLC that keeps going while packets pour in",
+          "lead": "I threw every kind of bad packet at a factory controller. The rule was that control must not stop.",
+          "client": "LS ELECTRIC",
+          "role": "Lead for certification review and testing",
+          "period": "2024.07 - 2025.03",
+          "featured": true
+        },
+        {
+          "id": "ls-threat-modeling",
+          "title": "Drawing every way to attack one controller",
+          "lead": "For LS ELECTRIC's XGI-CPUZ I mapped how data moves, ranked the threats, then broke in to see which ones were real.",
+          "client": "LS ELECTRIC",
+          "role": "Threat modeling and penetration testing",
+          "period": "2023.03 - 2023.11",
+          "featured": false
+        },
+        {
+          "id": "ls-62443-tool",
+          "title": "Handing the 62443 checklist to a tool",
+          "lead": "People were asking the device the same questions by hand, again and again. Now a tool asks the ones it can.",
+          "client": "LS ELECTRIC",
+          "role": "Lead for tool design and development",
+          "period": "2025.03 - 2025.11",
+          "featured": true
+        },
+        {
+          "id": "smartship",
+          "title": "What is connected inside a ship?",
+          "lead": "PCs, sensors and industrial gear all share one ship. I worked on a tool that finds them, looks up their known vulnerabilities and tries the proof of concept.",
+          "client": "CoreSecurity (R&D)",
+          "role": "Vulnerability analysis and validation tool",
+          "period": "2024.07 - 2024.11",
+          "featured": false
+        }
+      ]
     },
     {
       "id": "cyber-range",
@@ -130,13 +161,98 @@
         "CTF"
       ],
       "period": "2021.05 - 2026.09",
-      "highlights": [
-        "NATO CCDCOE Locked Shields 2025 - Korea-Canada Joint DFIR Blue Team",
-        "C2021 Event (ELECCON Competition Operations)",
-        "Enhancement of a Hands-On Cybersecurity Training System",
-        "KEPCO Hands-On Cybersecurity Training System Reinforcement (ELECCON)"
-      ],
-      "links": []
+      "projects": [
+        {
+          "id": "locked-shields",
+          "title": "Reading the traces while the attack is still going",
+          "lead": "The attack does not wait for you to finish. My job was to work out what had just happened.",
+          "client": "NATO CCDCOE",
+          "role": "DFIR blue team member",
+          "period": "2025.01 - 2025.04",
+          "featured": true
+        },
+        {
+          "id": "c2021-eleccon",
+          "title": "Behind the scenes at ELECCON",
+          "lead": "I helped run KEPCO's cyber attack and defence competition.",
+          "client": "CoreSecurity / KEPCO",
+          "role": "Competition operations support",
+          "period": "2021.05 - 2021.12",
+          "featured": false
+        },
+        {
+          "id": "cyber-training-upgrade",
+          "title": "A power grid you are allowed to attack",
+          "lead": "I wrote qualifier challenges and a final set on a power grid for a hands-on training system.",
+          "client": "CoreSecurity",
+          "role": "Qualifier challenges and final scenario",
+          "period": "2022.07 - 2022.09",
+          "featured": false
+        },
+        {
+          "id": "kepco-eleccon-2023",
+          "title": "ELECCON again, this time writing the problems",
+          "lead": "Qualifier CTF challenges, and a final where teams fight over a power grid.",
+          "client": "KEPCO",
+          "role": "Qualifier challenges and final scenario",
+          "period": "2023.06 - 2023.12",
+          "featured": false
+        },
+        {
+          "id": "smartship-port-training",
+          "title": "Practising on a smart ship",
+          "lead": "Training content for a cyber range about ships and ports.",
+          "client": "CoreSecurity",
+          "role": "Training content",
+          "period": "2024.07 - 2024.12",
+          "featured": false
+        },
+        {
+          "id": "training-upgrade-2024",
+          "title": "The power grid, one more round",
+          "lead": "A new final scenario for the hands-on training system.",
+          "client": "CoreSecurity",
+          "role": "Final scenario",
+          "period": "2024.09 - 2025.02",
+          "featured": false
+        },
+        {
+          "id": "hacking-booth",
+          "title": "Letting strangers hack an IoT device",
+          "lead": "I ran a booth where visitors could try it themselves.",
+          "client": "CoreSecurity",
+          "role": "Running the booth",
+          "period": "2024.11",
+          "featured": false
+        },
+        {
+          "id": "apex-2025",
+          "title": "Turning real incidents into network puzzles",
+          "lead": "DFIR network forensics challenges for APEX, based on break-ins that happened.",
+          "client": "APEX CTF 2025",
+          "role": "DFIR network forensics challenges",
+          "period": "2025.06 - 2025.09",
+          "featured": false
+        },
+        {
+          "id": "apex-2026",
+          "title": "The day a ship started lying about where it was",
+          "lead": "Command traffic, a navigation screen, a firmware image. I hid the clues across all three and wrote the forensics challenge on my own.",
+          "client": "APEX CTF 2026",
+          "role": "DFIR green team, FOR400 author",
+          "period": "2026.06 - 2026.09",
+          "featured": true
+        },
+        {
+          "id": "hacksium",
+          "title": "16 challenges named after Busan, and a 6-hour final",
+          "lead": "I wrote every qualifier challenge, then built a shipping company for people to defend.",
+          "client": "Busan IT Industry Promotion Agency",
+          "role": "Challenge author and competition operations",
+          "period": "2026.06 - 2026.09",
+          "featured": true
+        }
+      ]
     },
     {
       "id": "vuln-research",
@@ -153,11 +269,26 @@
         "API Security"
       ],
       "period": "2026.07 - 2026.08",
-      "highlights": [
-        "llama.cpp LLM Inference Engine Vulnerability Research (3 CVEs)",
-        "Data Platform Unauthenticated IDOR Vulnerability Report (FVE)"
-      ],
-      "links": []
+      "projects": [
+        {
+          "id": "llama-cpp-cve",
+          "title": "Wrap JSON 7,000 deep and the LLM server gives up",
+          "lead": "No login needed. I sent a schema wrapped inside itself, and the server fell over trying to unwrap it.",
+          "client": "ggml-org/llama.cpp (open source)",
+          "role": "Analysis and reporting",
+          "period": "2026.07 - 2026.08",
+          "featured": true
+        },
+        {
+          "id": "data-platform-idor",
+          "title": "A data API that never asked who was calling",
+          "lead": "No login, and it handed over records that were not mine to see. The platform keeps the details masked, so that is as much as I can say.",
+          "client": "Undisclosed (Findthegap bug bounty)",
+          "role": "Analysis and reporting",
+          "period": "2026.08",
+          "featured": false
+        }
+      ]
     },
     {
       "id": "iot",
@@ -174,13 +305,53 @@
         "APK"
       ],
       "period": "2020.10 - 2022.12",
-      "highlights": [
-        "Development of an IoT/CCTV Incident Investigation Tool",
-        "KT GiGA Genie AI Speaker Device Penetration Testing",
-        "Development and Validation of IoT Device Vulnerability Detection Technology in Smart Buildings (Year 1)",
-        "Development and Validation of IoT Device Vulnerability Detection Technology in Smart Buildings (Year 2)"
-      ],
-      "links": []
+      "projects": [
+        {
+          "id": "iot-cctv-forensics",
+          "title": "Getting 40 CCTV models to say what happened",
+          "lead": "A camera that has been broken into cannot tell you about it. So I built the tool that asks.",
+          "client": "CoreSecurity (R&D)",
+          "role": "Tool design and development",
+          "period": "2022.08 - 2022.12",
+          "featured": true
+        },
+        {
+          "id": "kt-gigagenie",
+          "title": "Three ways into an AI speaker",
+          "lead": "KT's GiGA Genie. I tried the UART pins, then Bluetooth, then the Android app.",
+          "client": "KT",
+          "role": "Device penetration testing",
+          "period": "2020.10",
+          "featured": false
+        },
+        {
+          "id": "smartbuilding-y1",
+          "title": "Building a building to test a scanner",
+          "lead": "The devices in a smart building speak many protocols and hide from ordinary scans. I built a test bed that works like the real thing and checked whether our detector could find them.",
+          "client": "CoreSecurity (R&D)",
+          "role": "Detection scenarios, test bed and tool validation",
+          "period": "2021.08 - 2021.12",
+          "featured": false
+        },
+        {
+          "id": "smartbuilding-y2",
+          "title": "Then we took it to a real building",
+          "lead": "In a smart building in daily use, I counted what the detector got right, got wrong and missed, and fixed it from there.",
+          "client": "CoreSecurity (R&D)",
+          "role": "Field validation and detection rates",
+          "period": "2022.01 - 2022.10",
+          "featured": false
+        },
+        {
+          "id": "qud-081871",
+          "title": "An IoT security study known only by its number",
+          "lead": "The project code is QUD-081871. I did the research; the rest stays with the client.",
+          "client": "CoreSecurity (R&D)",
+          "role": "Research",
+          "period": "2021.08 - 2021.12",
+          "featured": false
+        }
+      ]
     },
     {
       "id": "fintech",
@@ -193,10 +364,17 @@
         "Source Code Review"
       ],
       "period": "2020.06 - 2021.06",
-      "highlights": [
-        "Penetration Testing of Financial and Public Electronic Financial Infrastructure (12 sites)"
-      ],
-      "links": []
+      "projects": [
+        {
+          "id": "a3-financial-pentest",
+          "title": "Knocking on 12 doors in finance and the public sector",
+          "lead": "Savings banks, a capital company, an insurer. I tested their web and mobile services, wrote down how each hole could be closed, and helped with the security reviews.",
+          "client": "A3 Security",
+          "role": "Web and app penetration testing",
+          "period": "2020.06 - 2021.06",
+          "featured": false
+        }
+      ]
     },
     {
       "id": "medical",
@@ -213,13 +391,44 @@
         "HTTPS"
       ],
       "period": "2024.03 - 2026.12",
-      "highlights": [
-        "Medical Device FDA Security Consulting",
-        "Consulting for Medical Device Security Certification (Cybersecurity Controls)",
-        "Federated Learning-Based Drug Discovery Acceleration Project (K-MELLODDY)",
-        "Cosmo Robotics MFDS Certification Consulting"
-      ],
-      "links": []
+      "projects": [
+        {
+          "id": "fda-consulting",
+          "title": "Getting a medical device past the FDA",
+          "lead": "I modelled the threats, attacked the device and the services around it, and helped write the eSTAR security documents.",
+          "client": "Medical device manufacturer",
+          "role": "Threat modeling, penetration testing and eSTAR consulting",
+          "period": "2024.03 - 2024.12",
+          "featured": false
+        },
+        {
+          "id": "medical-controls",
+          "title": "Locking every path of an electronic medicine",
+          "lead": "A nerve stimulator for ADHD talks to an app, a base station and a server. I designed the locks for each path and wrote the certification document.",
+          "client": "Medical device manufacturer",
+          "role": "Security controls and documentation",
+          "period": "2024.06 - 2025.03",
+          "featured": false
+        },
+        {
+          "id": "k-melloddy",
+          "title": "Many institutions, one model, no leaked data",
+          "lead": "A federated learning platform for finding new drugs. I helped set its secure development process, and we tested the live system twice.",
+          "client": "K-MELLODDY Consortium",
+          "role": "Platform security design and penetration testing",
+          "period": "2024.07 - 2024.12",
+          "featured": false
+        },
+        {
+          "id": "cosmo-mfds",
+          "title": "Testing a robot maker's medical device",
+          "lead": "Penetration testing for Cosmo Robotics on the way to certification by Korea's Ministry of Food and Drug Safety.",
+          "client": "Cosmo Robotics",
+          "role": "Penetration testing",
+          "period": "2025.10 - 2026.12",
+          "featured": false
+        }
+      ]
     },
     {
       "id": "consulting",
@@ -233,84 +442,236 @@
         "Android/iOS"
       ],
       "period": "2020.11 - 2025.01",
-      "highlights": [
-        "Coway Certification Acquisition Support (ISMS, ISO27001) Consulting",
-        "INFINITT DPS Medical Imaging Platform Penetration Testing",
-        "Information Security Consulting Contract"
-      ],
-      "links": []
+      "projects": [
+        {
+          "id": "coway-isms",
+          "title": "Getting Coway ready for its audits",
+          "lead": "Consulting for the ISMS and ISO27001 certifications.",
+          "client": "Coway",
+          "role": "Certification consulting",
+          "period": "2020.11",
+          "featured": false
+        },
+        {
+          "id": "infinitt-dps",
+          "title": "14 holes in a medical imaging platform, 14 closed",
+          "lead": "I tested INFINITT DPS on web and mobile, wrote the English report, and came back to check every fix.",
+          "client": "INFINITT Healthcare",
+          "role": "Penetration testing",
+          "period": "2024.07 - 2024.09",
+          "featured": false
+        },
+        {
+          "id": "infosec-consulting",
+          "title": "Consulting for a client I cannot name",
+          "lead": "Information security consulting, and that is all I may say.",
+          "client": "Undisclosed",
+          "role": "Consulting",
+          "period": "2024.10 - 2025.01",
+          "featured": false
+        }
+      ]
     }
   ],
   "caseStudies": [
     {
-      "id": "achilles-l2",
-      "eyebrow": "OT/ICS Security (IEC 62443)",
-      "title": "LS ELECTRIC Automation Devices - Achilles Communication Certificate Level 2 Certification",
-      "stakes": "Prior review, testing, and remediation were required for LS ELECTRIC's PLC product line to obtain the international communication robustness certification (Achilles Communication Certificate Level 2). The demanding pass criteria required control functions to remain operational even under DoS, storm, and abnormal traffic conditions.",
-      "approach": "Performed communication robustness review across all Achilles Communication Certificate Level 2 test items for the PLC product line. Verified storm/fuzzing/abnormal packet resilience against the communication stack including XGT Protocol, and reproduced defects. Designed certification test scenarios and handled retests to verify that pass criteria were met.",
-      "result": "Achieved Achilles Communication Certificate Level 2 certification for the LS ELECTRIC PLC product line. Identified communication robustness defects -> reflected in product firmware remediation.",
-      "demonstrates": "LS ELECTRIC · 2024.07 - 2025.03 · Lead (overall certification review and testing)",
-      "evidence": []
-    },
-    {
-      "id": "locked-shields",
-      "eyebrow": "Cyber Range & CTF Development",
-      "title": "NATO CCDCOE Locked Shields 2025 - Korea-Canada Joint DFIR Blue Team",
-      "stakes": "Participated as a member of the Korea-Canada joint DFIR (Digital Forensics and Incident Response) Blue Team in Locked Shields, the world's largest international cyber defense exercise. It is a high-intensity exercise involving the analysis of intrusion artifacts and incident response reporting under a live-attack environment. (In 2026, participated in the Korea-Hungary joint Special System Blue Team.)",
-      "approach": "Performed incident forensic analysis and timeline reconstruction under live attack scenarios. Carried out DFIR CTF tasks - artifact analysis and malware triage. Operated an incident response reporting framework based on joint-team collaboration.",
-      "result": "Locked Shields 2025: #6 overall (of 17 teams) · DFIR #1. Locked Shields 2026: #9 overall (of 16 teams).",
-      "demonstrates": "NATO CCDCOE · 2025.01 - 2025.04 · DFIR Blue Team member (forensics and incident response)",
-      "evidence": []
-    },
-    {
-      "id": "llama-cpp-cve",
-      "eyebrow": "Vulnerability Research (CVE/FVE)",
-      "title": "llama.cpp LLM Inference Engine Vulnerability Research (3 CVEs)",
-      "stakes": "While LLM inference engines are being rapidly incorporated into internal and product infrastructure, the attack surface exposed in server mode had been only shallowly reviewed. I verified the possibility of remote unauthenticated attacks against the llama.cpp server's external-input handling paths (grammar conversion, model parser, ranking API).",
-      "approach": "Analyzed the uncontrolled recursion in json-schema-to-grammar's SchemaConverter::visit and _generate_union_rule - reproduced a DoS from exhaustion of the default 8MB thread stack at recursion depths above 7000 (CVE-2026-52130, CWE-674, CVSS 7.5). Scoped the affected path precisely - confirmed that only POST /completions is affected and that /v1/chat/completions is not, as it goes through the jinja engine, yielding a false-positive-free impact assessment. Induced a process abort when loading a malicious GGUF model via an assertion reachable in gguf_reader::read (CVE-2026-52131, CWE-617). Identified a DoS based on an integer overflow from a negative top_n on the /rerank endpoint and wrote a PoC (CVE-2026-52132, CWE-190).",
-      "result": "3 CVEs assigned for llama.cpp - CVE-2026-52130 / 52131 / 52132. Provided upstream with reproduction procedures distinguishing vulnerable from non-vulnerable paths, including 2 remote unauthenticated DoS issues (CVSS 7.5).",
-      "demonstrates": "ggml-org/llama.cpp (open source) · 2026.07 - 2026.08 · Lead for vulnerability analysis and reporting",
-      "evidence": []
-    },
-    {
       "id": "iot-cctv-forensics",
-      "eyebrow": "IoT Vulnerability Research & Tooling",
-      "title": "Development of an IoT/CCTV Incident Investigation Tool",
-      "stakes": "IoT devices such as CCTV lack standardized evidence-collection procedures and tools when an incident occurs. An automated investigation tool was needed to rapidly secure configuration files and logs inside the firmware.",
-      "approach": "Designed and implemented an automated incident-evidence collection tool for 40 domestic and overseas CCTV models. Developed modules for UART access, flash dumping, binwalk-based firmware extraction, and exhaustive collection of configuration files and logs. Performed collection of incident artifacts on 40 actual devices at a public institution's site.",
-      "result": "Developed an automated incident-evidence collection tool for 40 domestic and overseas CCTV models. Field validation at a public institution - collected and analyzed intrusion artifacts across 40 devices.",
-      "demonstrates": "CoreSecurity (R&D) · 2022.08 - 2022.12 · Tool design and development",
-      "evidence": []
+      "area": "IoT Vulnerability Research & Tooling",
+      "short": "CCTV",
+      "title": "Getting 40 CCTV models to say what happened",
+      "lead": "A camera that has been broken into cannot tell you about it. So I built the tool that asks.",
+      "why": "When a CCTV camera or another IoT device was breached, there was no set procedure and no tool for collecting evidence. We needed a quick way to get the settings and logs out of the firmware.",
+      "did": [
+        "Connected over UART, dumped the flash, unpacked the firmware with binwalk, and turned each step into a module that pulls out every settings file and log.",
+        "Designed the tool to cover 40 CCTV models from Korea and abroad.",
+        "Took it to a public institution and collected intrusion traces from 40 real devices."
+      ],
+      "got": [
+        "Evidence collection now runs automatically on 40 CCTV models.",
+        "The traces from those 40 devices were analysed as well as collected."
+      ],
+      "client": "CoreSecurity (R&D)",
+      "role": "Tool design and development",
+      "period": "2022.08 - 2022.12",
+      "contribution": 45,
+      "stack": [
+        "Python",
+        "C/C++",
+        "UART",
+        "binwalk",
+        "Firmware Dump",
+        "Linux"
+      ]
+    },
+    {
+      "id": "achilles-l2",
+      "area": "OT/ICS Security (IEC 62443)",
+      "short": "PLC",
+      "title": "The PLC that keeps going while packets pour in",
+      "lead": "I threw every kind of bad packet at a factory controller. The rule was that control must not stop.",
+      "why": "LS ELECTRIC wanted the Achilles Communication Certificate Level 2, an international test of how well a device holds up on a hostile network. To pass, a PLC has to keep controlling through DoS, storms and malformed traffic.",
+      "did": [
+        "Ran every Level 2 test item on the PLC line before the real test did.",
+        "Sent storms, fuzzed input and broken packets at the communication stack, including XGT Protocol, and reproduced what fell over.",
+        "Wrote the test scenarios and handled the retests until everything passed."
+      ],
+      "got": [
+        "The PLC line earned Achilles Communication Certificate Level 2.",
+        "The defects we found were fixed in the product firmware."
+      ],
+      "client": "LS ELECTRIC",
+      "role": "Lead for certification review and testing",
+      "period": "2024.07 - 2025.03",
+      "contribution": 100,
+      "stack": [
+        "Achilles Test Platform",
+        "XGT Protocol",
+        "PLC",
+        "Wireshark",
+        "Python"
+      ]
     },
     {
       "id": "ls-62443-tool",
-      "eyebrow": "OT/ICS Security (IEC 62443)",
-      "title": "LS ELECTRIC IEC 62443-4-2 Automated Assessment Tool Development",
-      "stakes": "During preparation for IEC 62443-4-2 certification of LS ELECTRIC's PLC product line, checking the component security requirements (CR) was mostly manual. Requirements that could be checked automatically over communication had to be tooled to reduce the cost of repeated assessments.",
-      "approach": "Selected IEC 62443-4-2 SL1 requirements amenable to communication-based automation and designed an assessment tool. Implemented assessment automation for the FR2 (Use Control), FR3 (System Integrity), FR4 (Data Confidentiality), and FR7 (Resource Availability) areas. Built a web-based UI for managing assessment targets and results and a result-storage pipeline.",
-      "result": "Developed an automated assessment tool for the communication-based IEC 62443-4-2 requirements of the LS ELECTRIC PLC product line (contribution 90%). Reduced assessment time compared to manual work.",
-      "demonstrates": "LS ELECTRIC · 2025.03 - 2025.11 · Lead for automation tool design and development",
-      "evidence": []
+      "area": "OT/ICS Security (IEC 62443)",
+      "short": "62443",
+      "title": "Handing the 62443 checklist to a tool",
+      "lead": "People were asking the device the same questions by hand, again and again. Now a tool asks the ones it can.",
+      "why": "Preparing a PLC line for IEC 62443-4-2 meant checking the component requirements mostly by hand. The ones that can be checked over the network were worth handing over.",
+      "did": [
+        "Went through the IEC 62443-4-2 SL1 requirements and picked those a tool can check by talking to the device.",
+        "Automated the checks for FR2 (use control), FR3 (system integrity), FR4 (data confidentiality) and FR7 (resource availability).",
+        "Added a web interface for targets and results, and a store that keeps them."
+      ],
+      "got": [
+        "The network-checkable IEC 62443-4-2 requirements now run as an automated check.",
+        "A round of checks takes less time than it did by hand."
+      ],
+      "client": "LS ELECTRIC",
+      "role": "Lead for tool design and development",
+      "period": "2025.03 - 2025.11",
+      "contribution": 90,
+      "stack": [
+        "Python",
+        "FastAPI",
+        "TypeScript",
+        "React",
+        "TailwindCSS",
+        "SQLite3",
+        "IEC 62443-4-2"
+      ]
+    },
+    {
+      "id": "llama-cpp-cve",
+      "area": "Vulnerability Research (CVE/FVE)",
+      "short": "llama.cpp",
+      "title": "Wrap JSON 7,000 deep and the LLM server gives up",
+      "lead": "No login needed. I sent a schema wrapped inside itself, and the server fell over trying to unwrap it.",
+      "why": "LLM inference engines are going into products fast, but few people had looked at what they expose when they run as a server. I went through the parts of llama.cpp that take input from outside: grammar conversion, the model parser and the rerank API.",
+      "did": [
+        "Found where the grammar converter keeps calling itself, and measured the depth where the default 8MB thread stack runs out: 7000 and up (CVE-2026-52130).",
+        "Checked the neighbours too. Only POST /completions is affected; /v1/chat/completions takes another route and is fine.",
+        "Built a model file that makes the process abort while loading (CVE-2026-52131).",
+        "Sent a negative top_n to /rerank and got an integer overflow that takes the request down (CVE-2026-52132)."
+      ],
+      "got": [
+        "3 CVEs: CVE-2026-52130, 52131 and 52132, all CVSS 7.5.",
+        "Upstream got reproduction steps that say which paths break and which do not."
+      ],
+      "client": "ggml-org/llama.cpp (open source)",
+      "role": "Analysis and reporting",
+      "period": "2026.07 - 2026.08",
+      "contribution": 100,
+      "stack": [
+        "C/C++",
+        "llama.cpp",
+        "GGUF",
+        "Fuzzing",
+        "CVSS 3.1",
+        "PoC"
+      ]
+    },
+    {
+      "id": "locked-shields",
+      "area": "Cyber Range & CTF Development",
+      "short": "Locked Shields",
+      "title": "Reading the traces while the attack is still going",
+      "lead": "The attack does not wait for you to finish. My job was to work out what had just happened.",
+      "why": "Locked Shields is the world's largest international cyber defence exercise. Teams defend live systems, and the forensics side has to analyse and report while the attack goes on. I joined with the Korea-Canada team, and in 2026 with the Korea-Hungary team on special systems.",
+      "did": [
+        "Analysed intrusion traces under live attack and put the events back in order.",
+        "Solved the DFIR tasks: reading artefacts and sorting malware.",
+        "Ran incident reporting together with the joint team."
+      ],
+      "got": [
+        "Locked Shields 2025: #6 overall (of 17 teams) · DFIR #1",
+        "Locked Shields 2026: #9 overall (of 16 teams)"
+      ],
+      "client": "NATO CCDCOE",
+      "role": "DFIR blue team member",
+      "period": "2025.01 - 2025.04",
+      "contribution": 45,
+      "stack": [
+        "DFIR",
+        "Volatility",
+        "Wireshark",
+        "Sysmon",
+        "YARA"
+      ]
     },
     {
       "id": "apex-2026",
-      "eyebrow": "Cyber Range & CTF Development",
-      "title": "APEX 2026 DFIR Green Team - FOR400 Problem Authoring",
-      "stakes": "Participated as part of the APEX 2026 DFIR Green Team and single-handedly authored a problem in the FOR400 (highest forensics difficulty) category. Designed a maritime-incident multi-flag scenario weaving together satellite communications (VSAT), AIS, and firmware reversing.",
-      "approach": "Designed a multi-flag forensic scenario weaving together a ship's satellite communication terminal command traffic (capture.pcap) and manipulation of the ECDIS navigation display. Constructed an intrusion timeline leading from CCSDS command interface probing -> AIS spoofing -> firmware tampering. Wrote the authoring deliverables including the ground truth report, scoring rubric, and incident report.",
-      "result": "Single-handedly authored the FOR400 highest-difficulty problem as part of the APEX 2026 DFIR Green Team (contribution 100%).",
-      "demonstrates": "APEX CTF 2026 · 2026.06 - 2026.09 · DFIR Green Team / FOR400 problem author",
-      "evidence": []
+      "area": "Cyber Range & CTF Development",
+      "short": "APEX",
+      "title": "The day a ship started lying about where it was",
+      "lead": "Command traffic, a navigation screen, a firmware image. I hid the clues across all three and wrote the forensics challenge on my own.",
+      "why": "I was on the APEX 2026 DFIR green team and wrote the challenge for FOR400, the hardest forensics tier. It is an incident at sea that ties together satellite communication (VSAT), AIS and firmware reversing.",
+      "did": [
+        "Linked the command traffic of a ship satellite terminal (capture.pcap) to a tampered ECDIS navigation display, with several flags along the way.",
+        "Laid out the intrusion step by step: probing the CCSDS command interface, spoofing AIS, then altering the firmware.",
+        "Wrote the answer report, the scoring rubric and the incident report too."
+      ],
+      "got": [
+        "One FOR400 challenge, the hardest forensics tier, written alone from story to scoring."
+      ],
+      "client": "APEX CTF 2026",
+      "role": "DFIR green team, FOR400 author",
+      "period": "2026.06 - 2026.09",
+      "contribution": 100,
+      "stack": [
+        "DFIR",
+        "CCSDS",
+        "AIS",
+        "Firmware Reversing",
+        "PCAP Analysis"
+      ]
     },
     {
       "id": "hacksium",
-      "eyebrow": "Cyber Range & CTF Development",
-      "title": "Busan IT Industry Promotion Agency Cyber Attack-Defense Competition (HACKSIUM) Operations Contract",
-      "stakes": "Authored HACKSIUM qualifier and final-round problems and ran the competition. For the finals, designed a real-time defense scenario for a maritime-logistics group; for the qualifiers, authored all 16 Forensics, Crypto, Pwn, Rev, Web, and Misc problems using Busan place names as codenames.",
-      "approach": "Designed the final-round LiveFire blue-team defense scenario - 4 zones (satellite, ship, port, corporate IT) with a 6-hour (3-phase) real-time incident-response scoring framework. Authored all 16 qualifier problems - Busan place-name codenames, across all Forensics/Crypto/Pwn/Rev/Web/Misc categories. Supported operations of the qualifier and final rounds.",
-      "result": "Designed the HACKSIUM final-round LiveFire scenario, authored all 16 qualifier problems, and ran the competition (contribution 70%).",
-      "demonstrates": "Busan IT Industry Promotion Agency · 2026.06 - 2026.09 · Qualifier and final-round problem authoring and competition operations",
-      "evidence": []
+      "area": "Cyber Range & CTF Development",
+      "short": "HACKSIUM",
+      "title": "16 challenges named after Busan, and a 6-hour final",
+      "lead": "I wrote every qualifier challenge, then built a shipping company for people to defend.",
+      "why": "HACKSIUM is an attack and defence competition in Busan. In the final, blue teams protect a maritime logistics group that is being attacked in real time.",
+      "did": [
+        "Designed the final: 4 zones (satellite, ship, port, head office IT) and scoring for 6 hours in 3 phases.",
+        "Wrote all 16 qualifier challenges across forensics, crypto, pwn, reversing, web and misc, each with a Busan place name as its codename.",
+        "Helped run both rounds."
+      ],
+      "got": [
+        "The 16 qualifier challenges and the final scenario both went live, and both rounds were played."
+      ],
+      "client": "Busan IT Industry Promotion Agency",
+      "role": "Challenge author and competition operations",
+      "period": "2026.06 - 2026.09",
+      "contribution": 70,
+      "stack": [
+        "LiveFire",
+        "Blue Team Defense",
+        "ICS/OT",
+        "Scenario Design",
+        "CTF Ops"
+      ]
     }
   ],
   "exercises": [

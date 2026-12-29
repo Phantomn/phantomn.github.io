@@ -1,10 +1,7 @@
 ---
-title: Beyond RAG - 8 RAG Variants and Agent Memory Design
+title: 'Beyond RAG: 8 variants and what an agent should remember'
 date: 2026-08-01T00:00:00.000Z
-excerpt: >-
-  Starting from Naive RAG's 7 limitations, this post compares 8 variants including
-  Graph RAG, RAPTOR, and Agentic RAG, and covers practical design for embedding
-  dimensions, chunking, and hybrid search through the 3 levels of agent memory.
+excerpt: 'Plain RAG has 7 limits. I line up Graph RAG, RAPTOR, Agentic RAG and the others against them, then get practical about embeddings, chunks, hybrid search and 3 levels of memory.'
 tags:
   - rag
   - agent-memory

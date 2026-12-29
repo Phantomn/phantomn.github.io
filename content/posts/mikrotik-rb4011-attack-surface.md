@@ -1,10 +1,7 @@
 ---
-title: "Router Security Review - A Retrospective on Public MikroTik RB4011 Vulnerabilities"
+title: 'What an attacker sees in a MikroTik RB4011'
 date: 2026-08-05T00:00:00.000Z
-excerpt: >-
-  A defender's retrospective on the attack surface of the MikroTik RB4011 using only
-  public hardware specifications and already-patched CVEs. It organizes router hardening
-  principles centered on the CVE-2023-32154 case from Pwn2Own Toronto 2022.
+excerpt: 'Only public specs and CVEs that are already patched. The story centres on CVE-2023-32154 from Pwn2Own Toronto 2022, and ends with how to harden a router.'
 tags:
   - mikrotik
   - routeros

@@ -1,10 +1,7 @@
 ---
-title: "Medical Device Threat Modeling - The Relationship Between ISO 14971, IEC 62304, and IEC 62443"
+title: 'ISO 14971, IEC 62304, IEC 62443: which one do I follow?'
 date: 2026-07-29T00:00:00.000Z
-excerpt: >-
-  A defender's explanation of how the three international standards that govern
-  the safety and cybersecurity of medical device software - ISO 14971, IEC 62304,
-  and IEC 62443 - each own a different axis and where they overlap.
+excerpt: 'All three, but for different things. Here is what each one owns in a medical device, and where they meet.'
 tags:
   - medical-device-security
   - threat-modeling

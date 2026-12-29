@@ -1,10 +1,10 @@
 ---
-title: '대시보드 설정이 재시작 때 초기화됐다. 계획 검토는 왜 두 번 다 통과했을까?'
+title: '검토를 두 번 통과했는데 재시작하니 설정이 사라졌어요'
 date: '2026-12-17'
-excerpt: '설정창을 다시 여는 테스트로는 앱이 꺼져도 값이 남는지 알 수 없다. 같은 질문을 두 번 한 경우와 이전 계획의 승인을 재사용한 경우를 나눠, 어느 검토를 남길지 결정한다.'
+excerpt: '두 검토가 같은 질문만 했고, 아무도 앱을 껐다 켜 보지 않았어요. 어느 검토를 남길지, 어느 승인이 이미 낡았는지 봐요.'
 tags: ['AI Agents', 'Intermediate Review', 'Agent Harness']
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'AI 에이전트는 이렇게 틀려요'
 seriesPart: 17
 seriesLabel: '중복 중간 검토'
 ---

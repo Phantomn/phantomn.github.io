@@ -1,10 +1,10 @@
 ---
-title: '코딩 에이전트가 CSV를 두 번 확인했다. 위임 덕분에 무엇을 더 알았을까?'
+title: '둘이 같은 줄을 읽으면 근거는 하나예요'
 date: '2026-12-17'
-excerpt: '같은 코드 줄을 두 번 읽으면 근거는 하나다. 웹과 CLI가 서로 다른 CSV를 만들면 두 경로를 확인해야 한다. 위임 비용은 그 차이를 확인한 뒤에 잰다.'
+excerpt: '웹과 CLI가 CSV를 따로 만든다면 두 번 확인할 만해요. 둘 다 같은 코드를 읽었다면 두 번째는 비용만 든 거예요.'
 tags: [ai-agents, subagents, agent-harness]
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'AI 에이전트는 이렇게 틀려요'
 seriesPart: 19
 seriesLabel: '강제 위임과 조정 비용'
 ---

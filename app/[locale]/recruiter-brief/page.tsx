@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
-import { ArrowRight, FileDown, Github, Linkedin, Mail, MapPin } from 'lucide-react'
+import { ArrowRight, FileDown, Mail } from 'lucide-react'
+import PageHeader from '@/components/PageHeader'
 import { Link } from '@/i18n/navigation'
 import { getPortfolio } from '@/lib/portfolio'
-import { disclosureSummary, recentDisclosures } from '@/lib/disclosures'
+import { recentDisclosures } from '@/lib/disclosures'
 import { pageAlternates, serializeJsonLd, SITE_URL } from '@/lib/seo'
 
 type Params = { params: Promise<{ locale: string }> }
@@ -30,7 +31,7 @@ export default async function RecruiterBriefPage({ params }: Params) {
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations('recruiterBrief')
-  const { personal, experience, education, themes, exercises } = getPortfolio(locale)
+  const { personal, experience, education, themes } = getPortfolio(locale)
 
   const recruiterJsonLd = {
     '@context': 'https://schema.org',
@@ -55,11 +56,21 @@ export default async function RecruiterBriefPage({ params }: Params) {
   const resume = personal.cv.resume as Record<string, string>
   const resumeHref = resume[locale] ?? resume.ko
 
-  const stats = [
-    { value: String(recentDisclosures.length), label: t('statFindings') },
-    { value: String(disclosureSummary.cves), label: t('statCves') },
-    { value: String(themes.length), label: t('statAreas') },
-    { value: String(exercises.length), label: t('statExercises') },
+  const projects = themes.reduce((sum, theme) => sum + theme.projects.length, 0)
+  const summary = [
+    [t('currentRole'), `${experience[0].company}, ${experience[0].title}`],
+    [t('workingModel'), personal.location],
+    [t('education'), `${education[0].institution}, ${education[0].focus}`],
+    [t('availability'), t('availabilityBody')],
+  ]
+  const evidence = [
+    [t('evidenceCases'), '/#works'],
+    [t('evidenceFindings', { count: recentDisclosures.length }), '/findings/'],
+    [t('evidenceResearch', { count: projects }), '/research/'],
+  ]
+  const profiles = [
+    ['LinkedIn', `https://linkedin.com/in/${personal.social.linkedin}`],
+    ['GitHub', `https://github.com/${personal.social.github}`],
   ]
 
   return (
@@ -68,162 +79,113 @@ export default async function RecruiterBriefPage({ params }: Params) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(recruiterJsonLd) }}
       />
-      <main id="main-content" className="min-h-screen bg-bg">
-        <section className="border-b border-line">
-          <div className="container-max section-padding py-16 sm:py-20">
-            <p className="eyebrow mb-4 text-accent">{t('eyebrow')}</p>
-            <h1 className="max-w-4xl text-balance text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
-              {t('title')}
-            </h1>
-            <p className="mt-6 max-w-3xl text-xl leading-relaxed text-muted">{t('lead')}</p>
-
-            <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
-              <a
-                href={resumeHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary inline-flex items-center gap-2 px-6 py-3"
-              >
-                <FileDown size={16} aria-hidden="true" />
-                {t('downloadCv')}
-              </a>
-              <a
-                href={roleConversationHref}
-                className="btn-ghost inline-flex items-center gap-2 px-6 py-3"
-              >
-                <Mail size={16} aria-hidden="true" />
-                {t('startConversation')}
-              </a>
-            </div>
+      <main id="main-content" className="min-h-screen">
+        <PageHeader crumbs={[{ label: t('metaTitle') }]} title={t('title')} intro={t('lead')}>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={resumeHref} target="_blank" rel="noopener noreferrer" className="btn-primary">
+              <FileDown size={17} aria-hidden="true" />
+              {t('downloadCv')}
+            </a>
+            <a href={roleConversationHref} className="btn-ghost">
+              <Mail size={17} aria-hidden="true" />
+              {t('startConversation')}
+            </a>
           </div>
-        </section>
+        </PageHeader>
 
-        <section className="container-max section-padding py-16 md:py-20">
-          <div className="grid grid-cols-2 overflow-hidden rounded-xl border border-line bg-surface/50 md:grid-cols-4">
-            {stats.map((stat, index) => (
-              <div
-                key={stat.label}
-                className={`flex min-h-28 flex-col items-center justify-center gap-2 px-4 py-6 text-center ${
-                  index % 2 === 1 ? 'border-l border-line' : ''
-                } ${index < 2 ? 'border-b border-line md:border-b-0' : ''} ${
-                  index > 0 ? 'md:border-l md:border-line' : ''
-                }`}
-              >
-                <span className="font-mono text-xl font-semibold tracking-tight text-fg sm:text-2xl">
-                  {stat.value}
-                </span>
-                <span className="eyebrow text-center">{stat.label}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.6fr)]">
-            <div>
+        <div className="container-max section-padding grid gap-x-24 gap-y-16 pt-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+          <div className="space-y-20">
+            <section>
               <h2 className="section-title">{t('mandates')}</h2>
-              <ul className="mt-6 space-y-4">
+              <ul className="mt-6">
                 {FOCUS_KEYS.map((key) => (
-                  <li key={key} className="flex gap-3 text-muted">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-accent"
-                    />
-                    <span className="leading-relaxed">{t(`focus.${key}`)}</span>
+                  <li
+                    key={key}
+                    className="border-t border-line py-5 text-[clamp(1.15rem,1.6vw,1.5rem)] font-bold leading-snug tracking-[-0.02em]"
+                  >
+                    {t(`focus.${key}`)}
                   </li>
                 ))}
               </ul>
+            </section>
 
-              <h2 className="section-title mt-14">{t('experience')}</h2>
-              <div className="mt-6 divide-y divide-line border-y border-line">
-                {experience.slice(0, 3).map((role) => (
-                  <article key={`${role.company}-${role.period}`} className="py-6">
-                    <p className="font-mono text-xs text-accent">{role.period}</p>
-                    <h3 className="mt-2 text-lg font-semibold text-fg">
-                      {role.title} · {role.company}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{role.description}</p>
-                  </article>
+            <section>
+              <h2 className="section-title">{t('experience')}</h2>
+              <ul className="mt-6">
+                {experience.map((role) => (
+                  <li
+                    key={role.period}
+                    className="grid gap-x-8 gap-y-1 border-t border-line py-5 sm:grid-cols-[10.5rem_minmax(0,1fr)]"
+                  >
+                    <span className="tabular-nums text-muted">{role.period}</span>
+                    <div>
+                      <h3 className="text-lg font-bold">{role.company}</h3>
+                      <p className="text-muted">{role.title}</p>
+                      <p className="mt-3 max-w-[40em] leading-relaxed">{role.description}</p>
+                    </div>
+                  </li>
                 ))}
-              </div>
-            </div>
+              </ul>
+            </section>
+          </div>
 
-            <aside className="h-fit rounded-xl border border-line bg-surface/50 p-6">
-              <p className="eyebrow text-accent">{t('atAGlance')}</p>
-              <dl className="mt-5 space-y-5 text-sm">
-                <div>
-                  <dt className="text-faint">{t('currentRole')}</dt>
-                  <dd className="mt-1 font-medium text-fg">
-                    {experience[0].title} · {experience[0].company}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-faint">{t('workingModel')}</dt>
-                  <dd className="mt-1 inline-flex items-center gap-2 font-medium text-fg">
-                    <MapPin size={14} aria-hidden="true" />
-                    {personal.location}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-faint">{t('education')}</dt>
-                  <dd className="mt-1 font-medium text-fg">
-                    {education[0].degree} · {education[0].institution}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-faint">{t('availability')}</dt>
-                  <dd className="mt-1 leading-relaxed text-muted">{t('availabilityBody')}</dd>
-                </div>
+          <div className="space-y-16">
+            <section>
+              <h2 className="section-title">{t('atAGlance')}</h2>
+              <dl className="mt-6">
+                {summary.map(([label, value]) => (
+                  <div key={label} className="border-t border-line py-4">
+                    <dt className="text-sm text-muted">{label}</dt>
+                    <dd className="mt-1 leading-relaxed">{value}</dd>
+                  </div>
+                ))}
               </dl>
+              <ul className="flex flex-wrap gap-x-7">
+                {profiles.map(([label, href]) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-accent inline-flex min-h-11 items-center"
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a
+                    href={`mailto:${personal.email}`}
+                    className="link-accent inline-flex min-h-11 items-center"
+                  >
+                    {personal.email}
+                  </a>
+                </li>
+              </ul>
+            </section>
 
-              <div className="mt-7 flex flex-col items-start gap-3 border-t border-line pt-6 text-sm">
-                <a
-                  href={`https://linkedin.com/in/${personal.social.linkedin}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-accent inline-flex items-center gap-2"
-                >
-                  <Linkedin size={15} aria-hidden="true" />
-                  LinkedIn
-                </a>
-                <a
-                  href={`https://github.com/${personal.social.github}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-accent inline-flex items-center gap-2"
-                >
-                  <Github size={15} aria-hidden="true" />
-                  GitHub
-                </a>
-                <a
-                  href={`mailto:${personal.email}`}
-                  className="link-accent inline-flex items-center gap-2"
-                >
-                  <Mail size={15} aria-hidden="true" />
-                  {personal.email}
-                </a>
-              </div>
-            </aside>
+            <section>
+              <h2 className="section-title">{t('startEvidence')}</h2>
+              <ul className="mt-6">
+                {evidence.map(([label, href]) => (
+                  <li key={href} className="border-t border-line">
+                    <Link
+                      href={href}
+                      className="focus-ring group flex min-h-14 items-center justify-between py-4 text-lg font-bold"
+                    >
+                      {label}
+                      <ArrowRight
+                        size={18}
+                        aria-hidden="true"
+                        className="transition-transform duration-300 group-hover:translate-x-1.5"
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           </div>
-
-          <div className="mt-16 border-t border-line pt-10">
-            <p className="eyebrow mb-4 text-accent">{t('startEvidence')}</p>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {[
-                [t('evidenceCases'), '/#case-studies'],
-                [t('evidenceFindings'), '/findings/'],
-                [t('evidenceResearch'), '/research/'],
-              ].map(([label, href]) => (
-                <Link
-                  key={href}
-                  href={href}
-                  className="focus-ring group flex items-center justify-between rounded-lg border border-line bg-surface/40 px-5 py-4 text-sm font-medium text-fg transition-colors hover:border-line-strong"
-                >
-                  <span>{label}</span>
-                  <ArrowRight size={15} className="text-accent" aria-hidden="true" />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+        </div>
       </main>
     </>
   )

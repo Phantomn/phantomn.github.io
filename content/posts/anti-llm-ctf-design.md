@@ -1,11 +1,7 @@
 ---
-title: Designing CTFs That Target LLMs - The Structural Weaknesses of Transformers
+title: 'Writing CTF challenges that LLMs hate'
 date: 2026-07-31T00:00:00.000Z
-excerpt: >-
-  In an era where LLM agents have started solving CTFs automatically, how do you design a
-  challenge that "machines struggle with but a skilled human solves in a reasonable time"? This
-  organizes the anti-LLM design principles that target the structural limits of transformers -
-  state tracking, carry propagation, tokenization, and context loss.
+excerpt: 'Agents solve CTFs now. So I looked for what transformers are bad at, such as tracking state, carrying digits, splitting tokens and losing context, and turned it into challenges a person can still finish.'
 tags:
   - ctf
   - llm

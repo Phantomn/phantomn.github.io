@@ -1,10 +1,10 @@
 ---
-title: 'Why did two plan reviews miss a dashboard preference that resets on restart?'
+title: 'Two reviews passed. The setting still vanished on restart.'
 date: '2026-12-17'
-excerpt: 'Reopening a settings panel cannot prove that a preference survives restarting the app. Distinguish two reviews that ask the same question from an approval that belongs to an older plan.'
+excerpt: 'Both reviews asked the same question, and neither restarted the app. Which review do you keep, and which approval has gone stale?'
 tags: ['AI Agents', 'Intermediate Review', 'Agent Harness']
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'How AI agents go wrong'
 seriesPart: 17
 seriesLabel: 'Redundant intermediate review'
 ---

@@ -1,13 +1,13 @@
 ---
-title: A record disappeared from the list. Was it archived or deleted?
+title: 'Archived or deleted? The list looks the same.'
 date: '2026-12-17'
-excerpt: The label and list can look identical even when stored state differs. Carry preservation and restore requirements into the test.
+excerpt: 'The button and the list cannot tell you. Carry "can it come back?" from the requirement all the way to the test.'
 tags:
 - ai-agents
 - llm-evaluation
 - software-engineering
 seriesId: ai-agent-failure-modes
-series: AI Agent Failure Modes
+series: 'How AI agents go wrong'
 seriesPart: 6
 seriesLabel: Terminology Consistency
 ---

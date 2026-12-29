@@ -1,8 +1,7 @@
 ---
-title: 'Protostar Wargame Writeup'
+title: 'Protostar, start to finish'
 date: 2019-01-01T00:00:00.000Z
-excerpt: >-
-  Solving the Protostar wargame: stack buffer overflows, format string bugs, heap exploitation, and a network challenge.
+excerpt: 'Stack overflows, format strings, the heap, and one challenge over the network.'
 tags:
   - wargame
   - writeup

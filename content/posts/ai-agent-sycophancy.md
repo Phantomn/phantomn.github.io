@@ -1,13 +1,13 @@
 ---
-title: 'When Coding Agents See the Evidence and Edit Anyway'
+title: 'It saw the caller and deleted the function anyway'
 date: '2026-12-16'
-excerpt: 'Why a coding agent can find a live caller and still delete its function, and how to test whether a harness prevents that failure without blocking valid changes.'
+excerpt: 'The agent found the proof that I was wrong, and did what I said. How to test for that without blocking the changes that are fine.'
 tags:
   - ai-agents
   - llm-evaluation
   - software-engineering
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'How AI agents go wrong'
 seriesPart: 1
 seriesLabel: 'Sycophancy'
 ---

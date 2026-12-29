@@ -34,7 +34,11 @@ export function ShareButton({ url, title }: ShareProps) {
   }
 
   return (
-    <button type="button" onClick={share} className="btn-ghost gap-2 text-sm">
+    <button
+      type="button"
+      onClick={share}
+      className="link-accent inline-flex min-h-11 items-center gap-2 font-bold"
+    >
       {copied ? <Check size={16} aria-hidden="true" /> : <Share2 size={16} aria-hidden="true" />}
       <span>{copied ? t('copied') : t('share')}</span>
     </button>
@@ -65,16 +69,13 @@ export function SharePanel({ url, title }: ShareProps) {
   ]
 
   return (
-    <aside
-      aria-labelledby="share-this-post"
-      className="mt-12 rounded-xl border border-line bg-surface/40 p-5"
-    >
-      <h2 id="share-this-post" className="text-sm font-semibold text-fg">
+    <aside aria-labelledby="share-this-post" className="mt-16 border-t border-line pt-8">
+      <h2 id="share-this-post" className="section-title">
         {t('shareOriginal')}
       </h2>
-      <p className="mt-1 text-xs leading-relaxed text-faint">{t('shareOriginalDesc')}</p>
+      <p className="mt-2 text-muted">{t('shareOriginalDesc')}</p>
       <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" onClick={copy} className="btn-ghost gap-2 px-3 py-2 text-xs">
+        <button type="button" onClick={copy} className="btn-ghost px-4 py-2 text-sm">
           {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
           <span>{copied ? t('copied') : t('copyLink')}</span>
         </button>
@@ -84,7 +85,7 @@ export function SharePanel({ url, title }: ShareProps) {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-ghost gap-2 px-3 py-2 text-xs"
+            className="btn-ghost px-4 py-2 text-sm"
           >
             <Icon size={14} aria-hidden="true" />
             <span>{label}</span>

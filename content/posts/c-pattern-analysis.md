@@ -1,7 +1,7 @@
 ---
-title: "Simple C Pattern Analysis - if/for/while/do-while in Assembly"
+title: 'What an if looks like in assembly'
 date: "2020-12-09"
-excerpt: "Analyzing how C control structures (if-else, for, while, do-while) compile down to x86 assembly"
+excerpt: 'if-else, for, while and do-while, each next to the x86 it turns into.'
 tags: ["reversing", "x86", "assembly", "c", "pattern", "beginner"]
 categories: ["research"]
 authors:

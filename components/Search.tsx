@@ -29,7 +29,7 @@ export function SearchButton({ className = 'h-10 w-10' }: { className?: string }
       onClick={open}
       aria-label={t('searchLabel')}
       aria-haspopup="dialog"
-      className={`focus-ring inline-flex items-center justify-center rounded-md text-muted transition-colors hover:text-fg ${className}`}
+      className={`focus-ring inline-flex items-center justify-center text-muted transition-colors hover:text-fg ${className}`}
     >
       <SearchIcon size={18} aria-hidden="true" />
     </button>
@@ -45,13 +45,11 @@ export function SearchField() {
       type="button"
       onClick={open}
       aria-haspopup="dialog"
-      className="focus-ring flex min-h-11 w-full max-w-xl items-center gap-3 rounded-md border border-line bg-surface/50 px-4 text-left text-base text-muted transition-colors hover:border-line-strong hover:text-fg"
+      className="focus-ring flex min-h-11 w-full max-w-xl items-center gap-3 border-b-2 border-fg pb-1 text-left text-xl text-muted transition-colors hover:text-fg lg:text-2xl"
     >
-      <SearchIcon size={18} aria-hidden="true" className="flex-shrink-0 text-faint" />
+      <SearchIcon size={18} aria-hidden="true" className="flex-shrink-0" />
       <span className="flex-1">{t('searchPlaceholder')}</span>
-      <kbd className="hidden rounded border border-line px-1.5 py-0.5 font-mono text-xs text-faint sm:inline">
-        Ctrl K
-      </kbd>
+      <kbd className="hidden text-sm sm:inline">Ctrl K</kbd>
     </button>
   )
 }
@@ -128,10 +126,10 @@ export function SearchProvider({ children }: { children: ReactNode }) {
         onClick={(event) => {
           if (event.target === event.currentTarget) close()
         }}
-        className="mx-auto mb-auto mt-[12vh] w-[calc(100%-2rem)] max-w-2xl overflow-hidden rounded-xl border border-line bg-surface p-0 text-fg shadow-2xl shadow-black/30 backdrop:bg-black/60"
+        className="mx-auto mb-auto mt-[12vh] w-[calc(100%-2rem)] max-w-2xl overflow-hidden border-2 border-fg bg-bg p-0 text-fg backdrop:bg-bg/85"
       >
-        <div className="flex items-center gap-3 border-b border-line px-4">
-          <SearchIcon size={18} aria-hidden="true" className="flex-shrink-0 text-faint" />
+        <div className="flex items-center gap-3 border-b border-line px-5">
+          <SearchIcon size={18} aria-hidden="true" className="flex-shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -150,19 +148,19 @@ export function SearchProvider({ children }: { children: ReactNode }) {
               setActive(0)
             }}
             onKeyDown={onInputKeyDown}
-            className="min-h-14 w-full border-0 bg-transparent p-0 text-base text-fg placeholder:text-faint focus:outline-none focus:ring-0"
+            className="min-h-16 w-full border-0 bg-transparent p-0 text-xl font-bold text-fg placeholder:font-normal placeholder:text-muted focus:outline-none focus:ring-0"
           />
           <button
             type="button"
             onClick={close}
             aria-label={t('searchClose')}
-            className="focus-ring inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:text-fg"
+            className="focus-ring inline-flex h-11 w-11 flex-shrink-0 items-center justify-center text-muted transition-colors hover:text-fg"
           >
             <X size={18} aria-hidden="true" />
           </button>
         </div>
 
-        <div role="status" className="px-4 text-sm text-muted">
+        <div role="status" className="px-5 text-muted">
           {status === 'loading' && (
             <p className="flex items-center gap-2 py-4">
               <Loader2 size={14} aria-hidden="true" className="animate-spin" />
@@ -190,7 +188,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
           id={listId}
           role="listbox"
           aria-label={t('searchLabel')}
-          className={`max-h-[56vh] overflow-y-auto overscroll-contain ${results.length > 0 ? 'p-2' : ''}`}
+          className={`max-h-[56vh] overflow-y-auto overscroll-contain ${results.length > 0 ? '' : ''}`}
         >
           {results.map((entry, index) => {
             const localized = locale === 'ko' ? entry.ko : undefined
@@ -204,14 +202,17 @@ export function SearchProvider({ children }: { children: ReactNode }) {
                 href={`/blog/${entry.slug}`}
                 onClick={close}
                 onMouseMove={() => setActive(index)}
-                className={`flex items-baseline gap-3 rounded-md px-3 py-3 ${
-                  index === active ? 'bg-accent/10 text-fg' : 'text-muted'
+                className={`flex items-baseline gap-4 border-t border-line px-5 py-3.5 first:border-t-0 ${
+                  index === active ? 'bg-fg text-bg' : 'text-fg'
                 }`}
               >
-                <span className="w-16 flex-shrink-0 font-mono text-xs uppercase text-muted">
+                <span className="w-14 flex-shrink-0 text-sm opacity-75">
                   {t(`searchType.${entry.type}`)}
                 </span>
-                <span data-translate={localized ? undefined : true} className="text-sm font-medium">
+                <span
+                  data-translate={localized ? undefined : true}
+                  className="font-bold leading-snug"
+                >
                   {localized?.title ?? entry.title}
                 </span>
               </Link>
@@ -220,7 +221,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
         </div>
 
         {results.length > 0 && (
-          <p className="hidden gap-4 border-t border-line px-4 py-2 font-mono text-xs text-faint sm:flex">
+          <p className="hidden gap-4 border-t border-line px-5 py-2.5 text-sm text-muted sm:flex">
             <span>↑↓ {t('searchKeyMove')}</span>
             <span>Enter {t('searchKeyOpen')}</span>
             <span>Esc {t('searchKeyClose')}</span>

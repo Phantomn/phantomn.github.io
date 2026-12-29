@@ -1,9 +1,7 @@
 ---
-title: 'RITSEC 2021: baby WASM'
+title: 'baby WASM: reading WebAssembly for a flag'
 date: 2021-04-10T00:00:00.000Z
-excerpt: >-
-  A writeup for RITSEC CTF 2021's baby WASM challenge, covering WebAssembly
-  bytecode reversing, the WASM memory model, and flag extraction.
+excerpt: 'RITSEC CTF 2021. The bytecode, how WASM lays out memory, and the flag hiding in it.'
 tags:
   - ctf
   - writeup

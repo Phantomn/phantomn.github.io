@@ -1,10 +1,10 @@
 ---
-title: 'The coding agent checked a CSV export twice. What did delegation add?'
+title: 'Two agents read the same line. That is one piece of evidence.'
 date: '2026-12-17'
-excerpt: 'Two reads of the same exporter give one evidence item. Separate web and CLI exporters need separate checks. Measure what delegation adds before requiring it.'
+excerpt: 'If the web and the CLI build their CSVs separately, two checks help. If both agents read one exporter, the second only cost money.'
 tags: [ai-agents, subagents, agent-harness]
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'How AI agents go wrong'
 seriesPart: 19
 seriesLabel: 'Mandatory delegation and coordination overhead'
 ---

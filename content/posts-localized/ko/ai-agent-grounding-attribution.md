@@ -1,13 +1,13 @@
 ---
-title: 코드 인용은 맞는데, 재시도 횟수는 왜 확인할 수 없을까?
+title: '링크는 맞는데 답은 증명되지 않았어요'
 date: '2026-12-17'
-excerpt: 내보내기 호출의 30초 설정과 재시도 횟수를 분리해, 출처만 고칠 때와 답 자체를 고칠 때를 가른다.
+excerpt: '코드에는 30초 제한이 있어요. 재시도 이야기는 없고요. 출처를 고칠 때와 답을 고칠 때를 나눠 봐요.'
 tags:
 - ai-agents
 - llm-evaluation
 - software-engineering
 seriesId: ai-agent-failure-modes
-series: AI Agent Failure Modes
+series: 'AI 에이전트는 이렇게 틀려요'
 seriesPart: 5
 seriesLabel: 근거 연결과 출처 귀속
 ---

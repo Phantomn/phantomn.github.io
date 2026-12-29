@@ -1,9 +1,7 @@
 ---
-title: 'Offensive Security Toolkit: Binary Exploitation & Firmware Analysis Reference'
+title: 'Commands I kept looking up'
 date: 2022-03-08T00:00:00.000Z
-excerpt: >-
-  A practical reference for binary exploitation and firmware analysis work: extracting shellcode, finding libc /bin/sh addresses, pwn compilation flags, BinDiff
-  installation, fixing binwalk/sasquatch errors, and AFL crash triage.
+excerpt: 'Pulling out shellcode, finding /bin/sh in libc, compiler flags for pwn, installing BinDiff, fixing binwalk and sasquatch errors, sorting AFL crashes.'
 tags:
   - binary-exploitation
   - firmware

@@ -24,11 +24,17 @@ const frontmatter = (file) => {
   return m ? (load(m[1]) ?? {}) : {}
 }
 
-// 직접 쓴 한국어판이 있으면 그 제목과 요약도 넣어 한국어로도 찾게 한다.
+const KO_TITLES = JSON.parse(
+  fs.readFileSync(path.join(process.cwd(), 'data', 'source', 'post-titles.ko.json'), 'utf-8'),
+)
+
+// 한국어 제목과 요약도 넣어 한국어로도 찾게 한다. 한국어판이 있으면 그 머리말, 없으면 제목 목록에서 읽는다.
 function koreanMeta(f) {
   const file = path.join(KO_DIR, f)
-  if (!fs.existsSync(file)) return {}
-  const { title, excerpt } = frontmatter(file)
+  const { title, excerpt } = fs.existsSync(file)
+    ? frontmatter(file)
+    : (KO_TITLES[f.replace(/\.mdx?$/, '')] ?? {})
+  if (!title) return {}
   return { ko: { title: title ?? '', description: excerpt ?? '' } }
 }
 

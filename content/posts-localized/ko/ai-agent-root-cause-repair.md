@@ -1,12 +1,12 @@
 ---
-title: '프로젝트 이름을 바꿨는데 이전 이름이 보인다면, 어디서 값이 어긋났을까?'
+title: '이름을 바꿨는데 옛 이름이 그대로 있어요'
 date: '2026-12-17'
-excerpt: '저장소·공유 캐시·화면의 값을 한 번의 실행에서 대조한다. 화면만 고쳐서는 쓰기 실패나 오래된 읽기 문제가 남을 수 있다.'
+excerpt: '저장소, 공유 캐시, 화면. 셋 중 하나가 옛 이름을 붙들고 있어요. 화면만 고치면 저장에 실패한 사실은 계속 숨어 있어요.'
 tags: ['AI Agents', 'Root Cause Analysis', 'Program Repair']
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'AI 에이전트는 이렇게 틀려요'
 seriesPart: 11
-seriesLabel: 'Symptom-Level Repair'
+seriesLabel: '증상만 고치기'
 ---
 
 프로젝트 이름을 바꿨는데 목록에는 옛 이름이 남았다. 에이전트가 저장 직후 현재 행에 새 이름을 덮어쓰면 데모는 성공처럼 보인다. 그런데 새 탭에서 목록을 열거나 CSV를 내려받으면 옛 이름이 다시 나온다. 화면 코드가 수정 대상인지 알려면, 같은 프로젝트와 실행에서 어느 구성요소가 처음 잘못된 값을 만들었는지 따라가야 한다.

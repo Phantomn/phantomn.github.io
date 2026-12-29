@@ -1,10 +1,10 @@
 ---
-title: 'Every SPEC Review Finds Something New. When Should Editing End?'
+title: 'Every review finds something new. When is it done?'
 date: '2026-12-17'
-excerpt: 'Trace one restore deadline to distinguish repeated criticism from a real regression. A round limit controls cost; evidence on the reviewed revision decides whether a finding closes.'
+excerpt: 'I follow one restore deadline through the rounds. A limit on rounds only caps the cost. What closes a finding is evidence on the version you reviewed.'
 tags: ['AI Agents', 'Iterative Refinement', 'Specification Review']
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'How AI agents go wrong'
 seriesPart: 14
 seriesLabel: 'Non-Convergence in Iterative Review'
 ---

@@ -1,10 +1,10 @@
 ---
-title: 'CSV 4개를 내보냈다는데, 왜 3개만 열릴까?'
+title: '4개를 내보냈다는데 3개만 열려요'
 date: '2026-12-17'
-excerpt: '작업 접수, 작업 종료, 파일 검증은 서로 다른 신호다. 네 번째 CSV가 나오지 않은 두 경로를 비교해 에이전트가 언제 멈추고 무엇을 보고해야 하는지 구분한다.'
+excerpt: '"접수했어요", "끝났어요", "확인했어요"는 서로 다른 말이에요. 네 번째 CSV가 나오지 않은 두 실행을 따라가면서, 에이전트가 언제 멈추고 무엇까지 말해도 되는지 봐요.'
 tags: ['AI Agents', 'False Success', 'Agent Harness']
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'AI 에이전트는 이렇게 틀려요'
 seriesPart: 13
 seriesLabel: '조기 종료와 허위 완료'
 ---

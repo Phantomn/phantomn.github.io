@@ -1,10 +1,7 @@
 ---
-title: 'Reversing.kr: Easy Series Writeups'
+title: 'Reversing.kr, the Easy ones'
 date: 2019-06-01T00:00:00.000Z
-excerpt: >-
-  Writeups for Reversing.kr's Easy series -- Easy CrackMe, Easy ELF, Easy
-  Keygen, Easy Unpack, and Replace -- solved through static and dynamic
-  analysis.
+excerpt: 'Easy CrackMe, Easy ELF, Easy Keygen, Easy Unpack and Replace, solved by reading and by running.'
 tags:
   - wargame
   - writeup

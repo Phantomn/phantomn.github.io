@@ -1,9 +1,7 @@
 ---
-title: 'HTTP Request Smuggling: CL.TE and TE.CL Attack Techniques'
+title: 'Two servers, two ideas of where a request ends'
 date: 2021-01-01T00:00:00.000Z
-excerpt: >-
-  Analysis of HTTP Request Smuggling (HTTP DeSync Attack): how CL.TE and TE.CL deserialization
-  vulnerabilities bypass frontend security controls and poison the backend request queue
+excerpt: "CL.TE and TE.CL. When the front end and the back end disagree, the rest of my request becomes the start of someone else's."
 tags:
   - http
   - request-smuggling

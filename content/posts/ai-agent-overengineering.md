@@ -1,10 +1,10 @@
 ---
-title: 'When does a CSV export button need a plugin system?'
+title: 'When does an export button need plugins?'
 date: '2026-12-17'
-excerpt: 'Compare what a design must maintain with what users need today. Two export paths can produce the same file while introducing very different ways to fail.'
+excerpt: 'Both designs produce the same CSV. One of them comes with settings to keep and new ways to break.'
 tags: ['AI Agents', 'Overengineering', 'Agent Harness']
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'How AI agents go wrong'
 seriesPart: 10
 seriesLabel: 'Overengineering'
 ---

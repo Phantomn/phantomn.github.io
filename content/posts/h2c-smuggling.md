@@ -1,9 +1,7 @@
 ---
-title: 'H2C Smuggling: Bypassing Reverse Proxies via HTTP/2 Cleartext Upgrade'
+title: 'H2C smuggling: past the proxy with one upgrade'
 date: 2021-03-01T00:00:00.000Z
-excerpt: >-
-  The H2C Smuggling technique: abusing the HTTP/2 cleartext upgrade to bypass reverse proxy
-  access controls and reach internal endpoints
+excerpt: 'Ask for HTTP/2 in cleartext, and the reverse proxy stops looking. Now the internal endpoints are in reach.'
 tags:
   - http2
   - h2c

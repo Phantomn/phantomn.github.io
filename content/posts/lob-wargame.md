@@ -1,8 +1,7 @@
 ---
-title: 'Lord of Buffer Overflow (LOB) Wargame: Gate -> Iron_golem -> Dark_eyes'
+title: 'LOB: from Gate to Dark_eyes'
 date: 2019-06-01T00:00:00.000Z
-excerpt: >-
-  Progressing through the LOB (Lord of Buffer Overflow) wargame: Gate (basic BOF), Iron_golem (partial RELRO bypass), Dark_eyes (NX + ASLR) - tracing the evolution of Linux exploitation techniques.
+excerpt: 'Lord of Buffer Overflow, three stops. Gate is a plain overflow, Iron_golem gets past partial RELRO, and Dark_eyes adds NX and ASLR.'
 tags:
   - wargame
   - writeup

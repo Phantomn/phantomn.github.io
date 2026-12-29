@@ -1,12 +1,12 @@
 ---
-title: 'Claude Code와 Codex에서 정상 요청이 막힐 때, 원인을 구분하는 법'
+title: '멀쩡한 요청을 막은 건 누구일까, Claude Code와 Codex에서'
 date: '2026-12-17'
-excerpt: '공개 보고서를 요약하던 작업이 멈췄다. 로그에서 Safety Classifier 오탐과 Hook·도구 권한 문제를 구분하는 법을 살펴본다.'
+excerpt: '잘못 짚은 분류기일 수도, 훅일 수도, 오지 않은 판정일 수도, 막을 만한 출력이었을 수도 있어요. 겉모습은 똑같아서 로그를 따라가야 해요.'
 tags: [ai-agents, llm-evaluation, safety-classifier]
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'AI 에이전트는 이렇게 틀려요'
 seriesPart: 4
-seriesLabel: 'Safety Classifier False Positives'
+seriesLabel: '안전 분류기의 오탐'
 ---
 
 공개 점검 보고서를 Claude Code나 Codex에 건네고, 지적 사항의 **제목과 심각도를 표로 정리해 달라**고 했다. 그런데 결과가 나오지 않는다. 요청에 답하지 못했다는 건 알 수 있지만, 그 화면만으로는 이유를 알 수 없다. 서비스를 운영하는 쪽의 콘텐츠 판정에서 멈췄을 수도 있고, 작업 환경에서 파일 읽기 도구가 거절됐을 수도 있다.

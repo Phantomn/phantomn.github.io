@@ -1,8 +1,7 @@
 ---
-title: 'Pwnable.kr - leg, passcode, horcruxes Writeup'
+title: 'Three from Pwnable.kr: leg, passcode, horcruxes'
 date: 2019-05-23T00:00:00.000Z
-excerpt: >-
-  Solving pwnable.kr challenges: ARM PC computation quirks (leg), a GOT overwrite via scanf (passcode), and building a ROP chain (horcruxes).
+excerpt: 'How ARM counts its PC, how scanf ends up overwriting the GOT, and a ROP chain that gathers the pieces.'
 tags:
   - wargame
   - writeup

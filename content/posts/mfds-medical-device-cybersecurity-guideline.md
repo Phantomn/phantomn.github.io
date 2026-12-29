@@ -1,12 +1,7 @@
 ---
-title: "Reading the MFDS Medical Device Cybersecurity Guideline - Guidance No. 0995-05"
+title: "Reading Korea's medical device security guideline"
 date: 2026-07-30T00:00:00.000Z
-excerpt: >-
-  An explanation of the MFDS medical device cybersecurity approval/review guideline
-  (Guidance No. 0995-05, 2025.01.10) on the basis of IEC 62443-4-2. It organizes,
-  from the perspective of regulatory practitioners and developers, the structure of
-  the 35 requirements across 6 categories, the mapping to the IEC 62443 FR/CR system,
-  the approval submission requirements, and the transition schedule before and after revision.
+excerpt: 'Guidance No. 0995-05 (2025.01.10) from the MFDS, read next to IEC 62443-4-2. 35 requirements in 6 groups, what to submit, and what changes when.'
 tags:
   - medical-device
   - iec-62443

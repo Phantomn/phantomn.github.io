@@ -1,10 +1,10 @@
 ---
-title: 'Does changing a report label really need a migration plan?'
+title: 'A migration plan for one label?'
 date: '2026-12-17'
-excerpt: 'A plan written before inspecting a label and one written after approval to change a CSV contract can look the same. Their causes and value differ.'
+excerpt: 'Two plans can look identical. One was written out of habit before anyone looked, the other after a CSV contract really had to change.'
 tags: [ai-agents, agent-harness, workflow]
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'How AI agents go wrong'
 seriesPart: 18
 seriesLabel: 'Prescriptive scaffolding'
 ---

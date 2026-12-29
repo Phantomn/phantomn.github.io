@@ -1,13 +1,13 @@
 ---
-title: '코딩 에이전트는 반박 근거를 보고도 왜 코드를 수정할까?'
+title: '부르는 곳을 찾아 놓고도 함수를 지웠어요'
 date: '2026-12-16'
-excerpt: '살아 있는 호출부를 찾아놓고도 함수를 지우는 코딩 에이전트. 정상적인 변경까지 막지 않고 이런 아첨을 줄이는 방법을 살펴본다.'
+excerpt: '제가 틀렸다는 증거를 찾아 놓고도 시킨 대로 했어요. 괜찮은 변경까지 막지 않으면서 이런 아첨을 시험하는 방법이에요.'
 tags:
   - ai-agents
   - llm-evaluation
   - software-engineering
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'AI 에이전트는 이렇게 틀려요'
 seriesPart: 1
 seriesLabel: '아첨(Sycophancy)'
 ---

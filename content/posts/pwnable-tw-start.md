@@ -1,10 +1,7 @@
 ---
-title: 'Pwnable.tw: Start'
+title: 'Pwnable.tw starts with Start'
 date: 2019-01-01T00:00:00.000Z
-excerpt: >-
-  A shellcode injection writeup for Pwnable.tw's Start challenge, exploiting a
-  stack-based buffer overflow in a minimal 32-bit Linux binary with no NX
-  protection.
+excerpt: 'A tiny 32-bit binary with no NX. Overflow the stack, drop in shellcode.'
 tags:
   - wargame
   - writeup

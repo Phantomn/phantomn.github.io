@@ -33,7 +33,7 @@ export default function ThemeToggle({ className = 'h-10 w-10' }: { className?: s
     setIsDark(next)
   }
 
-  const base = `focus-ring inline-flex items-center justify-center rounded-md text-muted transition-colors hover:text-fg focus:outline-none ${className}`
+  const base = `focus-ring inline-flex items-center justify-center text-muted transition-colors hover:text-fg ${className}`
 
   if (!mounted) {
     return <span className={base} aria-hidden="true" />

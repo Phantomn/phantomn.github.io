@@ -1,7 +1,7 @@
 ---
-title: 'CTF 2019 oob-v8: V8 Out-of-Bounds Read/Write Exploit'
+title: 'oob-v8: one step past the array'
 date: 2019-06-01T00:00:00.000Z
-excerpt: 'A step-by-step breakdown of a V8 OOB exploit: type confusion, addrOf/fakeObj primitives, and WASM RWX shellcode execution'
+excerpt: 'The array lets you read and write one place too far. That is enough for type confusion, addrOf and fakeObj, and shellcode in a WASM RWX page.'
 tags:
   - ctf
   - v8

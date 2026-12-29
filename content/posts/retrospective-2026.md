@@ -1,7 +1,7 @@
 ---
-title: '2026 in Review: A New Job, and a Year of Handing Work to Agents'
+title: '2026: I changed jobs and handed my work to agents'
 date: '2026-12-26'
-excerpt: 'I left a company after more than five years to become a vulnerability researcher, and did most of my work through AI agents. A look back, from the records, at a year of 4 CVEs, 45 posts, and 3 days off out of 217.'
+excerpt: 'After more than 5 years I left the company and became a vulnerability researcher, with AI agents doing much of the work beside me. 4 CVEs, 45 posts, and 3 days off out of 217, told from the records.'
 tags:
   - retrospective
   - vulnerability-research

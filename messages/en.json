@@ -7,72 +7,66 @@
     "switchToKorean": "Switch to Korean",
     "switchToEnglish": "Switch to English",
     "breadcrumb": "Breadcrumb",
-    "siteTitle": "{name} - Vulnerability Research & OT/ICS Security"
+    "siteTitle": "{name} - takes things apart to find vulnerabilities",
+    "pauseMotion": "Stop the motion",
+    "resumeMotion": "Start the motion"
   },
   "nav": {
-    "caseStudies": "Case Study",
+    "works": "Work",
+    "findings": "Vulnerabilities",
+    "blog": "Writing",
     "about": "About",
-    "research": "Research",
-    "findings": "Findings",
-    "exercises": "Exercises",
-    "blog": "Blog",
-    "recruiters": "for Recruiter",
+    "research": "All 29 projects",
+    "recruiters": "For recruiters",
     "home": "Home",
-    "primary": "Primary navigation",
-    "openMenu": "Open navigation menu",
-    "closeMenu": "Close navigation menu",
-    "github": "GitHub profile",
-    "twitter": "X profile",
-    "linkedin": "LinkedIn profile"
+    "primary": "Main menu",
+    "openMenu": "Open the menu",
+    "closeMenu": "Close the menu"
   },
   "findings": {
-    "eyebrow": "Findings",
-    "title": "Findings",
-    "intro": "The index behind the Case Study. Every entry links to a public artifact (a CVE record, advisory, or merged fix) or, for masked platform disclosures, to my own writeup.",
-    "archiveEyebrow": "Disclosure archive",
-    "archiveHeading": "{cves} CVEs + {fves} masked platform disclosures (FVE)",
-    "archiveDetail": "{memory} memory-corruption, {oob} out-of-bounds read, {injection} injection/command-execution, {auth} authentication/access-control, and {logic} logic/denial-of-service findings.",
-    "exploreLedger": "View all {count}",
-    "privateNote": "Bug-bounty submissions and client-security reports are disclosed privately by default; this is the subset with public artifacts. More on <github>GitHub</github>.",
-    "recentHeading": "{count} most recent"
-  },
-  "caseStudies": {
-    "eyebrow": "Case Study",
-    "title": "Case Study",
-    "intro": "{count} cases - what was at stake, how it was approached, and what remained.",
-    "stakes": "Background",
-    "approach": "Approach",
-    "result": "Result",
-    "demonstrates": "Role & period",
-    "whereThisFits": "Where this fits",
-    "whereThisFitsBody": "Looking for someone who can run assessments like these?",
-    "recruiterBrief": "for Recruiter"
+    "title": "Vulnerabilities",
+    "heading": "{cves} with a CVE number",
+    "together": "Most of them were found together: {kernel} in the Linux kernel with a five-person BoB team, {router} in routers with the CoreSecurity research team.",
+    "joint": "The MariaDB one was found by my colleague Daesik Bae, and I helped analyse and reproduce it. The {solo} in llama.cpp I did alone.",
+    "masked": "Another {fves} went to a bug bounty platform (FVE). I am not allowed to say more about those.",
+    "legend": "One bar is one vulnerability and its height is the CVSS score. Filled bars I found alone, outlined ones with others.",
+    "all": "See all {count}",
+    "groups": {
+      "Kernel": {
+        "label": "Linux kernel",
+        "who": "with a five-person BoB team"
+      },
+      "IoT": {
+        "label": "Routers",
+        "who": "with the CoreSecurity team"
+      },
+      "Database": {
+        "label": "MariaDB",
+        "who": "found by a colleague, analysed together"
+      },
+      "LLM": {
+        "label": "llama.cpp",
+        "who": "alone"
+      },
+      "Web": {
+        "label": "Undisclosed (FVE)",
+        "who": "alone, details withheld"
+      }
+    }
   },
   "research": {
-    "eyebrow": "Research",
-    "title": "Security Research",
-    "intro": "Current focus areas - Bug Hunting, OT/ICS security (related to IEC 62443), and vulnerability research with AI.",
-    "allAreas": "All research areas",
-    "viewArchive": "View the full archive",
-    "moreFromTo": "{count} more, from {first} to {last}",
-    "archiveMetaTitle": "Research Archive",
-    "archiveMetaDescription": "The complete archive of security research areas: OT/ICS (IEC 62443) security, IoT and medical device security, LLM inference engine vulnerability research, and cyber range development.",
-    "archiveEyebrow": "Research",
-    "archiveTitle": "Research Archive",
-    "archiveBody": "From OT/ICS threat modeling and Achilles certification tooling to LLM inference engine (llama.cpp) vulnerability research, IoT and medical device security, and cyber range/DFIR training system development - every research area to date."
-  },
-  "exercises": {
-    "eyebrow": "Exercises",
-    "title": "Cyber Attack/Defence exercises",
-    "intro": "International and national cyber Attack/Defence exercises, as a Blue team operator and a Green team challenge developer."
+    "title": "All {count} projects",
+    "plain": "All {count} projects",
+    "intro": "Everything I have been paid or trusted to do since 2020, by field. The ones with a picture have their own page.",
+    "metaDescription": "All {count} projects by Seungpyo Hong, by field: industrial control systems, IoT, vulnerability research, cyber exercises, medical devices, financial services and consulting.",
+    "jump": "Jump to a field",
+    "exercises": "Cyber exercises",
+    "exercisesIntro": "Sometimes on the defending side, sometimes writing the problems."
   },
   "writing": {
-    "eyebrow": "Writing",
-    "title": "Recent Writing",
-    "intro": "Notes on vulnerability research.",
-    "allPosts": "All posts",
-    "feedNote": "New writeups land in the feed first -",
-    "subscribeRss": "subscribe via RSS"
+    "title": "Writing",
+    "intro": "What I took apart, and the notes from doing it.",
+    "allPosts": "All {count} posts"
   },
   "terms": {
     "metaTitle": "Disclaimer",
@@ -89,37 +83,31 @@
     "questionsBody": "If anything here seems wrong or you have questions about this site, email me at:"
   },
   "notFound": {
-    "eyebrow": "404 - Page not found",
-    "title": "Page not found",
-    "body": "This URL doesn't resolve - likely an old link from the previous version of this site. The content is still here; it just moved.",
+    "title": "Nothing here",
+    "body": "I opened this address and it was empty. It may be an old link from before the site moved. The things themselves are still around.",
     "destinations": {
-      "findings": {
-        "title": "Security findings & disclosures",
-        "description": "The complete CVE ledger, vulnerability disclosure records, and recent merged fixes."
+      "works": {
+        "title": "Things I did",
+        "description": "Seven projects, each with a picture you can move."
       },
-      "research": {
-        "title": "Research archive",
-        "description": "Current and historical research themes across OT/ICS, IoT, and LLM inference engines."
+      "findings": {
+        "title": "Vulnerabilities",
+        "description": "Every one, with who found it."
       },
       "blog": {
-        "title": "Blog",
-        "description": "Technical writing on OT/ICS security, IoT, cyber ranges, and vulnerability research."
+        "title": "Writing",
+        "description": "What I took apart and what I learned."
       }
     },
-    "lookingFor": "Looking for something specific that used to live here?",
-    "emailMe": "Email me",
-    "pointYou": "and I'll point you to it."
+    "lookingFor": "Still looking for something that used to be here?",
+    "emailMe": "Write to me",
+    "pointYou": "and I will tell you where it went."
   },
   "ledger": {
-    "summaryHeading": "Disclosure summary",
-    "publishedCves": "published CVEs",
-    "maskedFves": "masked disclosures (FVE)",
-    "pending": "awaiting ID",
-    "groups": "research groups",
-    "noteHeading": "CVE record, advisory, and public finding are different labels",
-    "noteBody": "A CVE is the public vulnerability record. A vendor may separately publish an advisory, and some findings are documented only in a patch or issue without a CVE. This ledger counts {cves} assigned records as CVE disclosures and keeps {fves} platform-masked disclosures (FVE) separate. Severity is never inferred from an identifier.",
-    "itemCount": "{count, plural, one {# disclosure} other {# disclosures}}",
-    "impact": "Impact",
+    "summaryHeading": "By kind",
+    "noteHeading": "What counts as one here",
+    "noteBody": "I count the {cves} with a CVE number as CVEs. The {fves} that a platform keeps masked (FVE) are listed apart, because all I can show is the number. A severity is only written down when the record has one.",
+    "itemCount": "{count, plural, one {# entry} other {# entries}}",
     "cvss": "CVSS {score} ({severity})",
     "severity": {
       "low": "low",
@@ -128,101 +116,77 @@
       "critical": "critical"
     },
     "proofOfConcept": "Proof of concept",
-    "additionalEyebrow": "Public, without a CVE",
-    "additionalTitle": "Additional findings",
+    "additionalTitle": "Public, without a CVE",
     "categories": {
       "memoryCorruption": {
         "label": "Memory corruption",
-        "detail": "Kernel and parser heap/buffer overflow paths"
+        "detail": "Writing past where the kernel or a parser meant to stop"
       },
       "outOfBoundsReads": {
         "label": "Out-of-bounds read",
-        "detail": "Packet and protocol-parser bounds failures"
+        "detail": "Reading past the end because a length was not checked"
       },
       "injectionOrRce": {
-        "label": "Injection / command execution",
-        "detail": "Command and argument injection paths"
+        "label": "Injection and command execution",
+        "detail": "Input that ends up running as a command"
       },
       "authOrAccessControl": {
-        "label": "Authentication / access control",
-        "detail": "Authentication bypass and access-control flaws"
+        "label": "Authentication and access control",
+        "detail": "Doors that open without the right key"
       },
       "logicOrDos": {
-        "label": "Logic / denial of service",
-        "detail": "Validation or abort paths with availability impact"
+        "label": "Logic and denial of service",
+        "detail": "A missing check that lets one request stop the service"
       },
       "unclassified": {
         "label": "Unclassified",
-        "detail": "Items whose upstream CWE is unknown"
+        "detail": "The original record names no CWE"
       }
     }
   },
   "findingsPage": {
-    "metaTitle": "Security Findings & Disclosures",
-    "metaDescription": "Public security work by Seungpyo Hong: {cves} CVE-backed disclosures plus recent upstream fixes, advisories, and research.",
-    "eyebrow": "Evidence archive",
-    "title": "Security Findings & Disclosures",
-    "intro": "The complete public record behind the portfolio: assigned CVEs, platform-masked disclosures (FVE), and per-project ledgers in a form that is searchable and linkable.",
-    "provenance": "Restored from the pre-migration snapshot and cross-checked against the official CVE record corpus. The Linux kernel filesystem CVEs are from a Best of the Best (BoB) team project; the proof-of-concept code lives in the team repository. The router CVEs are from the CoreSecurity OT Research Team.",
-    "cveCorpus": "Official CVE record corpus"
+    "metaTitle": "Every vulnerability",
+    "metaDescription": "All {cves} CVEs and the undisclosed platform reports by Seungpyo Hong, with who found what and links to the public records.",
+    "title": "All {count}, one by one",
+    "intro": "Pick a number and you get the public record or my own write-up. Where I worked in a team, it says so.",
+    "provenance": "I checked this list against the official CVE records. The Linux kernel ones came out of a Best of the Best (BoB) team project, and the proof-of-concept code is in the team repository. The router ones belong to the CoreSecurity OT research team.",
+    "cveCorpus": "The official CVE records"
   },
   "footer": {
-    "tagline": "I take apart systems that ship - kernels, industrial devices, firmware - and turn the flaws into reproducible evidence.",
-    "quickLinks": "Quick Links",
-    "resources": "Resources",
-    "openSource": "Open Source",
-    "rssFeed": "RSS Feed",
-    "llmIndex": "LLM index",
-    "email": "Email",
-    "rights": "All rights reserved.",
+    "rss": "RSS",
+    "llmIndex": "Index for LLMs",
     "privacy": "Privacy",
     "disclaimer": "Disclaimer",
-    "builtWith": "Built with Next.js & Tailwind CSS"
-  },
-  "contact": {
-    "eyebrow": "Work with me",
-    "title": "Choose the shortest path",
-    "intro": "Now I'm a vulnerability researcher at Doverunner, where I also build a Vulnerability Assessment and Penetration Testing (VAPT) framework. I'm always happy to talk about hard security problems.",
-    "hiring": {
-      "eyebrow": "for Recruiter",
-      "title": "Evaluate role fit quickly",
-      "description": "A concise recruiter brief with current focus areas, selected evidence, experience, working model, and links to the CV and professional profiles.",
-      "cta": "Open recruiter brief"
-    },
-    "firstNote": "No formality needed for a first, non-confidential note."
+    "email": "Email",
+    "menu": "More pages"
   },
   "recruiterBrief": {
-    "metaTitle": "Recruiter Brief",
-    "metaDescription": "Recruiter brief for Seungpyo Hong: OT/ICS, IoT and medical device security, Linux kernel and LLM inference-engine vulnerability research, and web/app penetration testing.",
-    "ogDescription": "A concise hiring-team view of role fit, current focus, public evidence, experience, and contact.",
-    "eyebrow": "for Recruiter",
-    "title": "I find vulnerabilities in systems that ship, and prove them with exploits",
-    "lead": "Now I'm a vulnerability researcher at Doverunner, where I also build a Vulnerability Assessment and Penetration Testing (VAPT) framework. I'm always happy to talk about hard security problems. This page is the shortest route through the evidence.",
-    "downloadCv": "Download resume (PDF)",
-    "startConversation": "Start a conversation",
-    "statFindings": "Findings",
-    "statCves": "CVE",
-    "statAreas": "research areas",
-    "statExercises": "cyber exercises",
-    "mandates": "Relevant mandates",
+    "metaTitle": "For recruiters",
+    "metaDescription": "One page on Seungpyo Hong for hiring teams: what to hand over, where the evidence is, experience and contact.",
+    "ogDescription": "What to hand over, where the evidence is, experience and contact, on one page.",
+    "title": "If you are hiring",
+    "lead": "I work as a vulnerability researcher at Doverunner, where I also build a framework for vulnerability assessment and penetration testing (VAPT). You are probably short of time, so everything is on this one page.",
+    "downloadCv": "Resume (PDF)",
+    "startConversation": "Send a mail",
+    "mandates": "What you can hand me",
     "focus": {
-      "otIcs": "OT/ICS security (related to IEC 62443) and industrial device assessment and certification testing",
-      "iotFirmware": "IoT and firmware vulnerability research, reverse engineering, and exploit development",
-      "kernelBinary": "Linux kernel and binary vulnerability research and fuzzing",
-      "webLlm": "Web/app penetration testing and LLM inference-engine security"
+      "otIcs": "Industrial control systems: assessments and certification tests along IEC 62443",
+      "iotFirmware": "IoT and firmware: pulling it out, reversing it, and proving the flaw with an exploit",
+      "kernelBinary": "Linux kernel and binaries: fuzzing and vulnerability research",
+      "webLlm": "Web and app penetration testing, and the security of LLM inference engines"
     },
-    "experience": "Experience",
-    "atAGlance": "At a glance",
-    "currentRole": "Current role",
-    "workingModel": "Working model",
-    "education": "Education",
-    "availability": "Availability",
-    "availabilityBody": "Selective conversations; timing and fit discussed directly.",
-    "startEvidence": "Start with the evidence",
-    "evidenceCases": "Case Study",
-    "evidenceFindings": "Security findings",
-    "evidenceResearch": "Research archive",
-    "mailSubject": "Role conversation"
+    "experience": "Where I have been",
+    "atAGlance": "In short",
+    "currentRole": "Now",
+    "workingModel": "Based in",
+    "education": "School",
+    "availability": "Open to talk?",
+    "availabilityBody": "If it is an interesting problem, yes. Timing and fit are easier to settle by talking.",
+    "startEvidence": "Check for yourself",
+    "evidenceCases": "7 projects with pictures",
+    "evidenceFindings": "All {count} vulnerabilities",
+    "evidenceResearch": "All {count} projects",
+    "mailSubject": "About a role"
   },
   "privacy": {
     "metaTitle": "Privacy",
@@ -245,44 +209,43 @@
     "changesBody": "If the data collected here changes, this page will be updated first, with a new date above."
   },
   "blog": {
-    "eyebrow": "Blog",
-    "heading": "Security Research Blog",
-    "intro": "Field notes on vulnerability research, penetration testing, and the security of OT/ICS and IoT systems.",
+    "eyebrow": "Writing",
+    "heading": "Writing",
+    "intro": "What I took apart, what I got wrong, and how I found out.",
     "searchLabel": "Search posts",
-    "searchPlaceholder": "Search posts...",
-    "noResults": "No matching posts.",
-    "filterByCollection": "Filter by collection",
-    "allPosts": "All posts",
+    "searchPlaceholder": "Search the posts",
+    "noResults": "Nothing matches. Try a shorter word.",
+    "filterByCollection": "Choose a subject",
+    "allPosts": "Everything",
     "startHere": "Start here",
-    "subscribeRss": "Subscribe via RSS",
-    "onThisPage": "On this page",
+    "subscribeRss": "Subscribe by RSS",
+    "onThisPage": "In this post",
     "tableOfContents": "Table of contents",
-    "relatedPosts": "Related Posts",
+    "relatedPosts": "Read next",
     "copyLink": "Copy link",
     "copied": "Copied",
     "share": "Share",
     "shareLinkedin": "Share on LinkedIn",
     "shareX": "Post to X",
     "submitHN": "Submit to Hacker News",
-    "shareOriginal": "Share the original article",
-    "shareOriginalDesc": "Use the canonical source and original title; no tracking parameters are added.",
-    "nextStep": "Next step",
-    "nextStepDesc": "Hiring teams can use the recruiter brief for a concise view of role fit and evidence.",
-    "seeCaseStudies": "See Case Study",
-    "recruiterBrief": "Recruiter brief",
+    "shareOriginal": "Pass it on",
+    "shareOriginalDesc": "The address and title as they are. No trackers attached.",
+    "nextStep": "Want to see the work itself?",
+    "nextStepDesc": "The projects behind these posts are on the front page, each with a picture you can play with.",
+    "seeCaseStudies": "See the work",
+    "recruiterBrief": "For recruiters",
     "articleSeries": "Article series",
     "series": "Series",
     "seriesNav": "Series navigation",
-    "youAreHere": "You are here",
     "partLabel": "Part {part}:",
     "partOf": "Part {part} of {total}",
     "previousPart": "Previous - Part {part}",
     "nextPart": "Next - Part {part}",
     "searchClose": "Close search",
     "searchLoading": "Loading...",
-    "searchFailed": "The search index could not be loaded.",
+    "searchFailed": "The search list did not load.",
     "searchRetry": "Try again",
-    "searchPrompt": "Type at least two characters. Searches titles, summaries and tags.",
+    "searchPrompt": "Type two letters or more. I look through titles, summaries and tags.",
     "searchCount": "{count} results",
     "searchTop": "Best {count} matches",
     "searchKeyMove": "move",
@@ -292,59 +255,43 @@
     "pageLabel": "Page {page}",
     "newerPosts": "Newer",
     "olderPosts": "Older",
-    "browseTags": "Browse by tag",
-    "readTime": "{minutes} min read",
-    "metaDescription": "Writing on vulnerability research, OT/ICS and IoT security, firmware analysis, fuzzing, and exploitation by Seungpyo Hong.",
+    "browseTags": "By tag",
+    "readTime": "{minutes} min",
+    "metaDescription": "Posts by Seungpyo Hong on vulnerability research, industrial and IoT security, firmware, fuzzing, exploitation and AI agents.",
     "searchType": {
-      "blog": "Blog",
+      "blog": "Post",
       "cve": "CVE",
       "writeup": "Writeup"
     }
   },
   "hero": {
-    "eyebrow": "Offensive Security Researcher",
-    "thesis": "I research vulnerabilities across Linux kernels, OT/ICS, IoT, and more.",
-    "summary": "",
-    "recent": "Recently:",
-    "statCves": "CVE - {range}",
-    "statFindings": "findings",
-    "statAreas": "research areas",
-    "statExercises": "cyber exercises",
-    "latest": "Latest",
-    "seeCaseStudies": "Case Study",
-    "forHiring": "for Recruiter",
-    "exploreEvidence": "Explore"
+    "title": "I take it apart",
+    "lead": "I'm Seungpyo Hong. I look for vulnerabilities in Linux kernels, industrial devices, IoT and LLM inference engines. If I can't reproduce it with my own hands, I don't report it.",
+    "hint": "Scroll and the router comes apart. Drag it to turn it around.",
+    "uart": "UART pins",
+    "flash": "Flash with the firmware"
   },
   "about": {
-    "eyebrow": "About",
-    "title": "About Me",
-    "bio1": "I'm Seungpyo Hong, a vulnerability researcher. I have found vulnerabilities across IoT, ICS, financial services and AI software.",
-    "bio2": "These days I design and run my own LLM-driven pipeline to automate the search. I decide which targets and which parts of them to look at, and I report only the candidates I have reproduced myself and proven to have real impact. I want to go deeper into research on automating vulnerability analysis with LLMs.",
-    "coreExpertise": "Core Expertise",
-    "expertise": {
-      "otIcs": "OT/ICS security (related to IEC 62443)",
-      "iotFirmware": "Embedded/IoT analysis",
-      "kernel": "Linux kernel vulnerability research",
-      "webApp": "Web/App penetration testing",
-      "llm": "LLM inference-engine security",
-      "medical": "Medical device security (FDA)"
-    },
-    "experience": "Experience",
-    "education": "Education",
-    "downloadCv": "Download career statement (PDF)",
-    "technologies": "Technologies & Tools"
+    "title": "About",
+    "bio1": "I'm Seungpyo Hong, a vulnerability researcher. I have looked for ways in through IoT devices, factory controllers, financial services and AI software.",
+    "bio2": "These days I build and run my own LLM pipeline that searches for vulnerabilities. I choose where it looks. What it brings back I reproduce by hand, and only the ones with real impact go out as reports.",
+    "experience": "Where I have been",
+    "education": "School",
+    "downloadCv": "Career statement (PDF)",
+    "recruiters": "A one-page version for recruiters",
+    "research": "All {count} projects",
+    "ask": "Got something worth opening up?",
+    "askNote": "Write to me the way you would to a colleague. Please leave the secrets out of the first mail."
   },
   "translator": {
-    "detected": "{locale} language detected!",
-    "translating": "Translating content...",
-    "translationFailed": "Translation unavailable - showing original",
-    "poweredBy": "Translation by Lingva"
+    "translating": "Translating the text",
+    "translationFailed": "Could not translate this, so here is the original"
   },
   "tags": {
     "eyebrow": "Tags",
-    "title": "Browse by Tag",
+    "title": "By tag",
     "metaTitle": "Tags",
-    "metaDescription": "Browse blog posts by topic tag.",
+    "metaDescription": "Find posts by tag.",
     "tagMetaTitle": "Posts tagged \"{tag}\""
   },
   "collections": {
@@ -356,5 +303,64 @@
     "malware-analysis": "Malware analysis",
     "ai-llm-security": "AI & LLM security",
     "archive": "Archive"
+  },
+  "works": {
+    "title": "Things I did",
+    "index": "Jump to a project",
+    "open": "Read the whole story",
+    "hint": "Drag the slider, or the picture itself.",
+    "why": "Why",
+    "did": "What I did",
+    "got": "What came of it",
+    "role": "My part",
+    "where": "Where",
+    "period": "When",
+    "stack": "Tools",
+    "contribution": "{value}% contribution",
+    "next": "Next",
+    "back": "Back to all work"
+  },
+  "scenes": {
+    "iot-cctv-forensics": {
+      "control": "Cameras asked",
+      "low": "{value} of 40 have answered.",
+      "high": "All 40 have answered."
+    },
+    "achilles-l2": {
+      "control": "Packets thrown at it",
+      "low": "{value} packets in the picture. An ordinary day.",
+      "high": "{value} packets in the picture. The signal in the middle has not changed."
+    },
+    "ls-62443-tool": {
+      "control": "How far the tool has got",
+      "low": "The tool is going through FR2, FR3, FR4 and FR7. {value}% done.",
+      "high": "Done. The other groups are not ones it can ask over the network."
+    },
+    "llama-cpp-cve": {
+      "control": "Times the JSON is wrapped",
+      "low": "{value} deep. Still holding.",
+      "high": "{value} deep. The stack ran out and the server fell over."
+    },
+    "locked-shields": {
+      "control": "Where the attack comes from",
+      "low": "Coming in at {value} degrees. The thick ring is us, 6th of 17 teams.",
+      "high": "Coming in at {value} degrees. The thick ring is us, 6th of 17 teams."
+    },
+    "apex-2026": {
+      "control": "How much the ship lies",
+      "low": "The ship is where it says it is.",
+      "high": "{value}% lie. AIS insists the ship is over there.",
+      "real": "The real ship",
+      "fake": "Where AIS says it is"
+    },
+    "hacksium": {
+      "control": "The clock in the final",
+      "low": "{value} hours into the 6.",
+      "high": "6 hours up. All four zones have been hit.",
+      "satellite": "Satellite",
+      "ship": "Ship",
+      "port": "Port",
+      "office": "Head office IT"
+    }
   }
 }

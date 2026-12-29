@@ -1,10 +1,7 @@
 ---
-title: 'SMBGhost & SMBleed: Analysis of CVE-2020-0796 + CVE-2020-1206'
+title: 'SMBGhost and SMBleed: two bugs, no login'
 date: 2020-06-20T00:00:00.000Z
-excerpt: >-
-  Analysis of an Integer Overflow (SMBGhost) and an uninitialized kernel
-  memory leak (SMBleed) in the SMBv3.1.1 decompression routine, and a
-  Pre-Auth RCE achieved by chaining the two bugs
+excerpt: 'CVE-2020-0796 overflows an integer, CVE-2020-1206 leaks kernel memory. Both sit in SMBv3.1.1 decompression, and together they give pre-auth RCE.'
 tags:
   - cve
   - smb

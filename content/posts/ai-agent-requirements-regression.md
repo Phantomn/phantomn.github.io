@@ -1,10 +1,10 @@
 ---
-title: 'The new Save button works. Did the patch break Ctrl+Enter?'
+title: 'The new Save button works. Does Ctrl+Enter?'
 date: '2026-12-17'
-excerpt: 'Check both ways of saving before and after the patch. A missing test, an old defect and a new regression can all leave the same setting unchanged.'
+excerpt: 'An unchanged setting can mean nobody tested it, it was already broken, or the patch just broke it. Check both ways of saving, before and after.'
 tags: ['AI Agents', 'Requirements Traceability', 'Regression Testing']
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'How AI agents go wrong'
 seriesPart: 12
 seriesLabel: 'Requirements Preservation and Regression'
 ---

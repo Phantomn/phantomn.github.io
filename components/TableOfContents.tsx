@@ -52,8 +52,8 @@ export default function TableOfContents({
       aria-label={t('tableOfContents')}
       className="lg:sticky lg:top-24 lg:max-h-[calc(100svh-8rem)] lg:overflow-y-auto"
     >
-      <p className="eyebrow mb-3">{t('onThisPage')}</p>
-      <ul className="border-l border-line">
+      <p className="mb-3 font-bold">{t('onThisPage')}</p>
+      <ul>
         {headings.map((heading) => {
           const active = heading.id === activeId
           return (
@@ -62,8 +62,8 @@ export default function TableOfContents({
                 href={`#${heading.id}`}
                 aria-current={active ? 'location' : undefined}
                 data-translate={localized ? undefined : true}
-                className={`-ml-px block border-l-2 py-1.5 pl-4 text-sm leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${
-                  active ? 'border-accent text-fg' : 'border-transparent text-muted hover:text-fg'
+                className={`focus-ring block py-1.5 leading-snug transition-colors ${
+                  active ? 'font-bold text-fg' : 'text-muted hover:text-fg'
                 }`}
               >
                 {heading.text}

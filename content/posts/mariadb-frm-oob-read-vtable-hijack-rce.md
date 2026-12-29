@@ -1,9 +1,7 @@
 ---
-title: 'MariaDB .frm Parsing OOB Read to vtable Hijacking RCE'
+title: 'From one table file to running code in MariaDB'
 date: 2026-09-13T00:00:00.000Z
-excerpt: >-
-  How an out-of-bounds read in MariaDB's .frm metadata parser can be turned into a forged C++ object
-  with a fake vtable, reaching arbitrary code execution as the mariadbd process (MDEV-40571).
+excerpt: 'The .frm parser reads out of bounds. That gap leads to a forged C++ object with a fake vtable, and then to code running as mariadbd (MDEV-40571).'
 tags:
   - cve
   - mariadb

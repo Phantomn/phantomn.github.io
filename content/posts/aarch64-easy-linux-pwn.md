@@ -1,7 +1,7 @@
 ---
-title: 'AArch64 Binary Exploitation: easy_linux_pwn'
+title: 'easy_linux_pwn on ARM64: same attack, different stack'
 date: 2020-01-01T00:00:00.000Z
-excerpt: 'A hands-on ARM64 exploitation walkthrough covering the AArch64 calling convention, stack layout differences from x86-64, and ROP chain construction'
+excerpt: 'What changes when you leave x86-64 behind: how AArch64 calls functions, how it lays out the stack, and how to build a ROP chain on it.'
 tags:
   - aarch64
   - arm64

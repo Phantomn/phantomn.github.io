@@ -1,10 +1,10 @@
 ---
-title: '도움말 링크를 세 번 확인했는데, 왜 배포한 페이지에서 404가 날까?'
+title: '세 번 확인한 링크가 배포하니 404'
 date: '2026-12-17'
-excerpt: 'Markdown을 거듭 읽는 것과 현재 빌드에서 링크를 따라가는 것은 다른 검증이다. 네 가지 대조 조건으로 없애도 되는 확인과 남겨야 하는 확인을 가른다.'
+excerpt: '원본을 거듭 읽는 것과 빌드된 페이지에서 눌러 보는 건 다른 확인이에요. 네 가지를 견줘서 버릴 확인과 남길 확인을 나눠요.'
 tags: ['AI Agents', 'Over-verification', 'Agent Harness']
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'AI 에이전트는 이렇게 틀려요'
 seriesPart: 16
 seriesLabel: '과도한 검증'
 ---

@@ -1,8 +1,7 @@
 ---
-title: 'Kongju National University Gifted Center pwnable2 Writeup'
+title: 'The flag was behind a sleep'
 date: 2023-08-27T00:00:00.000Z
-excerpt: >-
-  Kongju National University Gifted Center pwnable2 challenge - patching a Sleep NOP to print the flag instantly.
+excerpt: 'pwnable2 from the Kongju National University gifted center. NOP out the Sleep and the flag prints at once.'
 tags:
   - ctf
   - writeup

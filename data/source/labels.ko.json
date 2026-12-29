@@ -32,16 +32,16 @@
       "one": "프로젝트 {count}건",
       "other": "프로젝트 {count}건"
     },
-    "headline": "Offensive Security Researcher · Web/App · OT/ICS 모의해킹 · 보안 컨설팅",
-    "summary": "금융권 Web/App 모의해킹부터 OT/ICS(IEC 62443), IoT, 의료기기(FDA) 보안, 사이버 공방 훈련 개발까지 {projects}건 이상의 프로젝트를 수행했습니다. LS ELECTRIC 자동화기기의 Achilles Communication Certificate Level 2 인증을 취득했습니다.",
+    "headline": "취약점 연구원",
+    "summary": "금융권 웹과 앱에서 산업제어(IEC 62443), IoT, 의료기기(FDA)까지 뜯어보고 취약점을 찾아요. 지금까지 한 일 {projects}건과 거기서 쓴 글을 모아 뒀어요. LS ELECTRIC 제어기의 Achilles Communication Certificate Level 2 인증도 그중 하나예요.",
     "present": "현재",
     "categories": {
-      "fintech": "금융·공공 Web/App 모의해킹",
-      "ics-ot": "OT/ICS 보안 (IEC 62443)",
-      "iot": "IoT 취약점 연구·도구 개발",
-      "medical": "의료기기 보안 (FDA/eSTAR)",
-      "cyber-range": "사이버훈련장·CTF 개발",
-      "consulting": "보안 컨설팅·인증",
+      "fintech": "금융과 공공 웹/앱",
+      "ics-ot": "산업제어 (IEC 62443)",
+      "iot": "IoT 연구와 도구",
+      "medical": "의료기기 (FDA/eSTAR)",
+      "cyber-range": "훈련과 CTF 만들기",
+      "consulting": "컨설팅과 인증",
       "vuln-research": "취약점 연구 (CVE/FVE)"
     },
     "experience": {
@@ -49,25 +49,25 @@
         "role": "취약점 연구원",
         "company": "Doverunner",
         "bullets": {
-          "research": "취약점을 연구합니다.",
-          "framework": "취약점 점검 및 모의해킹(VAPT) 프레임워크를 개발합니다."
+          "research": "취약점을 연구해요.",
+          "framework": "취약점 점검과 모의해킹(VAPT) 프레임워크를 만들어요."
         }
       },
       "coresec": {
         "role": "ICS 보안 연구원 (주임 연구원)",
         "company": "코어시큐리티 (CoreSecurity)",
         "bullets": {
-          "ot": "OT/ICS 보안 - IEC 62443-4-2 기반 Threat Modeling과 모의해킹을 수행했습니다.",
-          "achilles": "LS ELECTRIC 자동화기기의 Achilles Communication Certificate Level 2 인증을 취득하고, 자동화 점검 도구를 개발했습니다.",
-          "iot": "IoT 보안 - 스마트빌딩 IoT 취약점 탐지 기술을 개발·실증하고, IoT/CCTV 침해사고 조사 도구를 만들었습니다."
+          "ot": "IEC 62443-4-2를 기준으로 산업제어 장비의 위협을 모델링하고 모의해킹했어요.",
+          "achilles": "LS ELECTRIC 자동화기기가 Achilles Communication Certificate Level 2 인증을 받게 했고, 자동 점검 도구를 만들었어요.",
+          "iot": "스마트빌딩의 IoT 취약점을 찾는 기술을 만들어 현장에서 검증했고, 침해당한 CCTV를 조사하는 도구도 만들었어요."
         }
       },
       "a3": {
         "role": "Web/App 모의해킹 담당 (사원)",
         "company": "A3 Security",
         "bullets": {
-          "financial": "금융권·공공기관 전자금융기반시설 모의해킹을 수행했습니다. 참저축은행, 애큐온캐피탈, 금융투자협회, SBI저축은행, 현대자동차 HKMC, 농협중앙회 RPA 등이 대상이었습니다.",
-          "review": "비정형 시스템 보안성 검토를 수행했습니다. KT 기가지니 AI 스피커, IoT 열감지 장비, DB손해보험 클레임콜 등이 대상이었습니다."
+          "financial": "금융권과 공공기관의 전자금융기반시설을 모의해킹했어요. 참저축은행, 애큐온캐피탈, 금융투자협회, SBI저축은행, 현대자동차 HKMC, 농협중앙회 RPA 등이 대상이었어요.",
+          "review": "KT 기가지니 AI 스피커, IoT 열감지 장비, DB손해보험 클레임콜처럼 틀에 맞지 않는 시스템의 보안도 검토했어요."
         }
       }
     },

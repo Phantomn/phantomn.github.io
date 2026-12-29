@@ -1,7 +1,7 @@
 ---
-title: 'Fuzzing 101: Finding Bugs in xpdf with AFL'
+title: 'Fuzzing 101: let AFL break xpdf'
 date: 2021-06-01T00:00:00.000Z
-excerpt: 'An introduction to coverage-guided fuzzing with AFL: instrumenting xpdf, triaging crashes, and reproducing CVE-2019-13288'
+excerpt: 'Your first fuzzing run: build xpdf with instrumentation, sort the crashes, and end up at CVE-2019-13288.'
 tags:
   - fuzzing
   - afl

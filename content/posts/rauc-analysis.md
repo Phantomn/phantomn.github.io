@@ -1,7 +1,7 @@
 ---
-title: 'RAUC: An Analysis of the Embedded Linux Firmware Update Framework'
+title: 'How far can you trust a firmware update?'
 date: 2021-01-01T00:00:00.000Z
-excerpt: A security analysis of RAUC, a robust auto-update mechanism used in embedded Linux systems, focusing on update-chain integrity and attack surface.
+excerpt: 'RAUC updates embedded Linux devices. I follow the chain that keeps an update honest, and look for where it could be attacked.'
 tags:
   - embedded
   - rauc

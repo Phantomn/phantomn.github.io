@@ -1,10 +1,7 @@
 ---
-title: Fuzzer Design for LS Electric PLC Protocol Analysis
+title: 'Planning a fuzzer for a PLC you cannot see inside'
 date: 2022-01-15T00:00:00.000Z
-excerpt: >-
-  A draft design for blackbox fuzzing of the LS Electric PLC system, built on analysis of the
-  XGT protocol. Covers automated mutation strategy, crash triage, and the monitoring
-  infrastructure for discovering vulnerabilities in industrial control systems.
+excerpt: 'A draft for LS Electric PLCs. Start from what the XGT protocol shows, then decide how to mutate, how to sort crashes, and how to notice that the PLC has stopped.'
 tags:
   - fuzzing
   - plc

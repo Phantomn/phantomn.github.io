@@ -52,22 +52,21 @@ export default async function FindingsPage({ params }: Params) {
 
       <PageHeader
         crumbs={[{ label: nav('findings') }]}
-        eyebrow={t('eyebrow')}
-        title={t('title')}
+        title={t('title', { count: allCveDisclosures.length })}
         intro={t('intro')}
       />
 
-      <div className="container-max section-padding py-12 md:py-16">
+      <div className="container-max section-padding pt-16">
         <DisclosureLedger />
 
-        <aside className="mt-16 border-t border-line pt-8 text-sm leading-relaxed text-faint">
-          <p className="max-w-4xl">{t('provenance')}</p>
+        <aside className="mt-24 border-t border-line pt-8 leading-relaxed text-muted">
+          <p className="max-w-[48em]">{t('provenance')}</p>
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
             <a
               href="https://github.com/CVEProject/cvelistV5"
               target="_blank"
               rel="noopener noreferrer"
-              className="link-accent inline-flex items-center gap-1.5"
+              className="link-accent inline-flex min-h-11 items-center gap-1.5"
             >
               {t('cveCorpus')}
               <ExternalLink size={13} aria-hidden="true" />
