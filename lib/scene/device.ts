@@ -163,7 +163,7 @@ export function drawDevice(g: Pen, frame: Parameters<Draw>[1], turn = 0) {
 
   // Part names appear once the lid is clear of them.
   const shown = clamp((k - 0.55) * 4)
-  if (!shown || w < 520) return
+  if (!shown || w < 520 || !words.length) return
   g.globalAlpha = shown
   g.fillStyle = ink
   g.font = `500 15px ${font}`

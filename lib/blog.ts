@@ -10,6 +10,7 @@ import rehypeSlug from 'rehype-slug'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import rehypePrettyCode from 'rehype-pretty-code'
 import rehypeStringify from 'rehype-stringify'
+import { getSingletonHighlighter } from 'shiki'
 import sycophancyFigures from './sycophancy-figures.json'
 import overRefusalFigures from './over-refusal-figures.json'
 import refusalCalibrationFigures from './refusal-calibration-figures.json'
@@ -24,6 +25,15 @@ const articleFigures = new Map<string, Record<'en' | 'ko', Record<string, string
   ['ai-agent-safety-classifier-false-positives', safetyClassifierFigures],
   ...Object.entries(agentFailureModeFigures),
 ])
+
+// Without this a line that takes over 500 ms loses its colours, so a busy build machine changes the output.
+const getHighlighter: typeof getSingletonHighlighter = async (options) => {
+  const highlighter = await getSingletonHighlighter(options)
+  return {
+    ...highlighter,
+    codeToHtml: (code, opts) => highlighter.codeToHtml(code, { ...opts, tokenizeTimeLimit: 0 }),
+  }
+}
 
 const POSTS_DIR = path.join(process.cwd(), 'content/posts')
 const KOREAN_POSTS_DIR = path.join(process.cwd(), 'content/posts-localized/ko')
@@ -255,6 +265,7 @@ export const getPostBySlug = cache(
       .use(rehypePrettyCode, {
         theme: 'github-dark-dimmed',
         keepBackground: true,
+        getHighlighter,
       })
       .use(rehypeStringify)
       .process(body)

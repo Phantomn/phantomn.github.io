@@ -16,6 +16,9 @@ export default function About() {
 
   return (
     <section id="about" className="section-padding container-max pt-[18svh]">
+      {/* Old addresses of this page: both now live in full on /research. */}
+      <span id="research" />
+      <span id="exercises" />
       <h2 className="display">{t.rich('title', { cut })}</h2>
       <div className="mt-12 grid gap-16 lg:mt-20 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-24">
         <div>

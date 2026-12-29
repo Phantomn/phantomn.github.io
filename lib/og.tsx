@@ -39,7 +39,7 @@ export async function ogImage({
   scene,
 }: {
   title: string
-  /** First words of the title, drawn thin. */
+  /** Set before the title and drawn thin. */
   thin?: string
   note: string
   scene?: SceneId | 'device'
@@ -52,7 +52,7 @@ export async function ogImage({
   const units = [...title].reduce((sum, c) => sum + (/[가-힣]/.test(c) ? 1 : 0.56), 0)
   const fontSize = Math.max(
     44,
-    Math.min(art ? 92 : 104, Math.sqrt((art ? 190000 : 420000) / units)),
+    Math.min(art ? 92 : 104, Math.sqrt((art ? 135000 : 260000) / units)),
   )
   return new ImageResponse(
     <div
@@ -92,11 +92,21 @@ export async function ogImage({
             fontWeight: 800,
             lineHeight: 1.18,
             letterSpacing: '-0.03em',
-            wordBreak: 'keep-all',
           }}
         >
-          {thin && <span style={{ fontWeight: 200, marginRight: fontSize * 0.26 }}>{thin}</span>}
-          {title}
+          {/* One box per word: the renderer would break Hangul and CVE numbers in the middle. */}
+          {[...(thin ? [thin.replace(/ /g, '\u00a0')] : []), ...title.split(' ')].map((word, i) => (
+            <span
+              key={i}
+              style={{
+                fontWeight: thin && i === 0 ? 200 : 800,
+                marginRight: fontSize * 0.24,
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {word}
+            </span>
+          ))}
         </div>
         <div style={{ display: 'flex', fontSize: 26 }}>{note}</div>
       </div>

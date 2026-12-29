@@ -60,7 +60,7 @@ export class SvgPen implements Pen {
     this.path += `L${x.toFixed(1)} ${y.toFixed(1)}`
   }
   arc(x: number, y: number, r: number, from: number, to: number) {
-    const steps = 32
+    const steps = 96
     for (let i = 0; i <= steps; i++) {
       const angle = from + ((to - from) * i) / steps
       const [px, py] = [x + Math.cos(angle) * r, y + Math.sin(angle) * r]

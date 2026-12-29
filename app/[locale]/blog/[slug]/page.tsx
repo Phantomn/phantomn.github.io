@@ -7,6 +7,7 @@ import { getAllSlugs, getAllPostsMeta, getPostBySlug, getSeriesParts } from '@/l
 import { collectionFor, collectionSlug, normalizeTag } from '@/lib/collections'
 import { formatDate } from '@/lib/format'
 import { localeUrl, pageAlternates, serializeJsonLd, AUTHOR, FEED_TITLE, SITE_URL } from '@/lib/seo'
+import FocusableCode from '@/components/FocusableCode'
 import { Breadcrumbs } from '@/components/PageHeader'
 import RelatedPosts from '@/components/RelatedPosts'
 import { ShareButton, SharePanel } from '@/components/PostShare'
@@ -134,6 +135,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <div className="mt-10 min-w-0 lg:col-start-2 lg:row-start-1 lg:mt-14">
           {post.series && <SeriesNav title={post.series.title} parts={seriesParts} />}
 
+          <FocusableCode />
           <article
             className="prose prose-lg max-w-none dark:prose-invert"
             data-translate={post.localized ? undefined : true}
