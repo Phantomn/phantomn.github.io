@@ -1,10 +1,7 @@
-import Hero from '@/components/Hero'
-import About from '@/components/About'
-import CaseStudies from '@/components/CaseStudies'
-import Projects from '@/components/Projects'
+import HomeStage from '@/components/HomeStage'
 import Findings from '@/components/Findings'
-import Exercises from '@/components/Exercises'
 import Writing from '@/components/Writing'
+import About from '@/components/About'
 import Contact from '@/components/Contact'
 import { setRequestLocale } from 'next-intl/server'
 import { getAllPostsMeta } from '@/lib/blog'
@@ -46,8 +43,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const { locale } = await params
   setRequestLocale(locale)
   const posts = getAllPostsMeta(locale)
-  const recentPosts = posts.slice(0, 3)
-  const latestPost = posts[0] ?? null
 
   return (
     <>
@@ -56,13 +51,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(personJsonLd) }}
       />
       <main id="main-content" className="min-h-screen">
-        <Hero latestPost={latestPost} />
-        <CaseStudies />
-        <About />
-        <Projects />
+        <HomeStage />
         <Findings />
-        <Exercises />
-        <Writing posts={recentPosts} />
+        <Writing posts={posts.slice(0, 5)} total={posts.length} />
+        <About />
         <Contact />
       </main>
     </>

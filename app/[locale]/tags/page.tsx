@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { getAllTags } from '@/lib/tags'
 import { pageAlternates } from '@/lib/seo'
+import { cut } from '@/components/Cut'
 import PageHeader from '@/components/PageHeader'
 
 export async function generateMetadata({
@@ -31,15 +32,19 @@ export default async function TagsPage({ params }: { params: Promise<{ locale: s
     <main id="main-content" className="min-h-screen bg-bg">
       <PageHeader
         crumbs={[{ label: nav('blog'), href: '/blog' }, { label: t('eyebrow') }]}
-        title={t('title')}
+        title={t.rich('title', { cut })}
       />
 
-      <div className="container-max section-padding py-12">
-        <div className="flex flex-wrap gap-3">
+      <div className="container-max section-padding pt-8">
+        <div className="flex flex-wrap gap-2">
           {tags.map(({ tag, count }) => (
-            <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`} className="chip">
+            <Link
+              key={tag}
+              href={`/tags/${encodeURIComponent(tag)}`}
+              className="chip focus-ring min-h-11"
+            >
               {tag}
-              <span className="ml-2 text-faint">{count}</span>
+              <span className="ml-2 tabular-nums">{count}</span>
             </Link>
           ))}
         </div>

@@ -47,7 +47,7 @@ export default async function TagPage({ params }: TagPageProps) {
         ]}
         title={decoded}
       />
-      <div className="container-max section-padding py-10">
+      <div className="container-max section-padding pt-8">
         <PostList posts={posts} />
       </div>
     </main>

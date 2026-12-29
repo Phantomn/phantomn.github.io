@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
-import { Shield } from 'lucide-react'
 import PageHeader from '@/components/PageHeader'
 import portfolioData from '@/data/portfolio.json'
 import { pageAlternates } from '@/lib/seo'
@@ -31,12 +30,7 @@ export default async function PrivacyPolicyPage({ params }: Params) {
     <main id="main-content" className="min-h-screen bg-bg">
       <PageHeader
         crumbs={[{ label: t('title') }]}
-        title={
-          <span className="flex items-center">
-            <Shield size={32} className="mr-3 text-faint" aria-hidden="true" />
-            {t('title')}
-          </span>
-        }
+        title={t('title')}
         intro={
           <>
             {t('lastUpdated')}: {LAST_UPDATED}
@@ -44,90 +38,86 @@ export default async function PrivacyPolicyPage({ params }: Params) {
         }
       />
 
-      <div className="container-max section-padding py-12">
-        <div className="mx-auto max-w-4xl">
-          <div className="panel p-8 md:p-12">
-            <div className="prose prose-lg max-w-none">
-              <section className="mb-8">
-                <h2 className="mb-4 text-2xl font-bold text-fg">{t('shortTitle')}</h2>
-                <p className="leading-relaxed text-muted">{t('shortBody')}</p>
-              </section>
+      <div className="container-max section-padding pt-10">
+        <div className="max-w-[44em] space-y-14 text-lg leading-[1.75]">
+          <section>
+            <h2 className="section-title mb-4">{t('shortTitle')}</h2>
+            <p>{t('shortBody')}</p>
+          </section>
 
-              <section className="mb-8">
-                <h2 className="mb-4 text-2xl font-bold text-fg">{t('storesTitle')}</h2>
-                <p className="leading-relaxed text-muted">{t('storesTheme')}</p>
-                <p className="mt-4 leading-relaxed text-muted">
-                  {t.rich('storesGa', {
-                    policy: (chunks) => (
-                      <a
-                        href="https://policies.google.com/privacy"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="link-accent"
-                      >
-                        {chunks}
-                      </a>
-                    ),
-                  })}
-                </p>
-                <p className="mt-4 leading-relaxed text-muted">
-                  {t.rich('storesOptOut', {
-                    optout: (chunks) => (
-                      <a
-                        href="https://tools.google.com/dlpage/gaoptout"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="link-accent"
-                      >
-                        {chunks}
-                      </a>
-                    ),
-                  })}
-                </p>
-              </section>
+          <section>
+            <h2 className="section-title mb-4">{t('storesTitle')}</h2>
+            <p>{t('storesTheme')}</p>
+            <p className="mt-4">
+              {t.rich('storesGa', {
+                policy: (chunks) => (
+                  <a
+                    href="https://policies.google.com/privacy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-accent"
+                  >
+                    {chunks}
+                  </a>
+                ),
+              })}
+            </p>
+            <p className="mt-4">
+              {t.rich('storesOptOut', {
+                optout: (chunks) => (
+                  <a
+                    href="https://tools.google.com/dlpage/gaoptout"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-accent"
+                  >
+                    {chunks}
+                  </a>
+                ),
+              })}
+            </p>
+          </section>
 
-              <section className="mb-8">
-                <h2 className="mb-4 text-2xl font-bold text-fg">{t('hostingTitle')}</h2>
-                <p className="leading-relaxed text-muted">
-                  {t.rich('hostingBody', {
-                    github: (chunks) => (
-                      <a
-                        href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="link-accent"
-                      >
-                        {chunks}
-                      </a>
-                    ),
-                  })}
-                </p>
-              </section>
+          <section>
+            <h2 className="section-title mb-4">{t('hostingTitle')}</h2>
+            <p>
+              {t.rich('hostingBody', {
+                github: (chunks) => (
+                  <a
+                    href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-accent"
+                  >
+                    {chunks}
+                  </a>
+                ),
+              })}
+            </p>
+          </section>
 
-              <section className="mb-8">
-                <h2 className="mb-4 text-2xl font-bold text-fg">{t('emailTitle')}</h2>
-                <p className="leading-relaxed text-muted">
-                  {t.rich('emailBody', {
-                    mail: () => (
-                      <a href={`mailto:${email}`} className="link-accent">
-                        {email}
-                      </a>
-                    ),
-                  })}
-                </p>
-              </section>
+          <section>
+            <h2 className="section-title mb-4">{t('emailTitle')}</h2>
+            <p>
+              {t.rich('emailBody', {
+                mail: () => (
+                  <a href={`mailto:${email}`} className="link-accent">
+                    {email}
+                  </a>
+                ),
+              })}
+            </p>
+          </section>
 
-              <section className="mb-8">
-                <h2 className="mb-4 text-2xl font-bold text-fg">{t('linksTitle')}</h2>
-                <p className="leading-relaxed text-muted">{t('linksBody')}</p>
-              </section>
+          <section>
+            <h2 className="section-title mb-4">{t('linksTitle')}</h2>
+            <p>{t('linksBody')}</p>
+          </section>
 
-              <section>
-                <h2 className="mb-4 text-2xl font-bold text-fg">{t('changesTitle')}</h2>
-                <p className="leading-relaxed text-muted">{t('changesBody')}</p>
-              </section>
-            </div>
-          </div>
+          <section>
+            <h2 className="section-title mb-4">{t('changesTitle')}</h2>
+            <p>{t('changesBody')}</p>
+          </section>
         </div>
       </div>
     </main>

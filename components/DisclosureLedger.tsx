@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from 'next-intl/server'
-import { ExternalLink, ShieldAlert } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 import { additionalPublicFindings, disclosureGroups, disclosureSummary } from '@/lib/disclosures'
 import FindingRow, { Attribution } from '@/components/FindingRow'
 
@@ -29,80 +29,51 @@ export default async function DisclosureLedger() {
   return (
     <>
       <section aria-labelledby="disclosure-summary-heading">
-        <h2 id="disclosure-summary-heading" className="sr-only">
+        <h2 id="disclosure-summary-heading" className="section-title">
           {t('summaryHeading')}
         </h2>
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line lg:grid-cols-4">
-          <div className="flex min-h-28 flex-col justify-center bg-bg p-5">
-            <span className="font-mono text-3xl font-semibold text-fg">{s.cves}</span>
-            <span className="eyebrow mt-2">{t('publishedCves')}</span>
-          </div>
-          <div className="flex min-h-28 flex-col justify-center bg-bg p-5">
-            <span className="font-mono text-3xl font-semibold text-fg">{s.fves}</span>
-            <span className="eyebrow mt-2">{t('maskedFves')}</span>
-          </div>
-          <div className="flex min-h-28 flex-col justify-center bg-bg p-5">
-            <span className="font-mono text-3xl font-semibold text-fg">{s.pending}</span>
-            <span className="eyebrow mt-2">{t('pending')}</span>
-          </div>
-          <div className="flex min-h-28 flex-col justify-center bg-bg p-5">
-            <span className="font-mono text-3xl font-semibold text-fg">{s.projects}</span>
-            <span className="eyebrow mt-2">{t('groups')}</span>
-          </div>
-        </div>
-
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="mt-6">
           {categories.map(([key, value]) => (
-            <div key={key} className="border-l-2 border-accent pl-4">
-              <p className="text-sm font-medium text-fg">
-                {t(`categories.${key}.label`)} · {value}
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-muted">
+            <div
+              key={key}
+              className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-x-6 border-t border-line py-4 sm:grid-cols-[4.5rem_18rem_minmax(0,1fr)]"
+            >
+              <dd className="order-first text-4xl font-extrabold tabular-nums tracking-[-0.03em]">
+                {value}
+              </dd>
+              <dt className="text-lg font-bold">{t(`categories.${key}.label`)}</dt>
+              <dd className="col-start-2 text-muted sm:col-start-3">
                 {t(`categories.${key}.detail`)}
-              </p>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </section>
 
-      <section className="mt-16" aria-labelledby="classification-note-heading">
-        <div className="rounded-xl border border-line bg-surface/50 p-6 sm:p-8">
-          <div className="flex items-start gap-4">
-            <ShieldAlert
-              className="mt-0.5 flex-shrink-0 text-accent"
-              size={20}
-              aria-hidden="true"
-            />
-            <div>
-              <h2 id="classification-note-heading" className="text-lg font-semibold text-fg">
-                {t('noteHeading')}
-              </h2>
-              <p className="mt-2 max-w-4xl text-sm leading-relaxed text-muted">
-                {t('noteBody', { cves: s.cves, fves: s.fves })}
-              </p>
-            </div>
-          </div>
-        </div>
+      <section className="mt-20" aria-labelledby="classification-note-heading">
+        <h2 id="classification-note-heading" className="section-title">
+          {t('noteHeading')}
+        </h2>
+        <p className="mt-4 max-w-[42em] text-lg leading-relaxed">
+          {t('noteBody', { cves: s.cves, fves: s.fves })}
+        </p>
       </section>
 
-      <div id="cve-disclosures" className="mt-16 scroll-mt-24 space-y-16">
+      <div id="cve-disclosures" className="mt-24 space-y-24">
         {disclosureGroups.map((group) => {
           const { project, attribution } = locale === 'ko' ? group.ko : group
           return (
-            <section key={group.project} id={projectId(group.project)} className="scroll-mt-24">
-              <div className="mb-6 flex flex-col justify-between gap-3 border-b border-line pb-5 sm:flex-row sm:items-end">
-                <div>
-                  <p className="eyebrow mb-2">{group.period}</p>
-                  <h2 className="text-2xl font-semibold text-fg">{project}</h2>
-                  {/* 팀 성과인 그룹(커널 = BoB, IoT = CoreSecurity)은 개인 단독으로 읽히지 않게 배지를 단다. */}
-                  {attribution && <Attribution>{attribution}</Attribution>}
-                </div>
-                <p className="font-mono text-sm text-faint">
-                  {t('itemCount', { count: group.cves.length })}
+            <section key={group.project} id={projectId(group.project)}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2">
+                <h2 className="headline">{project}</h2>
+                <p className="text-muted">
+                  {t('itemCount', { count: group.cves.length })}, {group.period}
                 </p>
               </div>
+              {/* 팀 성과인 그룹(커널 = BoB, IoT = CoreSecurity)은 개인 단독으로 읽히지 않게 밝힌다. */}
+              {attribution && <Attribution>{attribution}</Attribution>}
 
-              <ul className="divide-y divide-line border-y border-line">
+              <ul className="mt-7">
                 {group.cves.map((cve) => (
                   <FindingRow
                     key={cve.id}
@@ -117,10 +88,10 @@ export default async function DisclosureLedger() {
                   href={group.proofOfConcept}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-accent mt-5 inline-flex items-center gap-1.5 text-sm"
+                  className="link-accent mt-4 inline-flex min-h-11 items-center gap-1.5 font-bold"
                 >
                   {t('proofOfConcept')}
-                  <ExternalLink size={13} aria-hidden="true" />
+                  <ExternalLink size={14} aria-hidden="true" />
                 </a>
               )}
             </section>
@@ -130,12 +101,9 @@ export default async function DisclosureLedger() {
 
       {additionalPublicFindings.length > 0 && (
         <section className="mt-16" aria-labelledby="additional-findings-heading">
-          <div className="mb-6 border-b border-line pb-5">
-            <p className="eyebrow mb-2">{t('additionalEyebrow')}</p>
-            <h2 id="additional-findings-heading" className="text-2xl font-semibold text-fg">
-              {t('additionalTitle')}
-            </h2>
-          </div>
+          <h2 id="additional-findings-heading" className="section-title mb-6">
+            {t('additionalTitle')}
+          </h2>
 
           <div className="divide-y divide-line border-y border-line">
             {additionalPublicFindings.map((finding) => (
@@ -144,15 +112,15 @@ export default async function DisclosureLedger() {
                 className="grid gap-3 py-5 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-6"
               >
                 <div>
-                  <p className="font-mono text-sm text-faint">{finding.date}</p>
-                  <p className="mt-1 text-sm font-medium text-accent">{finding.project}</p>
+                  <p className="text-sm tabular-nums text-muted">{finding.date}</p>
+                  <p className="mt-1 text-sm font-medium text-fg">{finding.project}</p>
                 </div>
                 <div>
                   <a
                     href={finding.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-semibold text-fg transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="link-accent inline-flex items-center gap-1.5 font-bold"
                   >
                     {finding.title}
                     <ExternalLink size={14} aria-hidden="true" />

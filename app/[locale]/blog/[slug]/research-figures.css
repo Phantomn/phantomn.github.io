@@ -19,6 +19,14 @@
 .research-figure .eyebrow {
   font-weight: 700;
 }
+.research-figure .eyebrow {
+  font-family: var(--font-jetbrains-mono), monospace;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+:lang(ko) .research-figure .eyebrow {
+  letter-spacing: 0.05em;
+}
 .research-figure a {
   color: #a4e8f4;
 }

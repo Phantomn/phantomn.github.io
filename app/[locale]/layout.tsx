@@ -1,23 +1,23 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { JetBrains_Mono, Noto_Sans_KR } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { routing, SOURCE_LOCALE, type Locale } from '@/i18n/routing'
 import { pageAlternates, SITE_URL } from '@/lib/seo'
 import { DynamicTranslator } from '@/components/dynamic-translator'
+import { TransitionArrival } from '@/components/scene/TransitionLink'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { SearchProvider } from '@/components/Search'
 import { getPortfolio } from '@/lib/portfolio'
 import '@/app/globals.css'
 
-// The CSS variable keeps Tailwind's font-sans token pointing at the self-hosted
-// next/font family; nothing else loads a face literally named "Inter".
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-// 400 covers eyebrows/chips/body mono; 600 gives the hero stat digits a real
-// semibold face instead of browser-synthesized bold.
+// One variable face for both languages: the design plays its heaviest weight
+// against its thinnest. The Korean glyphs come in small slices, loaded only when used.
+const noto = Noto_Sans_KR({ subsets: ['latin'], weight: 'variable', variable: '--font-noto' })
+// Code only.
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '600'],
@@ -100,7 +100,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`dark scroll-smooth ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`dark scroll-smooth ${noto.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -113,10 +113,10 @@ export default async function LocaleLayout({
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM site index" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className={inter.className} suppressHydrationWarning>
+      <body className={noto.className} suppressHydrationWarning>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-fg focus:px-4 focus:py-2 focus:font-bold focus:text-bg"
         >
           {t('skipToContent')}
         </a>
@@ -132,6 +132,7 @@ export default async function LocaleLayout({
             contentKey="site"
           >
             {/* 메뉴, 검색, 푸터는 여기 한 곳에만 둔다. 화면마다 붙이면 빠뜨린 화면이 막다른 길이 된다. */}
+            <TransitionArrival />
             <SearchProvider>
               <Header />
               {children}

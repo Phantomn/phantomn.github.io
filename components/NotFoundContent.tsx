@@ -1,13 +1,13 @@
 import { useTranslations } from 'next-intl'
-import { FileSearch, FlaskConical, Rss } from 'lucide-react'
-import { Link } from '@/i18n/navigation'
+import { cut } from '@/components/Cut'
 import PageHeader from '@/components/PageHeader'
+import { Link } from '@/i18n/navigation'
 import portfolioData from '@/data/portfolio.json'
 
 const destinations = [
-  { href: '/findings/', icon: FileSearch, key: 'findings' },
-  { href: '/research/', icon: FlaskConical, key: 'research' },
-  { href: '/blog/', icon: Rss, key: 'blog' },
+  { href: '/#works', key: 'works' },
+  { href: '/findings/', key: 'findings' },
+  { href: '/blog/', key: 'blog' },
 ] as const
 
 export default function NotFoundContent() {
@@ -15,35 +15,27 @@ export default function NotFoundContent() {
   const { email } = portfolioData.personal
 
   return (
-    <main id="main-content" className="min-h-screen bg-bg">
-      <PageHeader
-        crumbs={[{ label: '404' }]}
-        eyebrow={t('eyebrow')}
-        title={t('title')}
-        intro={t('body')}
-      />
-      <div className="container-max section-padding py-12">
-        <div className="grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-3">
-          {destinations.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="focus-ring group rounded-xl border border-line bg-surface/50 p-6 transition-colors hover:border-line-strong hover:bg-surface"
-            >
-              <item.icon size={20} className="mb-4 text-accent" aria-hidden="true" />
-              <h2 className="font-medium text-fg group-hover:text-accent">
-                {t(`destinations.${item.key}.title`)}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                {t(`destinations.${item.key}.description`)}
-              </p>
-            </Link>
+    <main id="main-content" className="min-h-screen">
+      <PageHeader crumbs={[{ label: '404' }]} title={t.rich('title', { cut })} intro={t('body')} />
+      <div className="container-max section-padding pt-12">
+        <ul className="max-w-4xl">
+          {destinations.map(({ href, key }) => (
+            <li key={key} className="border-t border-line">
+              <Link
+                href={href}
+                className="focus-ring group grid gap-x-10 gap-y-1 py-6 sm:grid-cols-[14rem_minmax(0,1fr)] sm:items-baseline"
+              >
+                <b className="text-2xl font-extrabold tracking-[-0.03em] decoration-1 underline-offset-4 group-hover:underline">
+                  {t(`destinations.${key}.title`)}
+                </b>
+                <span className="text-muted">{t(`destinations.${key}.description`)}</span>
+              </Link>
+            </li>
           ))}
-        </div>
-
-        <p className="mt-12 max-w-2xl text-sm leading-relaxed text-faint">
+        </ul>
+        <p className="mt-10 max-w-[44em] text-muted">
           {t('lookingFor')}{' '}
-          <a href={`mailto:${email}`} className="link-accent underline">
+          <a href={`mailto:${email}`} className="link-accent">
             {t('emailMe')}
           </a>{' '}
           {t('pointYou')}

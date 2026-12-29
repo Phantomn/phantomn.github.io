@@ -1,32 +1,32 @@
-import type { ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
+import type { ReactNode } from 'react'
 import { Link } from '@/i18n/navigation'
 
+/** The last crumb is the current page and carries no href. */
 export interface Crumb {
   label: string
-  /** Omitted for the current page. */
   href?: string
 }
 
-/** Where the reader is, with a way back up at every level. */
 export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
-  const t = useTranslations()
+  const nav = useTranslations('nav')
+  const t = useTranslations('common')
   return (
-    <nav aria-label={t('common.breadcrumb')}>
-      <ol className="flex flex-wrap items-center gap-x-2 text-sm text-faint">
-        {[{ label: t('nav.home'), href: '/' }, ...crumbs].map((crumb, index) => (
-          <li key={crumb.label} className="flex items-center gap-x-2">
-            {index > 0 && <span aria-hidden="true">/</span>}
-            {crumb.href ? (
+    <nav aria-label={t('breadcrumb')}>
+      <ol className="flex flex-wrap items-center gap-x-2 text-sm text-muted">
+        {[{ label: nav('home'), href: '/' }, ...crumbs].map(({ label, href }, i) => (
+          <li key={label} className="flex items-center gap-x-2">
+            {i > 0 && <span aria-hidden="true">/</span>}
+            {href ? (
               <Link
-                href={crumb.href}
-                className="focus-ring inline-flex min-h-8 items-center rounded-sm transition-colors hover:text-fg"
+                href={href}
+                className="focus-ring inline-flex min-h-8 items-center underline-offset-4 transition-colors hover:text-fg hover:underline"
               >
-                {crumb.label}
+                {label}
               </Link>
             ) : (
-              <span aria-current="page" className="text-muted">
-                {crumb.label}
+              <span aria-current="page" className="min-w-0 max-w-[60vw] truncate text-fg">
+                {label}
               </span>
             )}
           </li>
@@ -36,31 +36,30 @@ export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
   )
 }
 
-/** The one page heading block. The site header and footer come from the locale layout. */
+/** Title block shared by every page below the homepage. `children` hold its actions. */
 export default function PageHeader({
   crumbs,
-  eyebrow,
   title,
   intro,
   children,
 }: {
   crumbs: Crumb[]
-  eyebrow?: string
   title: ReactNode
   intro?: ReactNode
   children?: ReactNode
 }) {
   return (
-    <div className="border-b border-line">
-      <div className="container-max section-padding pb-10 pt-6">
-        <Breadcrumbs crumbs={crumbs} />
-        <div className="mt-8">
-          {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
-          <h1 className="section-title">{title}</h1>
-          {intro && <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">{intro}</p>}
-        </div>
-        {children}
-      </div>
-    </div>
+    <header className="section-padding container-max pb-6 pt-6">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1 className="mt-10 break-words text-[clamp(2.6rem,8.2vw,8rem)] font-extrabold leading-[1.06] tracking-[-0.04em] lg:mt-14">
+        {title}
+      </h1>
+      {intro && (
+        <p className="mt-6 max-w-[36em] text-lg leading-relaxed text-muted lg:text-xl lg:leading-relaxed">
+          {intro}
+        </p>
+      )}
+      {children}
+    </header>
   )
 }

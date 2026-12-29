@@ -6,7 +6,7 @@ import { collectionFor, collectionSlug } from '@/lib/collections'
 import { formatDate } from '@/lib/format'
 import { PostTitle } from '@/components/PostTitle'
 
-/** Post rows, shared by the blog index, collections, tags and related posts. */
+/** Post rows, shared by the front page, the blog index, collections, tags and related posts. */
 export default function PostList({
   posts,
   heading: Heading = 'h2',
@@ -18,14 +18,14 @@ export default function PostList({
   const tc = useTranslations('collections')
   const locale = useLocale()
   return (
-    <ul className="divide-y divide-line border-y border-line">
+    <ul>
       {posts.map((post) => {
-        const collection = collectionFor(post.tags)
+        const collection = collectionSlug(collectionFor(post.tags))
         return (
-          <li key={post.slug}>
+          <li key={post.slug} className="border-t border-line">
             {/* The title link covers the whole row; the collection link sits above it. */}
-            <article className="group relative grid gap-2 py-6 transition-colors hover:bg-surface/60 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-8">
-              <div className="flex gap-4 font-mono text-xs text-faint md:flex-col md:gap-1.5 md:pt-1.5">
+            <article className="group relative grid gap-x-10 gap-y-2 py-7 lg:grid-cols-[9rem_minmax(0,1.35fr)_minmax(0,1fr)] lg:py-8">
+              <p className="flex gap-x-4 text-sm tabular-nums text-muted lg:flex-col lg:pt-1.5">
                 <time dateTime={post.date}>
                   {formatDate(post.date, locale, {
                     year: 'numeric',
@@ -34,35 +34,35 @@ export default function PostList({
                   })}
                 </time>
                 <span>{t('readTime', { minutes: post.readTime })}</span>
-              </div>
-              <div className="min-w-0">
-                <Heading className="text-pretty text-lg font-semibold leading-snug text-fg transition-colors group-hover:text-accent md:text-xl">
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    className="rounded-sm after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-accent"
-                  >
-                    <span data-translate={post.localized ? undefined : true}>
-                      <PostTitle title={post.title} variant="inline" />
-                    </span>
-                  </Link>
-                </Heading>
+              </p>
+              <Heading className="text-pretty text-[clamp(1.3rem,1.95vw,1.9rem)] font-bold leading-[1.34] tracking-[-0.025em]">
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="decoration-1 underline-offset-[6px] after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-fg group-hover:underline"
+                >
+                  <span data-translate={post.translated ? undefined : true}>
+                    <PostTitle title={post.title} variant="inline" />
+                  </span>
+                </Link>
+              </Heading>
+              <div className="lg:pt-1.5">
                 <p
-                  data-translate={post.localized ? undefined : true}
-                  className="mt-2 line-clamp-2 max-w-3xl text-sm leading-relaxed text-muted md:text-base"
+                  data-translate={post.translated ? undefined : true}
+                  className="line-clamp-3 max-w-[44em] leading-relaxed text-muted"
                 >
                   {post.excerpt}
                 </p>
-                <div className="mt-3 flex flex-wrap gap-2">
+                <p className="mt-2 flex flex-wrap gap-x-5 text-sm">
                   {post.pinned && (
-                    <span className="chip border-accent text-accent">{t('startHere')}</span>
+                    <b className="inline-flex min-h-8 items-center">{t('startHere')}</b>
                   )}
                   <Link
-                    href={`/blog/category/${collectionSlug(collection)}`}
-                    className="chip focus-ring relative z-10 hover:text-fg"
+                    href={`/blog/category/${collection}`}
+                    className="link-accent relative z-10 inline-flex min-h-8 items-center"
                   >
-                    {tc(collectionSlug(collection))}
+                    {tc(collection)}
                   </Link>
-                </div>
+                </p>
               </div>
             </article>
           </li>
@@ -73,7 +73,7 @@ export default function PostList({
 }
 
 const pageLinkClass =
-  'focus-ring inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md border px-3 text-sm transition-colors'
+  'focus-ring inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 border px-3 tabular-nums transition-colors'
 
 /** `hrefFor(1)` must be the listing's bare address so page 1 has a single URL. */
 export function Pagination({
@@ -87,9 +87,12 @@ export function Pagination({
 }) {
   const t = useTranslations('blog')
   if (pages < 2) return null
-  const idle = 'border-line text-muted hover:border-line-strong hover:text-fg'
+  const idle = 'border-transparent text-muted hover:border-fg hover:text-fg'
   return (
-    <nav aria-label={t('pagination')} className="mt-10 flex flex-wrap items-center gap-2">
+    <nav
+      aria-label={t('pagination')}
+      className="mt-8 flex flex-wrap items-center gap-1 border-t border-line pt-8"
+    >
       {page > 1 && (
         <Link href={hrefFor(page - 1)} rel="prev" className={`${pageLinkClass} ${idle}`}>
           <ArrowLeft size={14} aria-hidden="true" />
@@ -102,7 +105,7 @@ export function Pagination({
           href={hrefFor(n)}
           aria-label={t('pageLabel', { page: n })}
           aria-current={n === page ? 'page' : undefined}
-          className={`${pageLinkClass} font-mono ${n === page ? 'border-accent text-accent' : idle}`}
+          className={`${pageLinkClass} ${n === page ? 'border-fg bg-fg font-bold text-bg' : idle}`}
         >
           {n}
         </Link>

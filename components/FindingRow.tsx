@@ -6,19 +6,19 @@ import { cveRecordUrl, type CveDisclosure } from '@/lib/disclosures'
 /** 단독 성과가 아닌 항목의 귀속 표시. 묶음 제목과 개별 항목이 같은 모양을 쓴다. */
 export function Attribution({ children }: { children: string }) {
   return (
-    <span className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-line bg-surface/60 px-2.5 py-1 text-xs text-muted">
-      <Users size={12} className="flex-shrink-0 text-accent" aria-hidden="true" />
+    <span className="mt-3 inline-flex items-center gap-2 text-sm text-muted">
+      <Users size={15} className="flex-shrink-0" aria-hidden="true" />
       {children}
     </span>
   )
 }
 
-const idClass = 'link-accent inline-flex items-center gap-1.5 font-mono text-sm font-semibold'
+const idClass = 'link-accent inline-flex min-h-8 items-center gap-1.5 font-bold tabular-nums'
 
 function FindingId({ finding }: { finding: CveDisclosure }) {
   // FVE 는 상세 비공개라 url 이 없을 수 있다. CVE 는 항목 url 또는 cve.org 레코드.
   const href = finding.url ?? (finding.id.startsWith('CVE') ? cveRecordUrl(finding.id) : null)
-  if (!href) return <span className="font-mono text-sm font-semibold text-fg">{finding.id}</span>
+  if (!href) return <span className="font-bold tabular-nums">{finding.id}</span>
   // '/' 로 시작하면 우리 분석 글 - i18n Link 로 로케일 접두어를 붙이고 같은 탭에서 연다.
   if (href.startsWith('/')) {
     return (
@@ -52,21 +52,20 @@ export default async function FindingRow({
   return (
     <li
       id={finding.id.toLowerCase()}
-      className="grid scroll-mt-24 gap-3 py-5 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-6"
+      className="grid scroll-mt-20 gap-x-8 gap-y-2 border-t border-line py-5 md:grid-cols-[15rem_minmax(0,1fr)]"
     >
-      <div className="flex flex-col items-start gap-2">
+      <div className="flex flex-wrap items-baseline gap-x-4 md:flex-col md:items-start">
         <FindingId finding={finding} />
-        <time dateTime={finding.date} className="font-mono text-xs text-faint">
+        <time dateTime={finding.date} className="text-sm tabular-nums text-muted">
           {finding.date}
         </time>
       </div>
       <div>
-        <p className="text-sm leading-relaxed text-fg">{summary}</p>
-        <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
-          <span className="chip">{t(`categories.${finding.category}.label`)}</span>
+        <p className="text-lg leading-snug">{summary}</p>
+        <p className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted">
+          <span>{t(`categories.${finding.category}.label`)}</span>
           {finding.cvss && finding.severity && (
             <span>
-              <strong className="font-medium text-fg">{t('impact')}:</strong>{' '}
               {t('cvss', {
                 score: String(finding.cvss),
                 severity: t(`severity.${finding.severity}`),

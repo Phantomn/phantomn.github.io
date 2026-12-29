@@ -1,140 +1,98 @@
 import { useTranslations } from 'next-intl'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
-import { Layers, ArrowLeft, ArrowRight } from 'lucide-react'
 import type { SeriesPart } from '@/lib/blog'
 
-function PartNumber({ part, active }: { part: number; active: boolean }) {
-  return (
-    <span
-      aria-hidden
-      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-xs ${
-        active ? 'bg-accent text-bg' : 'border border-line text-faint'
-      }`}
-    >
-      {part}
-    </span>
-  )
-}
-
-/**
- * Top-of-article series card: lists every part with the current one
- * highlighted. Rendered only for posts that belong to a series.
- */
+/** Every part of a series, above the text. The numbers are the reading order. */
 export function SeriesNav({ title, parts }: { title: string; parts: SeriesPart[] }) {
   const t = useTranslations('blog')
   if (parts.length < 2) return null
   const current = parts.find((p) => p.isCurrent)
 
   return (
-    <nav aria-label={t('articleSeries')} className="panel mb-10 overflow-hidden">
-      <div className="flex items-center gap-2 border-b border-line px-5 py-3">
-        <Layers size={14} className="text-accent" />
-        <span className="eyebrow">{t('series')}</span>
+    <details className="group mb-12 border-y border-line">
+      <summary className="focus-ring flex cursor-pointer list-none flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4 [&::-webkit-details-marker]:hidden">
+        <span data-translate={current?.localized ? undefined : true} className="text-lg font-bold">
+          {title}
+        </span>
         {current && (
-          <span className="ml-auto font-mono text-xs text-faint">
+          <span className="text-muted underline decoration-1 underline-offset-4">
             {t('partOf', { part: current.part, total: parts.length })}
           </span>
         )}
-      </div>
-
-      <div className="px-3 py-3 sm:px-4">
-        <p
-          data-translate={current?.localized ? undefined : true}
-          className="px-2 pb-2 text-sm font-semibold tracking-tight text-fg"
-        >
-          {title}
-        </p>
-        <ol className="space-y-0.5">
-          {parts.map((p) =>
-            p.isCurrent ? (
-              <li key={p.slug}>
-                <span
-                  aria-current="page"
-                  className="flex items-center gap-3 rounded-md bg-accent/5 px-2 py-2 text-sm text-fg"
-                >
-                  <PartNumber part={p.part} active />
-                  <span className="font-medium">
-                    <span className="sr-only">{t('partLabel', { part: p.part })} </span>
-                    <span data-translate={p.localized ? undefined : true}>{p.label}</span>
-                  </span>
-                  <span className="eyebrow ml-auto text-accent">{t('youAreHere')}</span>
+      </summary>
+      <nav aria-label={t('articleSeries')}>
+        <ol className="pb-4">
+          {parts.map((p) => {
+            const label = (
+              <>
+                <span className="w-7 flex-shrink-0 tabular-nums">
+                  <span className="sr-only">{t('partLabel', { part: p.part })} </span>
+                  <span aria-hidden="true">{p.part}</span>
                 </span>
-              </li>
-            ) : (
+                <span data-translate={p.localized ? undefined : true}>{p.label}</span>
+              </>
+            )
+            return (
               <li key={p.slug}>
-                <Link
-                  href={`/blog/${p.slug}`}
-                  className="group flex items-center gap-3 rounded-md px-2 py-2 text-sm text-muted transition-colors hover:bg-accent/5 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                >
-                  <PartNumber part={p.part} active={false} />
-                  <span className="transition-colors group-hover:text-fg">
-                    <span className="sr-only">{t('partLabel', { part: p.part })} </span>
-                    <span data-translate={p.localized ? undefined : true}>{p.label}</span>
+                {p.isCurrent ? (
+                  <span
+                    aria-current="page"
+                    className="flex min-h-11 items-baseline gap-3 py-2 font-bold"
+                  >
+                    {label}
                   </span>
-                </Link>
+                ) : (
+                  <Link
+                    href={`/blog/${p.slug}`}
+                    className="focus-ring flex min-h-11 items-baseline gap-3 py-2 text-muted decoration-1 underline-offset-4 transition-colors hover:text-fg hover:underline"
+                  >
+                    {label}
+                  </Link>
+                )}
               </li>
-            ),
-          )}
+            )
+          })}
         </ol>
-      </div>
-    </nav>
+      </nav>
+    </details>
   )
 }
 
-/**
- * Bottom-of-article previous/next pager within a series. A lone card (first
- * or last part) spans the full row instead of floating in one column.
- */
+/** Previous and next part, below the text. */
 export function SeriesPager({ parts }: { parts: SeriesPart[] }) {
   const t = useTranslations('blog')
-  if (parts.length < 2) return null
-  const idx = parts.findIndex((p) => p.isCurrent)
-  if (idx === -1) return null
-  const prev = parts[idx - 1]
-  const next = parts[idx + 1]
-  if (!prev && !next) return null
+  const at = parts.findIndex((p) => p.isCurrent)
+  if (parts.length < 2 || at === -1) return null
+  const neighbours = [
+    { part: parts[at - 1], message: 'previousPart', Icon: ArrowLeft },
+    { part: parts[at + 1], message: 'nextPart', Icon: ArrowRight },
+  ] as const
 
   return (
     <nav
       aria-label={t('seriesNav')}
-      className={`mt-16 grid gap-4 border-t border-line pt-8 ${
-        prev && next ? 'sm:grid-cols-2' : 'sm:grid-cols-1'
-      }`}
+      className="mt-16 grid gap-x-10 border-t border-line sm:grid-cols-2"
     >
-      {prev && (
-        <Link
-          href={`/blog/${prev.slug}`}
-          className="panel group p-4 transition-colors hover:border-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        >
-          <span className="eyebrow flex items-center gap-1">
-            <ArrowLeft size={12} />
-            {t('previousPart', { part: prev.part })}
-          </span>
-          <span
-            data-translate={prev.localized ? undefined : true}
-            className="mt-1.5 block text-sm font-medium text-fg transition-colors group-hover:text-accent"
+      {neighbours.map(({ part, message, Icon }) =>
+        part ? (
+          <Link
+            key={message}
+            href={`/blog/${part.slug}`}
+            className={`focus-ring group block py-6 ${message === 'nextPart' ? 'sm:col-start-2' : ''}`}
           >
-            {prev.label}
-          </span>
-        </Link>
-      )}
-
-      {next && (
-        <Link
-          href={`/blog/${next.slug}`}
-          className="panel group p-4 transition-colors hover:border-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-right"
-        >
-          <span className="eyebrow flex items-center gap-1 sm:justify-end">
-            {t('nextPart', { part: next.part })}
-            <ArrowRight size={12} />
-          </span>
-          <span
-            data-translate={next.localized ? undefined : true}
-            className="mt-1.5 block text-sm font-medium text-fg transition-colors group-hover:text-accent"
-          >
-            {next.label}
-          </span>
-        </Link>
+            <span className="flex items-center gap-2 text-muted">
+              <Icon size={15} aria-hidden="true" />
+              {t(message, { part: part.part })}
+            </span>
+            <span
+              data-translate={part.localized ? undefined : true}
+              className="mt-2 block text-xl font-bold leading-snug tracking-[-0.02em] decoration-1 underline-offset-4 group-hover:underline"
+            >
+              {part.label}
+            </span>
+          </Link>
+        ) : null,
       )}
     </nav>
   )

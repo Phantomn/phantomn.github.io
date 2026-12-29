@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import PageHeader from '@/components/PageHeader'
-import { Scale } from 'lucide-react'
 import portfolioData from '@/data/portfolio.json'
 import { formatDate } from '@/lib/format'
 import { pageAlternates } from '@/lib/seo'
@@ -33,12 +32,7 @@ export default async function DisclaimerPage({ params }: { params: Promise<{ loc
     <main id="main-content" className="min-h-screen bg-bg">
       <PageHeader
         crumbs={[{ label: t('title') }]}
-        title={
-          <span className="flex items-center">
-            <Scale size={32} className="mr-3 text-faint" aria-hidden="true" />
-            {t('title')}
-          </span>
-        }
+        title={t('title')}
         intro={
           <>
             {t('lastUpdated')}: {formatDate(LAST_UPDATED, locale)}
@@ -46,37 +40,33 @@ export default async function DisclaimerPage({ params }: { params: Promise<{ loc
         }
       />
 
-      <div className="container-max section-padding py-12">
-        <div className="mx-auto max-w-4xl">
-          <div className="panel p-8 md:p-12">
-            <div className="prose prose-lg max-w-none">
-              <section className="mb-8">
-                <h2 className="mb-4 text-2xl font-bold text-fg">{t('personalViewsTitle')}</h2>
-                <p className="leading-relaxed text-muted">{t('personalViewsBody')}</p>
-              </section>
+      <div className="container-max section-padding pt-10">
+        <div className="max-w-[44em] space-y-14 text-lg leading-[1.75]">
+          <section>
+            <h2 className="section-title mb-4">{t('personalViewsTitle')}</h2>
+            <p>{t('personalViewsBody')}</p>
+          </section>
 
-              <section className="mb-8">
-                <h2 className="mb-4 text-2xl font-bold text-fg">{t('securityResearchTitle')}</h2>
-                <p className="leading-relaxed text-muted">{t('securityResearchBody')}</p>
-              </section>
+          <section>
+            <h2 className="section-title mb-4">{t('securityResearchTitle')}</h2>
+            <p>{t('securityResearchBody')}</p>
+          </section>
 
-              <section className="mb-8">
-                <h2 className="mb-4 text-2xl font-bold text-fg">{t('noWarrantyTitle')}</h2>
-                <p className="leading-relaxed text-muted">{t('noWarrantyBody')}</p>
-              </section>
+          <section>
+            <h2 className="section-title mb-4">{t('noWarrantyTitle')}</h2>
+            <p>{t('noWarrantyBody')}</p>
+          </section>
 
-              <section>
-                <h2 className="mb-4 text-2xl font-bold text-fg">{t('questionsTitle')}</h2>
-                <p className="leading-relaxed text-muted">
-                  {t('questionsBody')}{' '}
-                  <a href={`mailto:${email}`} className="link-accent">
-                    {email}
-                  </a>
-                  .
-                </p>
-              </section>
-            </div>
-          </div>
+          <section>
+            <h2 className="section-title mb-4">{t('questionsTitle')}</h2>
+            <p>
+              {t('questionsBody')}{' '}
+              <a href={`mailto:${email}`} className="link-accent">
+                {email}
+              </a>
+              .
+            </p>
+          </section>
         </div>
       </div>
     </main>
