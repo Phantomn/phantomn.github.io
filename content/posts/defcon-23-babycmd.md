@@ -1,9 +1,7 @@
 ---
-title: 'DEF CON 23 CTF Qualifier: babycmd'
+title: 'babycmd: the blacklist forgot something (DEF CON 23)'
 date: 2015-05-15T00:00:00.000Z
-excerpt: >-
-  Solving DEF CON 23's babycmd: command injection via blacklist bypass on a
-  64-bit Linux binary, with a shell-escape technique.
+excerpt: 'A 64-bit binary that filters your command. One way of writing it gets past the filter and gives you a shell.'
 tags:
   - ctf
   - writeup

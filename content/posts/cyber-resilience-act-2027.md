@@ -1,12 +1,7 @@
 ---
-title: What the CRA Changes in 2027 - How 62443 Became the Baseline Standard for CE Marking
+title: 'From 2027, CE marking means security too'
 date: 2026-08-07T00:00:00.000Z
-excerpt: >-
-  The EU Cyber Resilience Act (Regulation (EU) 2024/2847) is the world's first
-  law to mandate cybersecurity for physical products with digital elements. This
-  post lays out the incoming timeline (reporting obligations on 2026-09-11, full
-  application on 2027-12-11), how 62443 becomes the basis of CE marking as a
-  harmonised standard, and the 6 CRA-specific requirements 62443 does not cover.
+excerpt: 'The EU Cyber Resilience Act, Regulation (EU) 2024/2847, is on its way: reporting from 2026-09-11, everything from 2027-12-11. I go through how 62443 becomes the ground for CE marking, and the 6 requirements it does not cover.'
 tags:
   - cra
   - cyber-resilience-act

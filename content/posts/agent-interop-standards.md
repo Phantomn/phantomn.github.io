@@ -1,10 +1,7 @@
 ---
-title: Agent Interoperability Standards - MCP, A2A, AGENTS.md, SKILL.md
+title: 'MCP, A2A, AGENTS.md, SKILL.md: who does what'
 date: 2026-08-02T00:00:00.000Z
-excerpt: >-
-  A single-page summary of four standards in the agent ecosystem. MCP (tool access), A2A
-  (agent-to-agent communication), AGENTS.md (project rules), and SKILL.md (task procedures) -
-  what each standardizes and how they complement one another.
+excerpt: 'Four standards that sound alike. One opens tools, one lets agents talk, one holds the project rules, one holds the steps of a task. Here they are on one page.'
 tags:
   - ai-agents
   - mcp

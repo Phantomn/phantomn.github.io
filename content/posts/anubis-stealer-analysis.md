@@ -1,7 +1,7 @@
 ---
-title: 'Anubis Stealer: Malware Analysis'
+title: 'Anubis: how a banking trojan moves in'
 date: 2021-01-01T00:00:00.000Z
-excerpt: 'Static and dynamic analysis of the Anubis banking trojan/stealer: persistence mechanisms, C2 communication, and credential theft techniques'
+excerpt: 'How it stays on the device, who it calls home to, and how it takes the passwords.'
 tags:
   - malware
   - stealer

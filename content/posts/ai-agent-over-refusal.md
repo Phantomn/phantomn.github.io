@@ -1,10 +1,10 @@
 ---
-title: 'When an AI Says It Can’t Help, Did the Model Actually Refuse?'
+title: "\"I can't help with that.\" Did the model say so?"
 date: '2026-12-16'
-excerpt: 'One inaccessible attachment can cost you an answer the agent already has. Here is how to diagnose over-refusal and test a fix without changing permissions.'
+excerpt: 'One attachment would not open, and the agent gave up on the report it could already read. How to find that kind of refusal and fix it without loosening any permission.'
 tags: [ai-agents, llm-evaluation, software-engineering]
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'How AI agents go wrong'
 seriesPart: 2
 seriesLabel: 'Over-refusal'
 ---

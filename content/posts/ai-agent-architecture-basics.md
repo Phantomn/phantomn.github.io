@@ -1,10 +1,7 @@
 ---
-title: AI Agent Architecture Fundamentals - Sub-Agents, Multi-Agent Patterns, and the Harness
+title: 'How an AI agent is put together'
 date: 2026-08-03T00:00:00.000Z
-excerpt: >-
-  From what an agent is, to sub-agent interaction, to a catalog of multi-agent patterns, to the
-  harness engineering that wraps it all. A single-article summary of the fundamentals of
-  designing AI agent systems.
+excerpt: 'What an agent is, how sub-agents talk, the common multi-agent shapes, and the harness that keeps all of it in line.'
 tags:
   - ai-agents
   - multi-agent-systems

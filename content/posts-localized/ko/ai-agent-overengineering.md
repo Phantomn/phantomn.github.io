@@ -1,12 +1,12 @@
 ---
-title: 'CSV 내보내기 버튼에 플러그인 시스템이 필요한 때는 언제일까?'
+title: '내보내기 버튼에 플러그인이 필요한 날은 언제일까'
 date: '2026-12-17'
-excerpt: '같은 CSV를 만드는 설계도 관리해야 할 설정과 실패 지점은 다를 수 있다. 지금 필요한 구조와 아직 필요하지 않은 구조를 구분한다.'
+excerpt: '두 설계 모두 같은 CSV를 만들어요. 다만 한쪽에는 관리할 설정과 새로 고장 날 곳이 딸려 와요.'
 tags: ['AI Agents', 'Overengineering', 'Agent Harness']
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'AI 에이전트는 이렇게 틀려요'
 seriesPart: 10
-seriesLabel: 'Overengineering'
+seriesLabel: '과한 설계'
 ---
 
 대시보드에 버튼 하나를 추가하려 한다. 현재 목록을 합의한 열 순서의 CSV로 내려받는 버튼이다. 에이전트는 형식 선택과 플러그인 등록기, 설정 키를 제안한다. 이 설계와 CSV 변환 함수를 직접 부르는 설계는 정상 입력에서 같은 파일을 내놓을 수 있다. 차이는 요청에 없던 형식 조회를 거치는 순간 드러난다.

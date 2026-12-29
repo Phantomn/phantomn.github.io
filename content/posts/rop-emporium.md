@@ -1,9 +1,7 @@
 ---
-title: 'ROP Emporium: ret2win and callme'
+title: 'ROP Emporium: ret2win, then callme'
 date: 2019-01-01T00:00:00.000Z
-excerpt: >-
-  Writeups for the ROP Emporium ret2win (basic ROP control-flow hijacking)
-  and callme (chained function calls with specific arguments) challenges.
+excerpt: 'First you steer the program to one function. Then you call several, each with the right arguments.'
 tags:
   - wargame
   - writeup

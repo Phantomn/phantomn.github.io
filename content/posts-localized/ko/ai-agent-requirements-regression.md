@@ -1,12 +1,12 @@
 ---
-title: '새 저장 버튼은 되는데, 이번 수정이 Ctrl+Enter 저장을 망가뜨렸을까?'
+title: '새 저장 버튼은 돼요. Ctrl+Enter는요?'
 date: '2026-12-17'
-excerpt: '수정 전후로 버튼과 단축키의 저장 결과를 각각 확인한다. 검증 누락, 기존 결함, 새 회귀는 모두 같은 설정값으로 보일 수 있다.'
+excerpt: '설정이 그대로라면 시험을 안 했거나, 원래 고장이었거나, 방금 망가뜨린 거예요. 고치기 전과 후에 두 가지 저장을 모두 해 봐요.'
 tags: ['AI Agents', 'Requirements Traceability', 'Regression Testing']
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'AI 에이전트는 이렇게 틀려요'
 seriesPart: 12
-seriesLabel: 'Requirements Preservation and Regression'
+seriesLabel: '요구사항 보존과 회귀'
 ---
 
 설정 화면에 저장 버튼을 추가해 달라고 했다. 버튼을 누른 뒤 설정을 닫았다 열어도 값이 남는다. 그런데 Ctrl+Enter를 눌러 바꾼 값은 다시 열면 사라져 있다. 이번 패치가 단축키를 망가뜨렸을까? 버튼 테스트가 통과했다는 사실로는 알 수 없다. 기준 버전과 후보 패치에서 같은 단축키 조건을 확인해야 한다.

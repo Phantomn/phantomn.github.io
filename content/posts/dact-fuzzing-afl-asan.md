@@ -1,10 +1,7 @@
 ---
-title: 'Fuzzing dact 0.8.42 with AFL + ASan: a stack buffer overflow in dact_process_file'
+title: 'AFL found a hole in dact 0.8.42'
 date: 2022-03-13T00:00:00.000Z
-excerpt: >-
-  How a stack buffer overflow was found in the compression utility dact using
-  AFL and AddressSanitizer. Root-cause analysis of a file_extd_urls array
-  overflow triggered by a crafted DACT header.
+excerpt: 'A crafted DACT header runs past the file_extd_urls array, and dact_process_file overflows its stack. AFL found the crash, AddressSanitizer showed me where.'
 tags:
   - fuzzing
   - afl

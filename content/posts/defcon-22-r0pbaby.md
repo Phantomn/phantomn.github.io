@@ -1,10 +1,7 @@
 ---
-title: 'DEF CON 22 CTF Qualifier: r0pbaby'
+title: 'r0pbaby: your first 64-bit ROP, from DEF CON 22'
 date: 2014-05-16T00:00:00.000Z
-excerpt: >-
-  Solving DEF CON 22 CTF Qualifier's r0pbaby: leaking the shared library base,
-  finding gadgets via PLT/GOT, and building a 64-bit ROP chain to call
-  system().
+excerpt: 'Get the library base, find the gadgets, and chain them until system() runs.'
 tags:
   - ctf
   - writeup

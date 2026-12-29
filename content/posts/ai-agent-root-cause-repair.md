@@ -1,10 +1,10 @@
 ---
-title: 'A renamed project still shows its old name. Where did the value go stale?'
+title: 'I renamed the project. The old name is still there.'
 date: '2026-12-17'
-excerpt: 'Follow the saved value across the store, shared cache, and screen. A visible fix can hide a failed write or stale read instead of preventing recurrence.'
+excerpt: 'Store, shared cache or screen: one of the three is holding on. Fix only the screen and the failed write stays hidden.'
 tags: ['AI Agents', 'Root Cause Analysis', 'Program Repair']
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'How AI agents go wrong'
 seriesPart: 11
 seriesLabel: 'Symptom-Level Repair'
 ---

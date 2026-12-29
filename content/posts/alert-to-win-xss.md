@@ -1,8 +1,7 @@
 ---
-title: 'alert(1) to win'
+title: 'alert(1) to win, stage by stage'
 date: 2023-08-27T00:00:00.000Z
-excerpt: >-
-  Walkthrough of the "alert(1) to win" XSS challenge.
+excerpt: 'An XSS game with one rule: make alert(1) run.'
 tags:
   - ctf
   - writeup

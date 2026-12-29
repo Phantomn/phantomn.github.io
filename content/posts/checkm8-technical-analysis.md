@@ -1,9 +1,7 @@
 ---
-title: Technical Analysis of the checkm8 Exploit
+title: 'checkm8: the bug Apple cannot patch out'
 date: 2019-10-05T00:00:00.000Z
-excerpt: >-
-  An in-depth analysis of checkm8, the BootROM exploit for Apple A5-A11 SoCs:
-  the USB DFU stack use-after-free, heap grooming, and AArch64 shellcode execution.
+excerpt: 'It lives in the BootROM of A5 to A11 chips. A use-after-free in the USB DFU stack, some heap grooming, and AArch64 shellcode at the end.'
 tags:
   - checkm8
   - iphone

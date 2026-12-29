@@ -1,9 +1,7 @@
 ---
-title: 'Suninatas Wargame Writeup'
+title: 'Suninatas: Forensics 14, 15, 18 and a login'
 date: 2023-08-27T00:00:00.000Z
-excerpt: >-
-  A collection of Suninatas wargame writeups covering Forensics 14, 15, 18,
-  and Simple Login.
+excerpt: 'Three forensics problems and Simple Login.'
 tags:
   - wargame
   - writeup

@@ -1,12 +1,7 @@
 ---
-title: 'Grammar-Based Fuzzing: What Random Mutation Misses'
+title: 'What random fuzzing never reaches'
 date: 2026-08-13T00:00:00.000Z
-excerpt: >-
-  Why random-mutation fuzzers lose coverage on structured protocols, and how to
-  model a PDU with a grammar to systematically traverse field combinations.
-  Covers And/Or combinatorial-explosion control, automatic boundary-value
-  generation, automatic Size-field computation, and Lua-based checksum
-  recomputation.
+excerpt: 'Flip bits in a structured protocol and most packets die at the door. Give the fuzzer a grammar instead: field combinations without the explosion, boundary values, Size fields, and checksums recomputed in Lua.'
 tags:
   - fuzzing
   - grammar-fuzzing

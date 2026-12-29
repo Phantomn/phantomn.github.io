@@ -1,7 +1,7 @@
 ---
-title: 'Doing ROP on AArch64: CTF Style'
+title: 'ROP on AArch64, the CTF way'
 date: 2020-02-10T00:00:00.000Z
-excerpt: 'A hands-on look at the AArch64 calling convention, Link Register control, and ROP chain construction for CTF-style exploitation'
+excerpt: 'There is no return address waiting on the stack where you expect it. You go through the Link Register instead, and the chain follows from there.'
 tags:
   - aarch64
   - arm64

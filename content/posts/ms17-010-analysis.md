@@ -1,9 +1,7 @@
 ---
-title: 'MS17-010 (EternalBlue): SMBv1 Exploit Analysis'
+title: 'EternalBlue, packet by packet (MS17-010)'
 date: 2017-03-14T00:00:00.000Z
-excerpt: >-
-  MS17-010 EternalBlue analysis - the SMBv1 buffer overflow exploit used in WannaCry
-  and NotPetya, and a packet-level analysis of the Metasploit module
+excerpt: 'The SMBv1 overflow behind WannaCry and NotPetya, read through what the Metasploit module actually sends.'
 tags:
   - ms17-010
   - eternalblue

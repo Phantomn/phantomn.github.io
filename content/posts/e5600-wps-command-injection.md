@@ -1,7 +1,7 @@
 ---
-title: E5600 Router WPS PIN Command Injection
+title: 'The E5600 router runs your WPS PIN as a command'
 date: 2021-01-01T00:00:00.000Z
-excerpt: A command injection vulnerability found in the WPS PIN handling of the E5600 router - authenticated remote code execution via a crafted WPS PIN parameter
+excerpt: 'The PIN field takes more than a PIN. Log in, send a crafted one, and the router executes it.'
 tags:
   - iot
   - router

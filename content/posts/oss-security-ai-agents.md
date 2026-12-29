@@ -1,10 +1,7 @@
 ---
-title: Dissecting Open-Source Security AI Agents - CAI, PentAGI, OpenManus, CRS
+title: 'I opened up four security AI agents'
 date: 2026-08-04T00:00:00.000Z
-excerpt: >-
-  A breakdown of four open-source agent frameworks (CAI, PentAGI, OpenManus, CRS) grounded in
-  their actual code and papers, plus what DARPA AIxCC revealed about the current state of
-  autonomous vulnerability discovery and patching.
+excerpt: 'CAI, PentAGI, OpenManus and CRS, read from their code and papers. Then what DARPA AIxCC says about how far this has really come.'
 tags:
   - security
   - ai-agents

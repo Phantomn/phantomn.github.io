@@ -1,12 +1,7 @@
 ---
-title: Anatomy of Achilles Certification - How Industrial Control Devices Get Fuzzed
+title: 'What an Achilles certification does to a PLC'
 date: 2026-08-10T00:00:00.000Z
-excerpt: >-
-  An anatomy of how Achilles Communications Certification (ACC) tests PLCs, RTUs, and
-  industrial switches. It covers the classification of 31 L1 / 54 L2 test cases, the seven
-  test types (Scans, Storms, Fuzzers, Grammars), control-protocol coverage from the IP stack
-  up to DNP3, Modbus, and IEC 61850, and what the Normal/Warning/Failure monitors actually
-  determine.
+excerpt: 'I took the test itself apart. 31 L1 and 54 L2 test cases, seven kinds of test, protocols from the IP stack up to DNP3, Modbus and IEC 61850, and what Normal, Warning and Failure really mean.'
 tags:
   - ics
   - ot

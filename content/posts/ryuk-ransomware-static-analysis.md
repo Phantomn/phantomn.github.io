@@ -1,9 +1,7 @@
 ---
-title: Static Analysis of a Ryuk Ransomware Sample (Hermes Variant)
+title: 'Ryuk, taken apart without running it'
 date: 2022-03-04T00:00:00.000Z
-excerpt: >-
-  Static reverse engineering of two 32-bit PE binaries identified as Ryuk ransomware (Hermes variant). Covers the
-  dropper/loader and the encryption payload, including persistence, process injection, and VSS deletion behavior.
+excerpt: 'Two 32-bit files from the Hermes line. One drops and loads, the other encrypts. How they stay, inject into processes and delete the VSS backups.'
 tags:
   - malware
   - ransomware

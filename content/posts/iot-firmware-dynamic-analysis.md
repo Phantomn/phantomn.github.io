@@ -1,10 +1,7 @@
 ---
-title: 'IoT Firmware Dynamic Analysis: Emulating Embedded Linux Firmware with FIRMADYNE'
+title: 'Running a router without the router'
 date: 2021-01-01T00:00:00.000Z
-excerpt: >-
-  A research summary covering automated dynamic analysis techniques for Linux-based embedded
-  firmware. Explains FIRMADYNE's emulation strategy, peripheral modeling, and vulnerability
-  discovery methodology.
+excerpt: 'FIRMADYNE boots embedded Linux firmware on your computer. How it fakes the missing hardware, and how that helps find bugs.'
 tags:
   - iot
   - firmware

@@ -1,10 +1,10 @@
 ---
-title: 'Why did a blank-search fix also change the menu?'
+title: 'I fixed a blank search. Why did the menu change?'
 date: '2026-12-17'
-excerpt: 'A passing bug test does not explain every edit. Use the baseline, the patch and an independent behavior check to tell unnecessary edits from changes the fix really needs.'
+excerpt: 'The bug test passes, and that proves nothing about the other edits. Compare against the original to see which changes the fix needed.'
 tags: ['AI Agents', 'Over-editing', 'Agent Harness']
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'How AI agents go wrong'
 seriesPart: 9
 seriesLabel: 'Over-editing'
 ---

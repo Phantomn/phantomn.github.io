@@ -1,11 +1,7 @@
 ---
-title: 'Why "IEC 62443-4-2 Certified" Means Nothing on Its Own'
+title: '"IEC 62443-4-2 certified" tells you almost nothing'
 date: 2026-08-08T00:00:00.000Z
-excerpt: >-
-  When a manufacturer says "we're IEC 62443-4-2 SL2 certified," the sentence alone tells you
-  nothing about what was actually verified. This post dissects the arithmetic behind the three
-  numbers (RA, NAR, TR) printed on a certificate, the decisive difference between N/A and
-  out-of-scope, and why confusing SL-T/SL-C/SL-D/SL-A ruins any reading of the certificate.
+excerpt: 'Ask for the certificate and read 3 numbers: RA, NAR and TR. Then see how N/A differs from out of scope, and why mixing up SL-T, SL-C, SL-D and SL-A spoils everything.'
 tags:
   - iec-62443
   - certification

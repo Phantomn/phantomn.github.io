@@ -1,8 +1,7 @@
 ---
-title: 'SUA CTF 2019 Writeup'
+title: 'SUA CTF 2019, what I solved'
 date: 2019-10-01T00:00:00.000Z
-excerpt: >-
-  Writeups for SUA CTF 2019 challenges in the pwn and reversing categories.
+excerpt: 'Pwn and reversing.'
 tags:
   - ctf
   - writeup

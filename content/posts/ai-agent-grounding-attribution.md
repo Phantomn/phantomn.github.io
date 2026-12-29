@@ -1,13 +1,13 @@
 ---
-title: The code link is right. Why can’t we verify the retry count?
+title: 'The link is right and the answer still is not proven'
 date: '2026-12-17'
-excerpt: Separate a 30-second export timeout from the retry claim to tell when the citation needs repair and when the answer does.
+excerpt: 'The code shows a 30-second timeout. It says nothing about retries. When do you fix the citation, and when do you fix the answer?'
 tags:
 - ai-agents
 - llm-evaluation
 - software-engineering
 seriesId: ai-agent-failure-modes
-series: AI Agent Failure Modes
+series: 'How AI agents go wrong'
 seriesPart: 5
 seriesLabel: Grounding and Attribution
 ---

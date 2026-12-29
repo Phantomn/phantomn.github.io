@@ -1,10 +1,10 @@
 ---
-title: 'AI가 “못 한다”고 할 때, 정말 모델이 거부한 걸까?'
+title: '"도와드릴 수 없어요", 정말 모델이 한 말일까'
 date: '2026-12-16'
-excerpt: '첨부 하나에 막힌 에이전트가 눈앞의 보고서까지 놓치는 이유. 과잉 거부를 구분하고, 권한을 그대로 둔 채 작업이 나아졌는지 확인하는 법.'
+excerpt: '첨부 하나가 열리지 않자 눈앞의 보고서까지 포기했어요. 이런 거부를 찾아내서, 권한은 그대로 두고 고치는 방법이에요.'
 tags: [ai-agents, llm-evaluation, software-engineering]
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'AI 에이전트는 이렇게 틀려요'
 seriesPart: 2
 seriesLabel: '과잉 거부'
 ---

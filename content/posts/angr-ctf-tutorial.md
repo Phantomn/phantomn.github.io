@@ -1,10 +1,7 @@
 ---
-title: 'Angr for CTF: A Symbolic Execution Tutorial'
+title: 'Letting angr solve the crackme'
 date: 2020-01-01T00:00:00.000Z
-excerpt: >-
-  A practical guide to using angr for CTF binary analysis: symbolic execution basics, find/avoid
-  strategies, setting up symbolic registers and stack arguments, and solving crackmes
-  automatically
+excerpt: 'Symbolic execution from the start: telling angr what to find and what to avoid, setting registers and stack arguments, and leaving the maths to it.'
 tags:
   - angr
   - symbolic-execution

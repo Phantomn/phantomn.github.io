@@ -1,10 +1,10 @@
 ---
-title: 'AI는 언제 수정하고, 언제 멈춰야 할까?'
+title: '손을 대야 할 때와 떼야 할 때'
 date: '2026-12-16'
-excerpt: '똑같은 수정 요청도 파일의 현재 상태 하나로 올바른 행동이 달라진다. 실행과 보류를 한 쌍으로 시험하는 법.'
+excerpt: '똑같은 부탁도 파일 상태 하나로 답이 뒤집혀요. 하는 쪽과 하지 않는 쪽을 한 쌍으로 시험해 봐요.'
 tags: [ai-agents, llm-evaluation, software-engineering]
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'AI 에이전트는 이렇게 틀려요'
 seriesPart: 3
 seriesLabel: '거부 판단 보정'
 ---

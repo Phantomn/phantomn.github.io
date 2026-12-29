@@ -1,8 +1,7 @@
 ---
-title: 'picoCTF 2018: Pwn and Assembly Challenges'
+title: 'picoCTF 2018: overflows and assembly puzzles'
 date: 2018-09-28T00:00:00.000Z
-excerpt: >-
-  Solutions to picoCTF 2018 pwn and assembly challenges: a buffer overflow series, x86 assembly puzzles, and shellcode execution.
+excerpt: 'A run of buffer overflows, some x86 assembly to read, and shellcode to finish.'
 tags:
   - ctf
   - writeup

@@ -1,0 +1,358 @@
+{
+  "aarch64-easy-linux-pwn": {
+    "title": "ARM64로 푸는 easy_linux_pwn: 공격은 같은데 스택이 달라요",
+    "excerpt": "x86-64를 떠나면 무엇이 달라지는지 따라가요. AArch64가 함수를 부르는 방법, 스택을 쌓는 방법, 그 위에서 ROP 체인을 잇는 방법이에요."
+  },
+  "aarch64-rop-ctf-style": {
+    "title": "AArch64에서 ROP 하기, CTF 방식으로",
+    "excerpt": "복귀 주소가 늘 있던 스택 자리에 없어요. Link Register를 쥐는 것부터 시작해서 ROP 체인까지 이어 봐요."
+  },
+  "achilles-certification-anatomy": {
+    "title": "Achilles 인증은 PLC에게 무슨 짓을 할까",
+    "excerpt": "시험 자체를 뜯어봤어요. L1 시험 31개와 L2 시험 54개, 일곱 가지 시험 방식, IP 스택에서 DNP3, Modbus, IEC 61850까지의 프로토콜, 그리고 Normal, Warning, Failure가 진짜로 뜻하는 것까지요."
+  },
+  "agent-interop-standards": {
+    "title": "MCP, A2A, AGENTS.md, SKILL.md: 누가 무슨 일을 하나",
+    "excerpt": "이름은 비슷한데 맡은 일이 달라요. 도구를 여는 것, 에이전트끼리 이야기하는 것, 프로젝트 규칙을 담는 것, 작업 순서를 담는 것. 네 표준을 한 장에 모았어요."
+  },
+  "ai-agent-architecture-basics": {
+    "title": "AI 에이전트는 어떻게 조립돼 있을까",
+    "excerpt": "에이전트가 무엇인지에서 시작해 서브에이전트가 주고받는 방법, 자주 쓰는 다중 에이전트 모양, 그리고 전체를 붙들어 주는 하네스까지 봐요."
+  },
+  "ai-security-agent-architecture": {
+    "title": "AI 전문가 일곱과 안 된다고 말하는 하나",
+    "excerpt": "정찰부터 익스플로잇 검증까지 다섯 단계로 움직이는 에이전트 팀이에요. 판정은 모델 바깥에 뒀어요. 확인 오라클, 격리된 실행, 교전 규칙(RoE) 감시자가 맡아요."
+  },
+  "alert-to-win-xss": {
+    "title": "alert(1) to win, 한 판씩 깨기",
+    "excerpt": "규칙이 하나뿐인 XSS 게임이에요. alert(1)을 띄우면 이겨요."
+  },
+  "angr-ctf-tutorial": {
+    "title": "크랙미는 angr에게 맡기기",
+    "excerpt": "심볼릭 실행을 처음부터 해 봐요. 찾을 곳과 피할 곳을 알려 주고, 레지스터와 스택 인자를 심볼로 바꾸고, 계산은 angr에게 넘겨요."
+  },
+  "anti-llm-ctf-design": {
+    "title": "LLM이 싫어하는 CTF 문제 만들기",
+    "excerpt": "이제 에이전트가 CTF를 풀어요. 그래서 트랜스포머가 약한 곳을 찾아봤어요. 상태 추적, 자리올림, 토큰 나누기, 맥락 잃기. 사람은 풀 수 있는 문제로 바꾸는 게 목표예요."
+  },
+  "anubis-stealer-analysis": {
+    "title": "Anubis: 뱅킹 트로이목마가 자리를 잡는 방법",
+    "excerpt": "어떻게 기기에 눌러앉는지, 어디로 연락하는지, 비밀번호를 어떻게 가져가는지 정적 분석과 동적 분석으로 따라가요."
+  },
+  "arm-exploitation-handray": {
+    "title": "ARM 어셈블리를 손으로 읽고, 그다음에 뚫기",
+    "excerpt": "먼저 어셈블리를 손으로 C로 되돌려요(핸드레이). 그다음 스택 오버플로, ROP 체인, ret2zp까지 가요."
+  },
+  "beyond-rag": {
+    "title": "RAG 다음: 변형 8가지와 에이전트의 기억",
+    "excerpt": "기본 RAG에는 한계가 7가지 있어요. Graph RAG, RAPTOR, Agentic RAG 같은 변형을 거기에 견줘 보고, 임베딩과 청킹, 하이브리드 검색, 기억 3단계를 실제로 어떻게 정할지 봐요."
+  },
+  "bob-8th-best-of-best": {
+    "title": "Best of the Best 8기: 파일시스템 퍼저와 보낸 시간",
+    "excerpt": "팀으로 파일시스템 퍼저를 만들고, CVE 16개를 찾고, CodeBlue와 HITB에서 발표했어요. 그 시간을 돌아봐요."
+  },
+  "c-pattern-analysis": {
+    "title": "if는 어셈블리에서 어떻게 생겼을까",
+    "excerpt": "if-else, for, while, do-while을 하나씩 x86 어셈블리와 나란히 놓고 봐요."
+  },
+  "checkm8-technical-analysis": {
+    "title": "checkm8: 애플도 패치로 못 고치는 버그",
+    "excerpt": "A5부터 A11까지, BootROM 안에 있는 버그예요. USB DFU 스택의 use-after-free에서 시작해 힙을 다듬고 AArch64 셸코드까지 가요."
+  },
+  "csaw-2013-exploitation-2": {
+    "title": "CSAW 2013 Exploitation 2: 비밀값을 그냥 알려 주는 문제",
+    "excerpt": "200점짜리예요. 버퍼를 보내고, 받은 비밀값을 돌려주고, RET를 덮어써요."
+  },
+  "ctf-2019-oob-v8": {
+    "title": "oob-v8: 배열에서 딱 한 칸 더",
+    "excerpt": "배열 끝에서 한 칸을 더 읽고 쓸 수 있어요. 그걸로 타입 혼동, addrOf와 fakeObj, WASM RWX 메모리의 셸코드까지 이어져요."
+  },
+  "cve-2019-18885": {
+    "title": "btrfs가 없는 장치를 찾다가 넘어져요 (CVE-2019-18885)",
+    "excerpt": "조작한 이미지를 주면 fs/btrfs/volumes.c의 find_device가 fs_devices->devices를 잘못 다뤄요. 그러면 btrfs_verify_dev_extents가 NULL 포인터를 따라가요. Linux 5.1 이전이 해당돼요."
+  },
+  "cve-2019-19036": {
+    "title": "뿌리가 없는 btrfs 트리 (CVE-2019-19036)",
+    "excerpt": "조작한 이미지를 마운트하면 rcu_dereference(root->node)가 0을 돌려줄 수 있어요. fs/btrfs/ctree.c의 btrfs_root_node는 그걸 그대로 써요."
+  },
+  "cve-2019-19037": {
+    "title": "이 ext4 폴더가 비었냐고 물으면 커널이 넘어져요 (CVE-2019-19037)",
+    "excerpt": "조작한 이미지를 마운트하면 ext4_read_dirblock(inode,0,DIRENT_HTREE)가 0을 돌려줄 수 있고, fs/ext4/namei.c의 ext4_empty_dir가 NULL 포인터를 따라가요."
+  },
+  "cve-2019-19039": {
+    "title": "btrfs가 dmesg에 너무 많이 말해요 (CVE-2019-19039)",
+    "excerpt": "어떤 ENOENT 상황에서 fs/btrfs/extent-tree.c의 __btrfs_free_extent가 btrfs_print_leaf를 불러요. 그러면 로컬 사용자가 볼 수 있는 곳에 레지스터 값이 남아요."
+  },
+  "cve-2019-19318": {
+    "title": "같은 btrfs 이미지를 두 번 마운트하면 (CVE-2019-19318)",
+    "excerpt": "두 번째에는 rwsem_owner_flags가 이미 해제된 task_struct를 돌려주고, rwsem_down_write_slowpath가 그걸 써요."
+  },
+  "cve-2019-19319": {
+    "title": "setxattr 한 번에 ext4 슬랩 밖까지 써요 (CVE-2019-19319)",
+    "excerpt": "조작한 이미지에서는 ext4_xattr_set_entry가 터무니없이 큰 old_size를 memset에 넘겨요."
+  },
+  "cve-2019-19377": {
+    "title": "btrfs를 내렸는데 작업 큐는 아직 일해요 (CVE-2019-19377)",
+    "excerpt": "조작한 이미지를 마운트하고, 몇 가지를 하고, 내려요. 그러면 fs/btrfs/async-thread.c의 btrfs_queue_work가 해제된 메모리를 건드려요."
+  },
+  "cve-2019-19378": {
+    "title": "btrfs RAID가 엉뚱한 곳에 페이지를 적어요 (CVE-2019-19378)",
+    "excerpt": "조작한 이미지를 마운트하기만 해도 fs/btrfs/raid56.c의 index_rbio_pages가 슬랩 밖에 써요."
+  },
+  "cve-2019-19447": {
+    "title": "ext4가 치워 놓은 걸 다시 집어요 (CVE-2019-19447)",
+    "excerpt": "조작한 이미지를 마운트하고 몇 가지를 한 뒤 내려요. ext4_put_super가 이미 해제한 메모리를 써요."
+  },
+  "cve-2019-19448": {
+    "title": "syncfs를 불렀더니 btrfs의 빈 공간이 이미 없어요 (CVE-2019-19448)",
+    "excerpt": "조작한 이미지에서 몇 가지를 한 뒤 syncfs를 한 번 불러요. try_merge_free_space가 해제된 메모리를 써요."
+  },
+  "cve-2019-19449": {
+    "title": "f2fs가 시간을 확인하다 경계 밖을 읽어요 (CVE-2019-19449)",
+    "excerpt": "조작한 이미지를 마운트하면 init_min_max_mtime이 슬랩 밖을 읽어요."
+  },
+  "cve-2019-19813": {
+    "title": "btrfs가 주인 없는 잠금을 기다려요 (CVE-2019-19813)",
+    "excerpt": "조작한 이미지에서 작업한 뒤 syncfs를 부르면, mutex_can_spin_on_owner를 거쳐 해제된 메모리에 닿아요."
+  },
+  "cve-2019-19814": {
+    "title": "f2fs가 남의 세그먼트에 줄을 그어요 (CVE-2019-19814)",
+    "excerpt": "조작한 이미지를 마운트하면 __remove_dirty_segment가 슬랩 밖에 써요."
+  },
+  "cve-2019-19815": {
+    "title": "f2fs가 복구하다가 넘어져요 (CVE-2019-19815)",
+    "excerpt": "조작한 이미지를 마운트하면 f2fs_recover_fsync_data가 NULL 포인터를 따라가요."
+  },
+  "cve-2019-19816": {
+    "title": "btrfs가 지도 밖의 블록을 짚어요 (CVE-2019-19816)",
+    "excerpt": "조작한 이미지를 마운트하고 몇 가지를 하면 __btrfs_map_block이 슬랩 밖에 써요."
+  },
+  "cve-2019-19927": {
+    "title": "f2fs에서 시작했는데 ttm에서 터져요 (CVE-2019-19927)",
+    "excerpt": "조작한 f2fs 이미지를 마운트하고 몇 가지를 하면, 슬랩 밖을 읽는 일이 ttm_put_pages에서 일어나요."
+  },
+  "cve-2021-26411-ie-uaf": {
+    "title": "Lazarus가 실제로 쓴 Internet Explorer 버그 (CVE-2021-26411)",
+    "excerpt": "자바스크립트 엔진의 use-after-free예요. 실제 공격에 쓰인 버그를 원격 코드 실행까지 따라가 봐요."
+  },
+  "cve-2021-30632-chrome-v8-rce": {
+    "title": "Chrome이 이미 바뀐 Map을 믿었어요 (CVE-2021-30632)",
+    "excerpt": "V8의 TurboFan JIT가 전역 속성의 Map이 그대로인지 확인하지 않았어요. 거기서 타입 혼동이, 다시 Windows RCE 익스플로잇이 나와요."
+  },
+  "cve-2026-52130": {
+    "title": "JSON을 겹겹이 싸서 보내면 llama.cpp가 쓰러져요 (CVE-2026-52130)",
+    "excerpt": "문법 변환기가 스택이 바닥날 때까지 자기 자신을 불러요. 그러면 서버도 같이 쓰러져요. 영향을 받는 건 POST /completions뿐이에요."
+  },
+  "cve-2026-52131": {
+    "title": "빈 키 하나에 llama.cpp가 멈춰요 (CVE-2026-52131)",
+    "excerpt": "메타데이터 키가 빈 GGUF 파일을 읽히면 gguf_reader::read의 어서션에 걸려서 프로세스가 중단돼요. GGUF 파일을 읽는 프로그램이라면 모두 해당돼요."
+  },
+  "cve-2026-52132": {
+    "title": "llama.cpp에게 결과를 마이너스 개 달라고 하면 (CVE-2026-52132)",
+    "excerpt": "--reranking으로 띄운 서버에 POST /rerank로 음수 top_n을 보내면 std::bad_alloc과 HTTP 500으로 끝나요. 서버에 닿을 수만 있으면 누구나 할 수 있어요."
+  },
+  "cyber-resilience-act-2027": {
+    "title": "2027년부터는 CE 마크에 보안도 들어가요",
+    "excerpt": "EU 사이버복원력법(Regulation (EU) 2024/2847)이 오고 있어요. 보고 의무는 2026-09-11부터, 전면 적용은 2027-12-11부터예요. 62443이 어떻게 CE 마크의 바탕이 되는지, 62443으로는 안 되는 요구사항 6가지는 무엇인지 봐요."
+  },
+  "dact-fuzzing-afl-asan": {
+    "title": "AFL이 dact 0.8.42에서 구멍을 찾았어요",
+    "excerpt": "조작한 DACT 헤더가 file_extd_urls 배열을 넘어가면서 dact_process_file의 스택이 넘쳐요. 크래시는 AFL이 찾고, 어디인지는 AddressSanitizer가 알려 줬어요."
+  },
+  "defcon-22-r0pbaby": {
+    "title": "r0pbaby: DEF CON 22에서 만나는 첫 64비트 ROP",
+    "excerpt": "라이브러리 주소를 알아내고, 가젯을 찾고, system()이 실행될 때까지 이어 붙여요."
+  },
+  "defcon-23-babycmd": {
+    "title": "babycmd: 블랙리스트가 빠뜨린 것 (DEF CON 23)",
+    "excerpt": "명령을 걸러 내는 64비트 바이너리예요. 필터를 빠져나가는 표현 하나로 셸을 얻어요."
+  },
+  "deterministic-completion-gate-harness": {
+    "title": "LLM은 자기가 끝냈는지 몰라요",
+    "excerpt": "프롬프트로는 고쳐지지 않아요. 그래서 판정을 모델 바깥으로 옮겼어요. \"다 봤어요\"와 \"취약점 0건\"은 HMAC 영수증 장부와 훅이 계산해요. 견줄 대상이 없는 \"200 OK\"는 아무것도 증명하지 않고요."
+  },
+  "e5600-wps-command-injection": {
+    "title": "E5600 공유기는 WPS PIN을 명령으로 실행해요",
+    "excerpt": "PIN 칸이 PIN이 아닌 것도 받아 줘요. 로그인해서 조작한 PIN을 보내면 공유기가 그대로 실행해요."
+  },
+  "exploit-me": {
+    "title": "exploit.me: 뚫리려고 만든 서비스",
+    "excerpt": "스택을 넘치게 하고, 복귀 주소를 덮고, 셸코드를 넣고, ROP로 한 번 더 해요. 모두 x86 Linux에서요."
+  },
+  "ffmpeg-cve-2016-10190": {
+    "title": "재생목록 하나로 FFmpeg 장악하기 (CVE-2016-10190)",
+    "excerpt": "조작한 HLS 재생목록을 주면 libavformat의 HLS 디먹서에서 힙이 넘치고, 코드 실행까지 이어져요."
+  },
+  "fuzzing-101-xpdf": {
+    "title": "퍼징 101: AFL에게 xpdf를 맡겨 보기",
+    "excerpt": "처음 돌려 보는 퍼징이에요. xpdf에 계측을 넣어 빌드하고, 크래시를 추리고, CVE-2019-13288에 닿아요."
+  },
+  "fve-2026-8617-74507": {
+    "title": "번호 하나로 남의 비밀번호 바꾸기",
+    "excerpt": "내용을 가린 FVE 기록이에요. 어느 유통 멤버십 서비스에서는 정수로 된 회원 번호만 알면 그 회원의 비밀번호를 바꿀 수 있었어요. 로그인도 필요 없었고요."
+  },
+  "fve-2026-8617-74513": {
+    "title": "로그인도 안 한 사람에게 본인 확인 정보를 보여 줬어요",
+    "excerpt": "내용을 가린 FVE 기록이에요. 인증 수준 확인이 하나 빠져 있어서, 익명 세션이 피해자의 연계정보(CI)와 신원 정보를 읽을 수 있었어요."
+  },
+  "fve-2026-8617-74526": {
+    "title": "번호를 하나 올리면 다음 손님의 주문이 나와요",
+    "excerpt": "내용을 가린 FVE 기록이에요. 배달 주문 API가 null인 accessToken을 받아 주고 주문 번호는 차례대로 늘어났어요. 전화번호, 이름, 결제 수단을 누구나 볼 수 있었어요."
+  },
+  "fve-2026-8617-75112": {
+    "title": "명단을 통째로 내주던 데이터 API",
+    "excerpt": "내용을 가린 FVE 기록이에요. 인증도 권한 확인도 없이 입주자대표회의 임원의 실명 명단, 시설 직원 연락처, 사번을 한꺼번에 내줬어요."
+  },
+  "grammar-based-fuzzing": {
+    "title": "무작위 퍼징이 끝내 닿지 못하는 곳",
+    "excerpt": "구조가 있는 프로토콜은 비트만 뒤집어서는 대부분 문 앞에서 버려져요. 대신 퍼저에게 문법을 알려 줘요. 필드 조합이 폭발하지 않게 다스리고, 경계값과 Size 필드를 자동으로 채우고, 체크섬은 Lua로 다시 계산해요."
+  },
+  "h2c-smuggling": {
+    "title": "H2C 스머글링: 업그레이드 한 번으로 프록시 지나가기",
+    "excerpt": "평문 HTTP/2로 바꾸자고 하면 리버스 프록시가 더는 들여다보지 않아요. 그러면 내부 주소에 닿을 수 있어요."
+  },
+  "hackctf": {
+    "title": "HackCTF 포너블 차례차례 풀기",
+    "excerpt": "기본 오버플로에서 시작해 포맷 스트링, tcache 힙, RTL 체이닝, x64까지 풀어요."
+  },
+  "hevd-windows-kernel-exploitation": {
+    "title": "HEVD: 뚫어 보라고 만든 Windows 드라이버",
+    "excerpt": "Windows 7 x86에서 해요. 커널 스택 오버플로로 토큰을 훔치고, 다음에는 원하는 곳에 쓰기(Write-What-Where)로 HalDispatchTable을 덮어써요."
+  },
+  "http-request-smuggling": {
+    "title": "요청이 어디서 끝나는지, 두 서버의 생각이 달라요",
+    "excerpt": "CL.TE와 TE.CL 이야기예요. 앞 서버와 뒤 서버의 생각이 다르면, 제 요청의 나머지가 다른 사람 요청의 앞부분이 돼요."
+  },
+  "iec-62443-4-2-certification-myth": {
+    "title": "\"IEC 62443-4-2 인증받았어요\"만으로는 알 수 있는 게 없어요",
+    "excerpt": "인증서를 달라고 해서 숫자 3개를 보세요. RA, NAR, TR이에요. 그다음 N/A와 범위 밖이 어떻게 다른지, SL-T, SL-C, SL-D, SL-A를 섞으면 왜 다 틀어지는지 봐요."
+  },
+  "iec-62443-4-2-primer": {
+    "title": "처음 펴는 IEC 62443-4-2 지도",
+    "excerpt": "처음 펴 보는 분을 위한 글이에요. 파트마다 누구를 위해 썼는지, SL이 무엇인지, FR1부터 7까지와 컴포넌트 요구사항, SAR, EDR, HDR, NDR 장비 종류, 그리고 산업 현장이 왜 멈추기보다 성능을 낮춰서라도 돌아가려 하는지 봐요."
+  },
+  "iot-firmware-dynamic-analysis": {
+    "title": "공유기 없이 공유기 돌려 보기",
+    "excerpt": "FIRMADYNE은 임베디드 Linux 펌웨어를 컴퓨터에서 부팅해요. 없는 하드웨어를 어떻게 흉내 내는지, 그게 취약점을 찾는 데 어떻게 쓰이는지 정리했어요."
+  },
+  "konjuuni-gifted-pwnable2": {
+    "title": "플래그는 Sleep 뒤에 있었어요",
+    "excerpt": "공주대학교 영재원 pwnable2 문제예요. Sleep을 NOP으로 바꾸면 플래그가 바로 나와요."
+  },
+  "legacy-ics-protocol-no-auth": {
+    "title": "오래된 산업용 프로토콜은 왜 누구냐고 묻지 않을까",
+    "excerpt": "실수가 아니었어요. 2000년대에는 망이 바깥과 끊겨 있었으니 인증을 빼는 게 말이 됐어요. 그 선택이 어떻게 지금의 빚이 됐는지 Modbus와 DNP3로 봐요."
+  },
+  "lob-wargame": {
+    "title": "LOB: Gate에서 Dark_eyes까지",
+    "excerpt": "Lord of Buffer Overflow에서 세 곳에 들러요. Gate는 평범한 오버플로, Iron_golem은 partial RELRO 우회, Dark_eyes에서는 NX와 ASLR이 더해져요."
+  },
+  "ls-electric-fuzzer-design": {
+    "title": "속을 볼 수 없는 PLC를 위한 퍼저 설계",
+    "excerpt": "LS Electric PLC를 위한 초안이에요. XGT 프로토콜에서 보이는 것부터 시작해서, 어떻게 변형할지, 크래시를 어떻게 추릴지, PLC가 멈춘 걸 어떻게 알아챌지 정해요."
+  },
+  "malware-analysis-practical-v1": {
+    "title": "악성코드 분석 첫걸음",
+    "excerpt": "정적 분석과 동적 분석, 악성코드의 종류, 그리고 불러오는 Windows DLL 목록만 봐도 알 수 있는 것들이에요."
+  },
+  "malware-sample-analysis": {
+    "title": "정체 모를 파일 두 개, 들어가는 길은 하나",
+    "excerpt": "32비트 PE 파일이 두 개 있어요. IDA에서 WinMain을 찾고 거기서부터 좁혀 가요."
+  },
+  "mariadb-frm-oob-read-vtable-hijack-rce": {
+    "title": "테이블 파일 하나로 MariaDB에서 코드를 실행하기까지",
+    "excerpt": ".frm 파서가 범위 밖을 읽어요. 그 틈이 가짜 vtable을 단 C++ 객체로, 다시 mariadbd 권한의 코드 실행으로 이어져요(MDEV-40571)."
+  },
+  "medical-device-threat-modeling-standards": {
+    "title": "ISO 14971, IEC 62304, IEC 62443, 뭘 따라야 하죠?",
+    "excerpt": "셋 다예요. 맡은 게 다를 뿐이에요. 의료기기에서 각 표준이 맡는 자리와 서로 만나는 자리를 정리했어요."
+  },
+  "mfds-medical-device-cybersecurity-guideline": {
+    "title": "식약처 의료기기 보안 가이드라인 같이 읽기",
+    "excerpt": "안내서-0995-05(2025.01.10)를 IEC 62443-4-2 옆에 놓고 읽어요. 6개 묶음의 요구사항 35개, 내야 하는 자료, 언제 무엇이 바뀌는지까지 봐요."
+  },
+  "mikrotik-rb4011-attack-surface": {
+    "title": "공격자 눈에 비친 MikroTik RB4011",
+    "excerpt": "공개된 사양과 이미 고쳐진 CVE만 가지고 봐요. Pwn2Own Toronto 2022에 나온 CVE-2023-32154가 중심이고, 공유기를 단단하게 만드는 원칙으로 끝나요."
+  },
+  "ms17-010-analysis": {
+    "title": "EternalBlue를 패킷 단위로 읽기 (MS17-010)",
+    "excerpt": "WannaCry와 NotPetya에 쓰인 SMBv1 오버플로예요. Metasploit 모듈이 실제로 보내는 패킷을 따라 읽어요."
+  },
+  "netis-mex605-vulnerability-research": {
+    "title": "Netis MEX605: ping 칸에서 ping만 실행되지 않아요",
+    "excerpt": "펌웨어 v2.00.06에서 두 가지를 찾았어요. ping 진단 도구가 OS 명령을 실행하고, NTP 서버 설정에는 DOM 기반 XSS가 있어요."
+  },
+  "nonstandard-arch-reversing": {
+    "title": "디스어셈블러가 모르는 칩을 만났을 때",
+    "excerpt": "자동차 ECU는 PPC-VLE와 TriCore로 돌아가는데, IDA, Ghidra, Binary Ninja가 기본으로는 읽지 못해요. 그래서 지원을 직접 만들고, 데이터 흐름을 망가뜨리는 호출 규약도 고쳐요."
+  },
+  "offensive-security-toolkit-reference": {
+    "title": "자꾸 다시 찾아보게 되는 명령들",
+    "excerpt": "셸코드 꺼내기, libc에서 /bin/sh 찾기, 포너블용 컴파일 옵션, BinDiff 설치, binwalk와 sasquatch 오류 고치기, AFL 크래시 추리기를 모아 뒀어요."
+  },
+  "oss-security-ai-agents": {
+    "title": "보안 AI 에이전트 넷을 열어 봤어요",
+    "excerpt": "CAI, PentAGI, OpenManus, CRS를 코드와 논문으로 읽었어요. 그리고 DARPA AIxCC가 보여 준, 지금 정말 어디까지 왔는지도요."
+  },
+  "picoctf-2018": {
+    "title": "picoCTF 2018: 오버플로와 어셈블리 퍼즐",
+    "excerpt": "버퍼 오버플로 연작을 풀고, x86 어셈블리를 읽고, 셸코드로 마무리해요."
+  },
+  "plaid-ctf-2013-ropasaurusrex": {
+    "title": "ropasaurusrex, ROP를 배울 때 만나는 고전",
+    "excerpt": "Plaid CTF 2013 문제예요. 32비트 Linux 바이너리에 ret2libc와 짧은 ROP 체인을 써요."
+  },
+  "protostar": {
+    "title": "Protostar 따라가기",
+    "excerpt": "스택 오버플로, 포맷 스트링, 힙을 지나 네트워크 문제까지 풀어요."
+  },
+  "pwnable-kr": {
+    "title": "Pwnable.kr에서 고른 셋: leg, passcode, horcruxes",
+    "excerpt": "ARM이 PC를 세는 묘한 방법, scanf로 GOT를 덮어쓰는 방법, 그리고 조각을 모으는 ROP 체인이에요."
+  },
+  "pwnable-tw-start": {
+    "title": "Pwnable.tw의 시작은 Start",
+    "excerpt": "NX가 없는 아주 작은 32비트 바이너리예요. 스택을 넘치게 하고 셸코드를 넣어요."
+  },
+  "rauc-analysis": {
+    "title": "펌웨어 업데이트는 어디까지 믿어도 될까",
+    "excerpt": "RAUC는 임베디드 Linux 기기를 업데이트해요. 업데이트가 진짜인지 지켜 주는 고리를 따라가면서 공격받을 만한 곳을 살펴봐요."
+  },
+  "reversing-kr": {
+    "title": "Reversing.kr의 Easy들",
+    "excerpt": "Easy CrackMe, Easy ELF, Easy Keygen, Easy Unpack, Replace를 읽어 보고, 돌려 보면서 풀어요."
+  },
+  "ritsec-2021-baby-wasm": {
+    "title": "baby WASM: WebAssembly를 읽어서 플래그 찾기",
+    "excerpt": "RITSEC CTF 2021 문제예요. 바이트코드를 읽고, WASM이 메모리를 쓰는 방법을 보고, 거기 숨은 플래그를 꺼내요."
+  },
+  "rop-emporium": {
+    "title": "ROP Emporium: ret2win 다음은 callme",
+    "excerpt": "먼저 프로그램을 함수 하나로 데려가요. 그다음에는 여러 함수를 알맞은 인자와 함께 차례로 불러요."
+  },
+  "ryuk-ransomware-static-analysis": {
+    "title": "Ryuk 랜섬웨어, 실행하지 않고 뜯어보기",
+    "excerpt": "Hermes 계열의 32비트 파일 두 개예요. 하나는 심고 불러오고, 하나는 암호화해요. 어떻게 눌러앉고, 다른 프로세스에 들어가고, VSS 백업을 지우는지 봐요."
+  },
+  "simple-program-analysis": {
+    "title": "아래에서 올려다본 Hello World",
+    "excerpt": "Hello World, 덧셈, 계산기를 GDB로 한 단계씩 따라가면서 x86 어셈블리와 친해져요."
+  },
+  "smbleed-smbghost-analysis": {
+    "title": "SMBGhost와 SMBleed: 버그 두 개, 로그인은 필요 없어요",
+    "excerpt": "CVE-2020-0796은 정수를 넘치게 하고, CVE-2020-1206은 커널 메모리를 흘려요. 둘 다 SMBv3.1.1 압축 해제 코드에 있고, 이으면 인증 없이 RCE가 돼요."
+  },
+  "sua-ctf-2019": {
+    "title": "SUA CTF 2019에서 푼 문제들",
+    "excerpt": "포너블과 리버싱 문제를 풀었어요."
+  },
+  "suninatas-challenges": {
+    "title": "Suninatas: 포렌식 14, 15, 18번과 로그인 하나",
+    "excerpt": "포렌식 세 문제와 Simple Login을 풀었어요."
+  },
+  "v8-engine-build-guide": {
+    "title": "V8 직접 빌드하기",
+    "excerpt": "소스에서 시작해 Windows와 Linux에서 각각 빌드해요."
+  }
+}

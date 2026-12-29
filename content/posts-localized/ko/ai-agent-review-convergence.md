@@ -1,10 +1,10 @@
 ---
-title: 'SPEC 검토 때마다 새 지적이 나온다. 언제 수정이 끝난 걸까?'
+title: '검토할 때마다 새 지적이 나와요. 언제 끝날까요?'
 date: '2026-12-17'
-excerpt: '보관 항목을 복원할 수 있는 시점 하나를 따라가며, 같은 지적의 반복과 새 근거로 인한 재개를 가른다. 검토 차수는 비용을 제한하고, 수정본의 증거는 종료를 결정한다.'
+excerpt: '복원 기한 하나를 따라 검토를 거슬러 가요. 횟수 제한은 비용만 막아 줄 뿐이고, 지적을 닫는 건 검토한 그 판본에서 나온 증거예요.'
 tags: ['AI Agents', 'Iterative Refinement', 'Specification Review']
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'AI 에이전트는 이렇게 틀려요'
 seriesPart: 14
 seriesLabel: '반복 검토의 비수렴'
 ---

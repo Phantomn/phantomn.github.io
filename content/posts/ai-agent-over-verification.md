@@ -1,10 +1,10 @@
 ---
-title: 'The Agent Checked the Help Link Three Times. Why Does It Still Return 404?'
+title: 'Checked three times. Still a 404.'
 date: '2026-12-17'
-excerpt: 'Rereading Markdown and following the link from the current build are different checks. Four controls distinguish redundant verification from checks that catch broken output.'
+excerpt: 'Reading the Markdown again is not the same as clicking the link in the built page. Four comparisons show which checks to drop and which to keep.'
 tags: ['AI Agents', 'Over-verification', 'Agent Harness']
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'How AI agents go wrong'
 seriesPart: 16
 seriesLabel: 'Over-verification'
 ---

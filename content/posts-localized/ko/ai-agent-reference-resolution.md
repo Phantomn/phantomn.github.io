@@ -1,13 +1,13 @@
 ---
-title: 모바일 설정을 가리켰는데, AI는 왜 데스크톱을 골랐을까?
+title: '모바일을 가리켰는데 데스크톱을 바꿨어요'
 date: '2026-12-17'
-excerpt: 같은 이름의 두 설정에서 현재 선택이 누락된 경우와 오래된 선택이 전달된 경우를 구분한다.
+excerpt: '이름이 같은 설정이 둘이에요. 제가 고른 게 전달되지 않았거나, 아까 고른 게 전달됐거나 둘 중 하나예요.'
 tags:
 - AI Agents
 - Reference Resolution
 - Agent Harness
 seriesId: ai-agent-failure-modes
-series: AI Agent Failure Modes
+series: 'AI 에이전트는 이렇게 틀려요'
 seriesPart: 7
 seriesLabel: 참조 대상 모호성
 ---

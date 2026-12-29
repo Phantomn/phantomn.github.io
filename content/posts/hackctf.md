@@ -1,9 +1,7 @@
 ---
-title: 'HackCTF Pwn Challenges Writeup'
+title: 'HackCTF pwn, one after another'
 date: 2019-08-01T00:00:00.000Z
-excerpt: >-
-  Writeups for HackCTF's pwn category: basic BOF, format string bugs, heap
-  exploitation (tcache), RTL chaining, and x64 buffer overflow.
+excerpt: 'A basic overflow, format strings, the tcache heap, RTL chaining and x64.'
 tags:
   - ctf
   - writeup

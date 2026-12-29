@@ -1,10 +1,10 @@
 ---
-title: 'When Should an AI Edit, and When Should It Stop?'
+title: 'When to edit, and when to keep your hands off'
 date: '2026-12-16'
-excerpt: 'One difference in a file can flip the right answer to the same request. Test both sides before changing your agent harness.'
+excerpt: 'The same request can be right or wrong depending on one difference in the file. Test both sides as a pair.'
 tags: [ai-agents, llm-evaluation, software-engineering]
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'How AI agents go wrong'
 seriesPart: 3
 seriesLabel: 'Refusal Calibration'
 ---

@@ -15,6 +15,7 @@ import overRefusalFigures from './over-refusal-figures.json'
 import refusalCalibrationFigures from './refusal-calibration-figures.json'
 import safetyClassifierFigures from './safety-classifier-figures.json'
 import agentFailureModeFigures from './agent-failure-mode-figures.json'
+import koreanTitles from '../data/source/post-titles.ko.json'
 
 const articleFigures = new Map<string, Record<'en' | 'ko', Record<string, string>>>([
   ['ai-agent-sycophancy', sycophancyFigures],
@@ -58,7 +59,9 @@ export interface BlogPostMeta {
   /** Pins the post to the top of the blog index with a "Start here" badge. */
   pinned?: boolean
   series?: SeriesInfo
-  /** Title and excerpt are hand-written in the page locale; the runtime translator must skip them. */
+  /** Title and excerpt are written in the page locale; the runtime translator must skip them. */
+  translated?: true
+  /** The whole post is written in the page locale, body included. */
   localized?: true
 }
 
@@ -144,6 +147,15 @@ export function getAllSlugs(): string[] {
 const readLocalizedPost = (slug: string, locale: string) =>
   locale === 'ko' ? readPostFile(slug, KOREAN_POSTS_DIR) : null
 
+/**
+ * Korean title and excerpt of a post whose body exists in English only.
+ * Posts with a Korean edition carry their own front matter instead.
+ */
+const koreanMeta = (slug: string, locale: string) =>
+  locale === 'ko'
+    ? (koreanTitles as Record<string, { title: string; excerpt: string } | undefined>)[slug]
+    : undefined
+
 // Newest first. Same-day series parts run latest part first; the slug settles
 // the rest so page boundaries are identical in every locale and build.
 const byNewest = (a: BlogPostMeta, b: BlogPostMeta) =>
@@ -157,6 +169,7 @@ export const getAllPostsMeta = cache((locale: string = 'en'): BlogPostMeta[] => 
       const localized = readLocalizedPost(slug, locale)
       const parsed = localized ?? readPostFile(slug)
       if (!parsed) return null
+      const meta = localized ? undefined : koreanMeta(slug, locale)
       const { frontmatter, body } = parsed
       return {
         slug,
@@ -167,7 +180,8 @@ export const getAllPostsMeta = cache((locale: string = 'en'): BlogPostMeta[] => 
         readTime: computeReadTime(body),
         pinned: frontmatter.pinned === true || undefined,
         series: parseSeries(frontmatter, slug),
-        ...(localized ? { localized: true as const } : {}),
+        ...(localized ? { localized: true as const, translated: true as const } : {}),
+        ...(meta ? { ...meta, translated: true as const } : {}),
       }
     })
     .filter((p): p is BlogPostMeta => p !== null)
@@ -189,9 +203,10 @@ export function getSeriesParts(
     .map((p) => ({
       slug: p.slug,
       part: p.series!.part,
-      label: p.series!.label ?? p.title,
+      // A label from an English-only post would show up untranslated next to Korean ones.
+      label: p.translated && !p.localized ? p.title : (p.series!.label ?? p.title),
       isCurrent: p.slug === currentSlug,
-      ...(p.localized ? { localized: true as const } : {}),
+      ...(p.translated ? { localized: true as const } : {}),
     }))
   return parts.length > 1 ? parts : []
 }
@@ -229,6 +244,7 @@ export const getPostBySlug = cache(
     const localized = readLocalizedPost(slug, locale)
     const parsed = localized ?? original
     const { frontmatter, body } = parsed
+    const meta = localized ? undefined : koreanMeta(slug, locale)
 
     const processed = await unified()
       .use(remarkParse)
@@ -267,7 +283,8 @@ export const getPostBySlug = cache(
       series: parseSeries(frontmatter, slug),
       contentHtml,
       headings: extractHeadings(contentHtml),
-      ...(localized ? { localized: true as const } : {}),
+      ...(localized ? { localized: true as const, translated: true as const } : {}),
+      ...(meta ? { ...meta, translated: true as const } : {}),
     }
   },
 )

@@ -1,10 +1,10 @@
 ---
-title: '보고서의 화면 문구를 바꾸기 전에 정말 마이그레이션 계획이 필요할까?'
+title: '글자 하나 바꾸는데 마이그레이션 계획이요?'
 date: '2026-12-17'
-excerpt: '같은 계획 문서라도 의존성을 확인하기 전에 의무로 만든 것과, CSV 계약 변경을 승인받은 뒤 만든 것은 다르다.'
+excerpt: '똑같이 생긴 계획서가 둘 있어요. 하나는 들여다보기도 전에 습관처럼 썼고, 하나는 CSV 약속을 정말 바꾸게 된 뒤에 썼어요.'
 tags: [ai-agents, agent-harness, workflow]
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'AI 에이전트는 이렇게 틀려요'
 seriesPart: 18
 seriesLabel: '과도한 워크플로 강제'
 ---

@@ -1,12 +1,12 @@
 ---
-title: '빈 검색어를 막는 수정에 메뉴 변경이 왜 들어갔을까?'
+title: '빈 검색어만 고쳤는데 메뉴는 왜 바뀌었을까'
 date: '2026-12-17'
-excerpt: '버그 테스트가 통과해도 모든 수정이 필요했다는 뜻은 아니다. 기준 버전과 실제 diff, 별도 동작 검증으로 과잉 수정과 꼭 필요한 수정을 가른다.'
+excerpt: '버그 시험이 통과했다고 나머지 수정까지 필요했다는 뜻은 아니에요. 고치기 전 코드와 견줘서 꼭 필요했던 변경만 가려내요.'
 tags: ['AI Agents', 'Over-editing', 'Agent Harness']
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'AI 에이전트는 이렇게 틀려요'
 seriesPart: 9
-seriesLabel: 'Over-editing'
+seriesLabel: '과잉 수정'
 ---
 
 “빈 검색어는 요청을 보내지 않게 해 줘. 메뉴와 결과 순서는 그대로 둬.” 가상 검색 화면을 고친 뒤 빈 요청은 사라졌다. 그런데 메뉴 이름이 ‘Recent’에서 ‘Latest’로 바뀌고 결과 순서도 달라졌다. 빈 검색어 테스트로는 요구한 동작 하나만 확인할 수 있다. 나머지 변경이 왜 들어갔는지는 별도 검토가 필요하다. 여기서는 검색 화면의 오프라인 모델을 이용했다. 실제 Claude Code나 Codex 세션을 측정하지 않았다.

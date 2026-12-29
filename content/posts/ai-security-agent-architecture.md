@@ -1,11 +1,7 @@
 ---
-title: 'AI Security Agent Architecture: From Reconnaissance to Exploitation'
+title: 'Seven AI specialists and one that says no'
 date: 2026-05-23T00:00:00.000Z
-excerpt: >-
-  The architecture of a hierarchical multi-agent system that performs autonomous vulnerability
-  assessment, from network reconnaissance to exploit validation. Seven specialists, a five-phase
-  workflow, and the confirmation oracle, execution isolation, and RoE reference monitor that pull
-  the judgment authority out of the model.
+excerpt: 'An agent team that goes from reconnaissance to a proven exploit in five phases. The judging is kept outside the model: a confirmation oracle, isolated execution and a monitor for the rules of engagement.'
 tags:
   - ai-agents
   - voltagent

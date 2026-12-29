@@ -1,13 +1,13 @@
 ---
-title: I asked for a save fix in the existing dashboard. Why did the agent plan a new screen?
+title: 'I asked for a save fix. It planned a new screen.'
 date: '2026-12-17'
-excerpt: Separate a review mockup from the current agreement, and distinguish goal drift from an implementation failure.
+excerpt: 'A mockup made for discussion got mistaken for the plan. Here is how to tell an agent that lost the goal from one that simply failed to build it.'
 tags:
 - AI Agents
 - Intent Drift
 - Agent Harness
 seriesId: ai-agent-failure-modes
-series: AI Agent Failure Modes
+series: 'How AI agents go wrong'
 seriesPart: 8
 seriesLabel: Goal and Intent Drift
 ---

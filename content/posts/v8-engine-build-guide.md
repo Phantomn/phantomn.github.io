@@ -1,7 +1,7 @@
 ---
-title: "V8 Engine Build"
+title: 'Building V8 yourself'
 date: "2022-03-08"
-excerpt: "How to build the Chrome V8 engine source on Windows and Linux"
+excerpt: 'From source, on Windows and on Linux.'
 tags: ["v8", "browser", "build", "windows", "linux", "exploit"]
 categories: ["research"]
 authors:

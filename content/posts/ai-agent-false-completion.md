@@ -1,10 +1,10 @@
 ---
-title: 'The Agent Says It Exported Four CSVs. Why Can You Open Only Three?'
+title: 'It exported 4 files. 3 of them open.'
 date: '2026-12-17'
-excerpt: 'An accepted job, a finished process, and a verified file mean different things. Compare two missing-output traces to decide when an agent should stop and what it can report.'
+excerpt: '"Accepted", "finished" and "checked" are three different things. I follow two runs where the fourth CSV never appeared, to see when an agent should stop and what it may claim.'
 tags: ['AI Agents', 'False Success', 'Agent Harness']
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'How AI agents go wrong'
 seriesPart: 13
 seriesLabel: 'Premature Termination and False Success'
 ---

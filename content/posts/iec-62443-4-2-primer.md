@@ -1,12 +1,7 @@
 ---
-title: 'IEC 62443-4-2 Primer - A Map of FR1-7 and Component Requirements'
+title: 'A first map of IEC 62443-4-2'
 date: 2026-08-09T00:00:00.000Z
-excerpt: >-
-  A primer map for anyone new to IEC 62443-4-2. Covers why the 62443 series is divided by
-  audience rather than topic, the four faces of SL and the three faces of SL 0, the Component
-  Requirements (CR) of the seven Foundational Requirements (FR1-7), the SAR/EDR/HDR/NDR
-  component types, and the distinctly industrial-security idea of "maintain degraded mode
-  instead of preventing DoS."
+excerpt: 'For anyone opening it for the first time: who each part is written for, what an SL is, FR1 to 7 and their component requirements, the SAR, EDR, HDR and NDR device types, and why industry would sooner run degraded than stop.'
 tags:
   - iec-62443
   - ics

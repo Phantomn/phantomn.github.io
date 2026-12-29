@@ -1,11 +1,7 @@
 ---
-title: Why Legacy ICS Protocols Have No Authentication - The Legacy of 2000s Design Decisions
+title: 'Why old industrial protocols never ask who you are'
 date: 2026-08-06T00:00:00.000Z
-excerpt: >-
-  Many legacy industrial control protocols were designed without authentication or integrity
-  guarantees. This wasn't a mistake - it was a rational choice for the 2000s, premised on an
-  air-gapped network, and this post examines how that choice became today's security debt,
-  using open protocols (Modbus, DNP3) as examples.
+excerpt: "It was not a mistake. In the 2000s the network was cut off from the world, so leaving out authentication made sense. Modbus and DNP3 show how that became today's debt."
 tags:
   - ics
   - ot-security

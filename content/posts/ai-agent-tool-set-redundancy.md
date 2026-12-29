@@ -1,10 +1,10 @@
 ---
-title: 'Why did the coding agent say a missing Korean blog link was fine?'
+title: 'The Korean link was missing. The agent said it was fine.'
 date: '2026-12-17'
-excerpt: 'Trace two ways the rendered page can go unchecked: the right tool never surfaces, or the agent sees it and checks the Markdown instead.'
+excerpt: 'Either the right tool never came up, or it did and the agent checked the Markdown instead. The run log tells you which.'
 tags: [ai-agents, tool-use, harness-engineering]
 seriesId: ai-agent-failure-modes
-series: 'AI Agent Failure Modes'
+series: 'How AI agents go wrong'
 seriesPart: 20
 seriesLabel: 'Tool-set redundancy and context overhead'
 ---

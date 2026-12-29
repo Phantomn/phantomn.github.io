@@ -1,22 +1,24 @@
 #!/usr/bin/env node
-// 한국어가 영어 원본과 어긋나지 않는지 본다. 화면 문구(messages)와 사실 기록(data/source 의 .ko, cves 의 ko)이 대상이다.
+// 한국어가 영어 원본과 어긋나지 않는지 본다. 화면 문구(messages), 사실 기록(data/source 의 .ko, cves 의 ko),
+// 글의 제목과 요약이 대상이다.
 //  1) 키 누락/초과, 빈 문자열, 치환 자리표시자({name})와 리치 태그(<link>) 불일치
 //  2) 옮기지 않은 문구: 한글이 없는 값. 이름처럼 그대로 두는 것은 KEEP_LATIN 에 적는다
 //  3) 숫자 불일치: 순위, 건수, CVE/CWE 번호, 점수, 기간이 양쪽에서 같아야 한다
 // 뜻이 맞는지는 볼 수 없다. 영어 문장을 고치면 한국어도 함께 고친다.
 // 위반이 있으면 종료 코드 1. 실행: pnpm check:i18n
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { load as yaml } from 'js-yaml'
 
 const root = new URL('..', import.meta.url).pathname
 const load = (path) => JSON.parse(readFileSync(join(root, path), 'utf8'))
 
 const KEEP_LATIN = new Set([
-  'hero.eyebrow',
-  'hero.statCves',
-  'recruiterBrief.statCves',
   'ledger.cvss',
   'blog.searchType.cve',
+  'findings.groups.Database.label',
+  'findings.groups.LLM.label',
+  'footer.rss',
 ])
 
 function flat(o, prefix = '', out = {}) {
@@ -88,6 +90,29 @@ factCount += compare(
   pickCves((c) => text(c.ko ?? {})),
   { untranslated: (k, ko) => k.endsWith('.title') && !hasHangul(ko) },
 )
+// 글은 본문이 영어뿐이어도 제목과 요약은 한국어로 쓴다. 한국어판이 있으면 그 머리말, 없으면 post-titles.ko.json.
+const frontmatter = (path) => {
+  const { title, excerpt } = yaml(
+    /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(join(root, path), 'utf8'))[1],
+  )
+  return { title, excerpt }
+}
+const markdown = (dir) =>
+  readdirSync(join(root, dir)).filter((f) => f.endsWith('.md') && f !== '_index.md')
+const koreanEditions = new Set(markdown('content/posts-localized/ko'))
+const titles = load('data/source/post-titles.ko.json')
+const en = {}
+const ko = { ...titles }
+for (const f of markdown('content/posts')) {
+  const slug = f.slice(0, -3)
+  en[slug] = frontmatter(`content/posts/${f}`)
+  if (!koreanEditions.has(f)) continue
+  if (slug in titles)
+    problems.push(`글: ${slug} 은 한국어판이 있으니 post-titles.ko.json 에서 뺀다`)
+  ko[slug] = frontmatter(`content/posts-localized/ko/${f}`)
+}
+const postCount = compare('글', en, ko, { untranslated: (_, value) => !hasHangul(value) })
+
 // 생성된 두 산출물의 구조가 같아야 화면이 언어를 가리지 않고 같은 것을 그린다.
 compare('portfolio', load('data/portfolio.json'), load('data/portfolio.ko.json'), facts)
 
@@ -95,4 +120,6 @@ if (problems.length) {
   console.error(`check-i18n: ${problems.length}건\n${problems.join('\n')}`)
   process.exit(1)
 }
-console.log(`check-i18n: OK (화면 문구 ${messageCount}개, 사실 기록 ${factCount}개)`)
+console.log(
+  `check-i18n: OK (화면 문구 ${messageCount}개, 사실 기록 ${factCount}개, 글 제목과 요약 ${postCount}개)`,
+)
